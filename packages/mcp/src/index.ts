@@ -177,13 +177,14 @@ server.registerTool(
 		annotations: { readOnlyHint: true },
 	},
 	async ({ query, limit = 10 }) => {
-		const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		const escapeRegExp = (t: string) =>
+			t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 		// Correspondance en debut de mot : « drop » trouve drop-zone, pas dropdown... sauf au debut.
 		const terms = query
 			.toLowerCase()
 			.split(/\s+/)
 			.filter(Boolean)
-			.map((t) => new RegExp(`(^|[^a-z0-9])${escape(t)}`, "i"));
+			.map((t) => new RegExp(`(^|[^a-z0-9])${escapeRegExp(t)}`, "i"));
 		const score = (fields: (string | undefined)[], weights: number[]) =>
 			terms.reduce(
 				(sum, term) =>

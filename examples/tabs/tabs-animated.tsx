@@ -11,15 +11,9 @@ export const TabsAnimated = () => {
 	return (
 		<Tabs className="w-full max-w-md">
 			<TabList aria-label="Plan details">
-				<Tab id="summary">
-					Summary
-				</Tab>
-				<Tab id="features">
-					Features
-				</Tab>
-				<Tab id="faq">
-					FAQ
-				</Tab>
+				<Tab id="summary">Summary</Tab>
+				<Tab id="features">Features</Tab>
+				<Tab id="faq">FAQ</Tab>
 			</TabList>
 			<TabPanels>
 				<TabPanel id="summary" className="text-sm text-muted-foreground">
