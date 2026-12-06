@@ -9,7 +9,7 @@ One-page newsletter analytics: key figures, a dot matrix of subscribers, a cohor
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/mailpulse-analytics my-app
+npx degit Johnkat-Mj/jk-board/templates/mailpulse-analytics my-app
 cd my-app
 bun install
 bun run dev
@@ -55,4 +55,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

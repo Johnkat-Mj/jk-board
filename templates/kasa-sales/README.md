@@ -9,7 +9,7 @@ Sales dashboard with four views under a top navigation bar: the quarter at a gla
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/kasa-sales my-app
+npx degit Johnkat-Mj/jk-board/templates/kasa-sales my-app
 cd my-app
 bun install
 bun run dev
@@ -56,4 +56,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

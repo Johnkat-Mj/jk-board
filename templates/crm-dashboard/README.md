@@ -9,7 +9,7 @@ One-page sales overview: key figures, revenue against last year, lead sources an
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/crm-dashboard my-app
+npx degit Johnkat-Mj/jk-board/templates/crm-dashboard my-app
 cd my-app
 bun install
 bun run dev
@@ -55,4 +55,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

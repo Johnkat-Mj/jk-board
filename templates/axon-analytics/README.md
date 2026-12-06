@@ -9,7 +9,7 @@ One-page analytics for an automation product: key figures, run volume, time save
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/axon-analytics my-app
+npx degit Johnkat-Mj/jk-board/templates/axon-analytics my-app
 cd my-app
 bun install
 bun run dev
@@ -56,4 +56,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

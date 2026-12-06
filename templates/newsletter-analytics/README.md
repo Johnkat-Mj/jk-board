@@ -9,7 +9,7 @@ One-page newsletter analytics: key figures, subscribers against the previous per
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/newsletter-analytics my-app
+npx degit Johnkat-Mj/jk-board/templates/newsletter-analytics my-app
 cd my-app
 bun install
 bun run dev
@@ -55,4 +55,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

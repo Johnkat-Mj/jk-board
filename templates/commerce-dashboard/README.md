@@ -9,7 +9,7 @@ One-page e-commerce overview: KPI sparklines, a revenue chart, sales channels, t
 Download this template only, without cloning the whole repository:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/commerce-dashboard my-app
+npx degit Johnkat-Mj/jk-board/templates/commerce-dashboard my-app
 cd my-app
 bun install
 bun run dev
@@ -57,4 +57,4 @@ src/
 
 ## License
 
-[MIT](https://github.com/Johnkat-Mj/ui/blob/main/LICENSE)
+[MIT](https://github.com/Johnkat-Mj/jk-board/blob/main/LICENSE)

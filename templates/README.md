@@ -17,7 +17,7 @@ Complete dashboards built with [jk-board](https://jk-ui.unoforge.com), React 19 
 [degit](https://github.com/Rich-Harris/degit) downloads a single folder, without the rest of the repository or its git history:
 
 ```bash
-npx degit Johnkat-Mj/ui/templates/<template> my-app
+npx degit Johnkat-Mj/jk-board/templates/<template> my-app
 cd my-app
 bun install
 bun run dev
@@ -28,7 +28,7 @@ Replace `<template>` with a folder name, for example `kasa-sales`.
 With git only:
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/Johnkat-Mj/ui.git jk-board
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Johnkat-Mj/jk-board.git jk-board
 cd jk-board
 git sparse-checkout set templates/kasa-sales
 ```
