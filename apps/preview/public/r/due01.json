@@ -1,0 +1,22 @@
+{
+  "name": "due01",
+  "type": "registry:block",
+  "title": "Due 01",
+  "description": "Upcoming invoices with remind action",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/due01.tsx",
+      "type": "registry:block",
+      "target": "components/due01.tsx",
+      "content": "import { useState } from \"react\";\nimport { Button } from \"@/components/jk/button\";\nimport { cx } from \"@/lib/utils\";\n\nconst currency = \"€\";\nconst urgentWithin = 3;\nconst items = [\n\t{ in: 2, client: \"Umbrella Group\", number: \"LDG-0423\", amount: 4800 },\n\t{ in: 5, client: \"Hooli\", number: \"LDG-0424\", amount: 3150 },\n\t{ in: 9, client: \"Initech\", number: \"LDG-0425\", amount: 2800 },\n\t{ in: 18, client: \"Acme Corporation\", number: \"LDG-0426\", amount: 1800 },\n];\n\nconst total = items.reduce((sum, item) => sum + item.amount, 0);\nconst horizon = Math.max(...items.map((item) => item.in), 0);\n\nexport const Due01 = () => {\n\tconst [sent, setSent] = useState<string[]>([]);\n\n\treturn (\n\t\t<section className=\"flex flex-col gap-3 rounded-card bg-background p-5 ring-1 ring-border\">\n\t\t\t<div className=\"flex items-baseline gap-3\">\n\t\t\t\t<h2 className=\"text-sm font-medium text-title-foreground\">\n\t\t\t\t\tComing due\n\t\t\t\t</h2>\n\t\t\t\t<span className=\"text-xs text-muted-foreground tabular-nums\">\n\t\t\t\t\t{currency}\n\t\t\t\t\t{(total / 1000).toFixed(1)}k in {horizon} days\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t<ul>\n\t\t\t\t{items.map((item) => {\n\t\t\t\t\tconst isSent = sent.includes(item.number);\n\t\t\t\t\treturn (\n\t\t\t\t\t\t<li\n\t\t\t\t\t\t\tkey={item.number}\n\t\t\t\t\t\t\tclassName=\"flex items-center gap-3 border-t border-border py-2.5 first:border-t-0\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\t\"flex h-5 w-8 shrink-0 items-center justify-center rounded-[5px] font-mono text-[11px]\",\n\t\t\t\t\t\t\t\t\titem.in <= urgentWithin\n\t\t\t\t\t\t\t\t\t\t? \"bg-primary/12 text-primary\"\n\t\t\t\t\t\t\t\t\t\t: \"text-foreground ring-1 ring-border-strong ring-inset\",\n\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{item.in}d\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span className=\"flex min-w-0 flex-1 flex-col\">\n\t\t\t\t\t\t\t\t<span className=\"truncate text-xs font-medium text-title-foreground\">\n\t\t\t\t\t\t\t\t\t{item.client}\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t<span className=\"font-mono text-[11px] text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t{item.number}\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span className=\"text-xs font-medium text-title-foreground tabular-nums\">\n\t\t\t\t\t\t\t\t{currency}\n\t\t\t\t\t\t\t\t{item.amount.toLocaleString(\"en-US\")}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tsize=\"xs\"\n\t\t\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\t\t\tclassName=\"w-16 justify-center\"\n\t\t\t\t\t\t\t\tisDisabled={isSent}\n\t\t\t\t\t\t\t\tonPress={() => setSent([...sent, item.number])}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{isSent ? \"Sent\" : \"Remind\"}\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t);\n\t\t\t\t})}\n\t\t\t</ul>\n\t\t</section>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/base",
+    "@jk-board/button"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

@@ -1,0 +1,35 @@
+---
+title: Heading
+description: Semantic heading levels with consistent sizing.
+keywords: heading, h1, h2, h3, typography
+group: "Typography"
+order: 10
+---
+
+## Demo
+
+<ComponentPreview noInTabs component="examples.heading-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/heading" />
+
+## Usage
+
+The Heading component provides semantic heading levels (H1-H5) with consistent sizing. Use the `level` prop to set the heading level. Headings use `text-title-foreground`; pass a text utility in `className` for another color.
+
+## Examples
+
+### Levels
+
+<ComponentPreview noInTabs component="examples.heading-levels" />
+
+### Intents
+
+<ComponentPreview noInTabs component="examples.heading-colors" />
+
+## API
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| level | `1 \| 2 \| 3 \| 4 \| 5` | Heading level determining the HTML tag (h1-h5) and size. |

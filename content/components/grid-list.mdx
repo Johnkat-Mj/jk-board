@@ -1,0 +1,37 @@
+---
+title: Grid List
+description: An interactive list or grid of items, with selection, actions and drag and drop.
+keywords: gridlist, list, grid, cards, selection, drag and drop, reorder
+links:
+    - React aria GridList : https://react-aria.adobe.com/GridList
+group: "Collections"
+order: 10
+---
+
+## Demo
+
+Unlike a [List Box](/components/list-box), each row can hold buttons, links or menus. Arrow keys move between rows; `Tab` moves into a row to reach its controls.
+
+<ComponentPreview component="examples.grid-list-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/grid-list" />
+
+## Grid layout
+
+`layout="grid"` renders cards and arrow keys move in both directions. With `selectionBehavior="replace"`, a click selects and a double click (or `Enter`) triggers `onAction`.
+
+<ComponentPreview component="examples.grid-list-cards" />
+
+## Reorder
+
+Pass `dragAndDropHooks` from `useDragAndDrop`. A drag handle appears on each row; render `GridListDropIndicator` from `renderDropIndicator`. Dragging works with mouse, touch and keyboard (focus the handle, `Enter`, arrows, `Enter`).
+
+<ComponentPreview component="examples.grid-list-reorder" />
+
+## Between lists
+
+A board: reorder within a column, move cards to another column, or drop them in an empty one. A custom drag type keeps other content out.
+
+<ComponentPreview component="examples.grid-list-kanban" />

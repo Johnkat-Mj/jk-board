@@ -1,0 +1,23 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "jk-board Textarea Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/textarea.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/textarea.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport {\n\tTextArea as RACTextArea,\n\ttype TextAreaProps as RACTextAreaProps,\n} from \"react-aria-components/TextArea\";\nimport { tv } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\nimport { type InputVariant, Label } from \"./input\";\n\nexport const textareaVariants = tv({\n\tbase: \"ui-form-base \",\n\tvariants: {\n\t\tsize: {\n\t\t\tnone: \"\",\n\t\t\tsm: \"p-2 text-xs\",\n\t\t\tmd: \"p-2.5 text-sm\",\n\t\t\tlg: \"p-3 text-sm\",\n\t\t},\n\t\tvariant: {\n\t\t\tdefault:\n\t\t\t\t\"ui-form-input ui-form-outline text-foreground ui-form-ring-base ui-form-ring border border-(--field-border) hover:border-(--field-border-hover) bg-(--field-bg) rounded-(--field-radius)\",\n\t\t\toutline:\n\t\t\t\t\"ui-form-input ui-form-outline text-foreground ui-form-ring-base ui-form-ring border border-(--field-border) hover:border-(--field-border-hover) bg-transparent rounded-(--field-radius)\",\n\t\t\tflush:\n\t\t\t\t\"ui-form-input ui-form-outline text-foreground ui-form-ring-base ui-form-ring rounded-ui\",\n\t\t\tunstyled: \"\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tsize: \"md\",\n\t\tvariant: \"default\",\n\t},\n});\n\nexport interface TextareaProps extends Omit<RACTextAreaProps, \"size\"> {\n\tref?: React.RefObject<HTMLTextAreaElement | null>;\n\tsize?: \"none\" | \"sm\" | \"md\" | \"lg\";\n\tvariant?: InputVariant;\n\tlabel?: string;\n\tinlinedLabel?: boolean;\n\tlabelClass?: string;\n\tclassName?: string;\n\tfieldGroupClass?: string;\n}\n\nexport const Textarea = ({\n\tclassName,\n\tref,\n\tsize = \"md\",\n\tvariant = \"default\",\n\tlabel,\n\tinlinedLabel = false,\n\tlabelClass = \"\",\n\tid,\n\tfieldGroupClass = \"\",\n\t...props\n}: TextareaProps) => {\n\tconst generatedId = useId();\n\tconst textareaId = id || generatedId;\n\n\tconst textareaElement = (\n\t\t<RACTextArea\n\t\t\tref={ref}\n\t\t\tid={textareaId}\n\t\t\tclassName={textareaVariants({\n\t\t\t\tsize: variant === \"unstyled\" ? \"none\" : size,\n\t\t\t\tvariant,\n\t\t\t\tclassName: `appearance-none ${className}`,\n\t\t\t})}\n\t\t\t{...props}\n\t\t/>\n\t);\n\n\tif (label) {\n\t\tconst groupWrapper = inlinedLabel\n\t\t\t? \"flex items-start gap-2\"\n\t\t\t: \"flex flex-col space-y-2\";\n\n\t\treturn (\n\t\t\t<div className={cx(groupWrapper, fieldGroupClass)}>\n\t\t\t\t<Label htmlFor={textareaId} text={label} className={labelClass} />\n\t\t\t\t{textareaElement}\n\t\t\t</div>\n\t\t);\n\t}\n\n\treturn textareaElement;\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

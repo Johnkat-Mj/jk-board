@@ -1,0 +1,21 @@
+{
+  "name": "top-products",
+  "type": "registry:block",
+  "title": "Top Products",
+  "description": "Ranked product list with revenue, sales and trend",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dash-card/top-products.tsx",
+      "type": "registry:block",
+      "target": "components/top-products.tsx",
+      "content": "import { Button } from \"@/components/jk/button\";\nimport { Card } from \"@/components/jk/card\";\nimport { Icon } from \"@/components/jk/icon\";\nimport { cx } from \"@/lib/utils\";\n\nconst products = [\n\t{ name: \"Pro Plan Annual\", revenue: \"$12,450\", sales: 43, trend: \"up\" },\n\t{ name: \"Team Bundle\", revenue: \"$8,910\", sales: 90, trend: \"up\" },\n\t{ name: \"Pro Plan Monthly\", revenue: \"$4,350\", sales: 150, trend: \"up\" },\n\t{ name: \"Starter Plan\", revenue: \"$2,160\", sales: 240, trend: \"down\" },\n\t{ name: \"Enterprise Add-on\", revenue: \"$1,800\", sales: 6, trend: \"up\" },\n];\n\nexport const TopProducts = () => {\n\treturn (\n\t\t<div className=\"w-full max-w-sm mx-auto px-4 py-10\">\n\t\t\t<Card>\n\t\t\t\t<div className=\"flex items-center justify-between mb-4\">\n\t\t\t\t\t<h3 className=\"text-sm font-semibold text-foreground\">\n\t\t\t\t\t\tTop Products\n\t\t\t\t\t</h3>\n\t\t\t\t\t<Button size=\"xs\" variant=\"outline\">\n\t\t\t\t\t\tView All\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"divide-y divide-input\">\n\t\t\t\t\t{products.map((product) => {\n\t\t\t\t\t\tconst isUp = product.trend === \"up\";\n\t\t\t\t\t\treturn (\n\t\t\t\t\t\t\t<div\n\t\t\t\t\t\t\t\tkey={product.name}\n\t\t\t\t\t\t\t\tclassName=\"flex items-center justify-between py-3 first:pt-0 last:pb-0\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t<div className=\"flex-1 min-w-0\">\n\t\t\t\t\t\t\t\t\t<p className=\"text-sm font-medium text-foreground truncate\">\n\t\t\t\t\t\t\t\t\t\t{product.name}\n\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t\t\t{product.sales} sales\n\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<div className=\"text-right ml-4\">\n\t\t\t\t\t\t\t\t\t<p className=\"text-sm font-semibold text-foreground\">\n\t\t\t\t\t\t\t\t\t\t{product.revenue}\n\t\t\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\t\t\t\"inline-flex items-center text-xs\",\n\t\t\t\t\t\t\t\t\t\t\tisUp ? \"text-success\" : \"text-destructive\",\n\t\t\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t\t<Icon\n\t\t\t\t\t\t\t\t\t\t\tname={isUp ? \"ph--trend-up\" : \"ph--trend-down\"}\n\t\t\t\t\t\t\t\t\t\t\tclassName=\"mr-0.5\"\n\t\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t\t\t{isUp ? \"+12%\" : \"-3%\"}\n\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t);\n\t\t\t\t\t})}\n\t\t\t\t</div>\n\t\t\t</Card>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/base",
+    "@jk-board/button",
+    "@jk-board/card",
+    "@jk-board/icon"
+  ]
+}

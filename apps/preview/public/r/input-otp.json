@@ -1,0 +1,23 @@
+{
+  "name": "input-otp",
+  "type": "registry:ui",
+  "title": "Input OTP",
+  "description": "jk-board Input OTP Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/input-otp.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/input-otp.tsx",
+      "content": "\"use client\";\n\nimport { OTPInput, OTPInputContext } from \"input-otp\";\nimport { use } from \"react\";\nimport { tv } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\nimport { Label } from \"./input\";\n\nexport const InputOTP = ({\n\tclassName,\n\tcontainerClassName,\n\t...props\n}: React.ComponentPropsWithoutRef<typeof OTPInput>) => {\n\treturn (\n\t\t<span data-slot=\"control\" className=\"relative block\">\n\t\t\t<OTPInput\n\t\t\t\tdata-slot=\"input-otp\"\n\t\t\t\tcontainerClassName={cx(\n\t\t\t\t\t\"has-[:disabled]:opacity-50 \",\n\t\t\t\t\t\"\",\n\t\t\t\t\tcontainerClassName,\n\t\t\t\t)}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t</span>\n\t);\n};\n\nexport const InputOTPControl = ({\n\tclassName,\n\t...props\n}: React.ComponentProps<\"span\">) => {\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={cx(\n\t\t\t\t\"flex items-center gap-2 has-disabled:opacity-50\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n};\n\nexport const InputOTPGroup = ({\n\tclassName,\n\t...props\n}: React.ComponentProps<\"div\">) => {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"input-otp-group\"\n\t\t\tclassName={cx(\"flex items-center gap-2\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n};\n\nconst inputOtpVariants = tv({\n\tbase: [\n\t\t\"relative ui-form-ring-base ui-input-opt-ring ui-input-opt-ring-danger ui-form-otp-outline\",\n\t\t\"flex items-center justify-center text-foreground data-[active=true]:z-10\",\n\t],\n\tvariants: {\n\t\tsize: {\n\t\t\tnone: \"\",\n\t\t\tsm: \"size-8 text-xs\",\n\t\t\tmd: \"size-9 text-sm\",\n\t\t\tlg: \"size-10 text-sm\",\n\t\t},\n\t\tborder: {\n\t\t\ttrue: \"border border-input\",\n\t\t\tfalse: \"\",\n\t\t},\n\t\tbg: {\n\t\t\ttrue: \"bg-background\",\n\t\t\tfalse: \"\",\n\t\t},\n\t\tradius: {\n\t\t\tnone: \"\",\n\t\t\tdefault: \"rounded-ui\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tsize: \"md\",\n\t\tborder: true,\n\t\tbg: true,\n\t\tradius: \"default\",\n\t},\n\tcompoundVariants: [\n\t\t{\n\t\t\tclass: \"\",\n\t\t},\n\t],\n});\nexport const InputOTPSlot = ({\n\tindex,\n\tclassName,\n\t...props\n}: React.ComponentProps<\"div\"> & {\n\tindex: number;\n}) => {\n\tconst inputOTPContext = use(OTPInputContext);\n\tconst { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};\n\t// className\n\n\t// \"relative flex size-9 items-center justify-center border-input\",\n\t//                 \"border-y border-r shadow-xs outline-none transition-all\",\n\t//                 \"\",\n\t//                 \"\",\n\t//                 \"last:rounded-r-(--input-otp-radius) aria-invalid:border-destructive\",\n\t//                 \" \",\n\t//                 \"data-[active=true]:bg-primary-subtle/10 data-[active=true]:ring-3\",\n\n\t//                 \"sm:text-sm/6 \"\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"input-otp-slot\"\n\t\t\tdata-active={isActive}\n\t\t\tclassName={inputOtpVariants({\n\t\t\t\tclassName: className,\n\t\t\t})}\n\t\t\t{...props}\n\t\t>\n\t\t\t{char}\n\t\t\t{hasFakeCaret ? (\n\t\t\t\t<div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n\t\t\t\t\t<div className=\"h-4 w-px animate-caret-blink bg-foreground duration-1000\" />\n\t\t\t\t</div>\n\t\t\t) : null}\n\t\t</div>\n\t);\n};\n\nexport const InputOTPSeparator = ({\n\t...props\n}: React.ComponentProps<\"div\">) => {\n\treturn (\n\t\t<div data-slot=\"input-otp-separator\" {...props}>\n\t\t\t<span aria-hidden className=\"text-sm iconify ph--minus-bold\" />\n\t\t</div>\n\t);\n};\n\nexport const InputOTPLabel = (props: React.ComponentProps<typeof Label>) => {\n\treturn <Label elementType=\"span\" {...props} />;\n};\n"
+    }
+  ],
+  "dependencies": [
+    "input-otp",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,90 @@
+[data-palette="claude"] {
+	--background: hsl(40 20% 98%);
+	--foreground: hsl(30 10% 25%);
+	--title-foreground: hsl(30 10% 15%);
+	--card: hsl(0 0% 100%);
+	--card-foreground: hsl(30 10% 15%);
+	--popover: hsl(0 0% 100%);
+	--popover-foreground: hsl(30 10% 25%);
+	--primary: oklch(0.57 0.135 39);
+	--primary-foreground: #ffffff;
+	--secondary: oklch(0.36 0.03 80);
+	--secondary-foreground: #ffffff;
+	--accent: oklch(0.74 0.09 65);
+	--accent-foreground: #18181b;
+	--muted: hsl(35 15% 95%);
+	--muted-foreground: color-mix(in oklab, hsl(30 8% 45%) 88%, black);
+	--destructive: oklch(57.7% 0.245 27.325);
+	--destructive-foreground: hsl(0 0% 100%);
+	--success: oklch(59.6% 0.145 163.225);
+	--warning: oklch(64.6% 0.222 41.116);
+	--info: oklch(58.8% 0.158 241.966);
+	--border: hsl(35 15% 89%);
+	--input: hsl(35 15% 89%);
+	--ring: var(--primary);
+	--surface-background: hsl(40 15% 96%);
+	--border-strong: hsl(35 10% 80%);
+	--border-card: color-mix(in oklab, var(--border) 75%, var(--background));
+	--chart-1: var(--primary);
+	--chart-2: #2a78d6;
+	--chart-3: #e87ba4;
+	--chart-4: #008300;
+	--chart-5: #4a3aa7;
+	--gray-50: hsl(40 15% 98%);
+	--gray-100: hsl(35 12% 95%);
+	--gray-200: hsl(30 10% 89%);
+	--gray-300: hsl(30 8% 82%);
+	--gray-400: hsl(30 6% 63%);
+	--gray-500: hsl(30 5% 44%);
+	--gray-600: hsl(30 6% 32%);
+	--gray-700: hsl(30 8% 25%);
+	--gray-800: hsl(30 10% 15%);
+	--gray-900: hsl(30 12% 10%);
+	--gray-950: hsl(30 15% 4%);
+	--checkbox-mark-color: var(--primary-foreground);
+	--ui-select-indicator-color: var(--muted-foreground);
+	--ui-checkbox-invalid-color: var(--destructive);
+	--switch-knob-checked-color: var(--primary-foreground);
+}
+
+[data-palette="claude"].dark {
+	--background: hsl(30 5% 12%);
+	--foreground: hsl(35 10% 85%);
+	--title-foreground: hsl(35 15% 95%);
+	--card: color-mix(in oklab, var(--background) 90%, var(--foreground));
+	--card-foreground: hsl(35 15% 95%);
+	--popover: var(--card);
+	--popover-foreground: hsl(35 10% 85%);
+	--primary: oklch(0.69 0.13 40);
+	--primary-foreground: #18181b;
+	--secondary: oklch(0.88 0.025 90);
+	--secondary-foreground: #18181b;
+	--accent: oklch(0.74 0.09 65);
+	--accent-foreground: #18181b;
+	--muted: hsl(30 5% 18%);
+	--muted-foreground: hsl(30 8% 60%);
+	--destructive: oklch(57.7% 0.245 27.325);
+	--destructive-foreground: hsl(0 0% 100%);
+	--success: oklch(59.6% 0.145 163.225);
+	--warning: oklch(64.6% 0.222 41.116);
+	--info: oklch(58.8% 0.158 241.966);
+	--border: color-mix(in oklab, var(--foreground) 10%, var(--background));
+	--input: color-mix(in oklab, var(--foreground) 15%, var(--background));
+	--ring: var(--primary);
+	--surface-background: color-mix(in oklab, var(--card) 88%, var(--foreground));
+	--border-strong: color-mix(
+		in oklab,
+		var(--foreground) 22%,
+		var(--background)
+	);
+	--border-card: color-mix(in oklab, var(--foreground) 8%, var(--background));
+	--chart-1: var(--primary);
+	--chart-2: #3987e5;
+	--chart-3: #d55181;
+	--chart-4: #008300;
+	--chart-5: #9085e9;
+	--checkbox-mark-color: var(--primary-foreground);
+	--ui-select-indicator-color: var(--muted-foreground);
+	--ui-checkbox-invalid-color: var(--destructive);
+	--switch-knob-checked-color: var(--primary-foreground);
+}

@@ -1,0 +1,23 @@
+---
+title: Tooltip
+description: A short label that appears when an element is hovered or focused.
+keywords: tooltip, hint, label, hover, focus
+links:
+    - React aria Tooltip : https://react-aria.adobe.com/Tooltip
+group: "Overlays & Disclosure"
+order: 60
+---
+
+## Demo
+
+<ComponentPreview component="examples.tooltip-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/tooltip" />
+
+## Guidelines
+
+A tooltip names or briefly explains the element it belongs to. It opens on hover and on keyboard focus, never on touch, and closes on `Escape`. Do not put interactive content in it, and do not rely on it for information the user needs: use a [Popover](/components/popover) for that.
+
+Icon-only buttons should always have an `aria-label`. The tooltip is a convenience for sighted users, not their accessible name.

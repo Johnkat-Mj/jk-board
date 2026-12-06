@@ -1,0 +1,27 @@
+---
+title: Toolbar
+description: A group of controls with a single tab stop and arrow-key navigation.
+keywords: toolbar, actions, editor, formatting, toggle
+links:
+    - React aria Toolbar : https://react-aria.adobe.com/Toolbar
+group: "General & Navigation"
+order: 70
+---
+
+## Demo
+
+<ComponentPreview component="examples.toolbar-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/toolbar" />
+
+## Usage
+
+Buttons, toggles, `ToggleGroup`, menus and fields go inside as they are. `Tab` enters and leaves the toolbar in one stop; arrow keys move between controls. Group related controls with `ToolbarGroup` and separate them with `ToolbarSeparator`, which follows the toolbar's orientation. `variant="plain"` removes the border.
+
+## Selection actions
+
+A composition: the toolbar acts on the rows selected in a Grid List and disables its actions when nothing is selected.
+
+<ComponentPreview component="examples.toolbar-actions" />

@@ -1,0 +1,35 @@
+---
+title: Autocomplete
+description: Filter a Menu, ListBox, GridList or TagGroup from a search field.
+keywords: autocomplete, filter, search, menu, listbox, combobox
+links:
+    - React aria Autocomplete : https://react-aria.adobe.com/Autocomplete
+group: "Form Inputs"
+order: 115
+---
+
+Autocomplete links a search field to the collection next to it: typing filters the items. With a Menu or a ListBox, arrow keys move through the list while focus stays in the field. The default filter ignores case and accents, so "leo" finds "Léo".
+
+Use a [Combo Box](/components/combo-box) to pick a value. Use Autocomplete to filter a collection.
+
+## Searchable menu
+
+<ComponentPreview component="examples.autocomplete-menu" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/autocomplete" />
+
+## Inline list
+
+No popover: search and check people in place.
+
+<ComponentPreview component="examples.autocomplete-people" />
+
+## Tags
+
+<ComponentPreview component="examples.autocomplete-tags" />
+
+## Inside a Select
+
+See the searchable example on [Select](/components/select#searchable).

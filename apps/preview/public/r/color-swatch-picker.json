@@ -1,0 +1,23 @@
+{
+  "name": "color-swatch-picker",
+  "type": "registry:ui",
+  "title": "Color Swatch Picker",
+  "description": "Choose one color from a palette of swatches.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-swatch-picker.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-swatch-picker.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorSwatchPicker as RACColorSwatchPicker,\n\tColorSwatchPickerItem as RACColorSwatchPickerItem,\n\ttype ColorSwatchPickerItemProps as RACColorSwatchPickerItemProps,\n\ttype ColorSwatchPickerProps as RACColorSwatchPickerProps,\n} from \"react-aria-components/ColorSwatchPicker\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport { ColorSwatch, type ColorSwatchProps } from \"./color-swatch\";\n\nexport interface ColorSwatchPickerProps extends RACColorSwatchPickerProps {}\n\n/** Une palette de couleurs predefinies ; une seule est selectionnee. */\nexport function ColorSwatchPicker({\n\tclassName,\n\t...props\n}: ColorSwatchPickerProps) {\n\treturn (\n\t\t<RACColorSwatchPicker\n\t\t\t{...props}\n\t\t\tdata-slot=\"color-swatch-picker\"\n\t\t\tclassName={composeRenderProps(className, (className, { layout }) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"flex gap-1.5\",\n\t\t\t\t\tlayout === \"stack\" ? \"flex-col\" : \"flex-wrap\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t/>\n\t);\n}\n\nexport interface ColorSwatchPickerItemProps\n\textends RACColorSwatchPickerItemProps,\n\t\tPick<ColorSwatchProps, \"size\" | \"shape\"> {}\n\nexport function ColorSwatchPickerItem({\n\tclassName,\n\tsize,\n\tshape = \"square\",\n\t...props\n}: ColorSwatchPickerItemProps) {\n\tconst radius = shape === \"circle\" ? \"rounded-full\" : \"rounded-(--radius-ui)\";\n\treturn (\n\t\t<RACColorSwatchPickerItem\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"group/swatch relative cursor-default outline-hidden\",\n\t\t\t\t\tradius,\n\t\t\t\t\t\"data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background\",\n\t\t\t\t\t\"data-disabled:opacity-40\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t>\n\t\t\t<ColorSwatch size={size} shape={shape} />\n\t\t\t<span\n\t\t\t\taria-hidden=\"true\"\n\t\t\t\tclassName={cx(\n\t\t\t\t\t\"pointer-events-none absolute inset-0 border-2 border-white opacity-0 outline-2 outline-title-foreground transition-opacity duration-(--duration-fast)\",\n\t\t\t\t\t\"group-data-selected/swatch:opacity-100 forced-color-adjust-none\",\n\t\t\t\t\tradius,\n\t\t\t\t)}\n\t\t\t/>\n\t\t</RACColorSwatchPickerItem>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/color-swatch",
+    "@jk-board/base"
+  ]
+}

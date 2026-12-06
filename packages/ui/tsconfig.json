@@ -1,0 +1,12 @@
+{
+	"extends": "../tooling/tsconfig.check.json",
+	"compilerOptions": {
+		"paths": {
+			"@/components/jk/*": ["./src/*"],
+			"@/lib/*": ["../core/src/lib/*"],
+			"@/hooks/*": ["../core/src/hooks/*"]
+		}
+	},
+	"include": ["**/*.ts", "**/*.tsx"],
+	"exclude": ["node_modules", "dist"]
+}

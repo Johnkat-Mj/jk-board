@@ -1,0 +1,31 @@
+---
+title: Progress List
+description: The steps of a process, and which ones are done.
+keywords: progress, steps, stepper, checkout, timeline
+links:
+    - React aria ProgressList : https://react-aria.adobe.com/ProgressList
+group: "Data Feedback"
+order: 95
+---
+
+## Demo
+
+`selectedKey` is the current step; the steps before it are completed. Each step announces its state, and the current one carries `aria-current="step"`.
+
+<ComponentPreview component="examples.progress-list-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/progress-list" />
+
+## Vertical
+
+`orientation="vertical"` stacks the steps and shows each `description`.
+
+<ComponentPreview component="examples.progress-list-tracking" />
+
+## With a progress bar
+
+<ComponentPreview component="examples.progress-list-upload" />
+
+A Progress List is not interactive. When the user moves between steps, use a [Wizard](/components/wizard).

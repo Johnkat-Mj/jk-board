@@ -1,0 +1,24 @@
+{
+  "name": "contact-form01",
+  "type": "registry:block",
+  "title": "Contact Form 01",
+  "description": "Contact form with subject select and message",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/forms/contact-form01.tsx",
+      "type": "registry:block",
+      "target": "components/contact-form01.tsx",
+      "content": "import { Button } from \"@/components/jk/button\";\nimport { Card } from \"@/components/jk/card\";\nimport { Checkbox } from \"@/components/jk/checkbox\";\nimport { Input, Label } from \"@/components/jk/input\";\nimport { Link } from \"@/components/jk/link\";\nimport {\n\tSelect,\n\tSelectContent,\n\tSelectItem,\n\tSelectTrigger,\n} from \"@/components/jk/select\";\nimport { Textarea } from \"@/components/jk/textarea\";\n\nexport const ContactForm01 = () => {\n\treturn (\n\t\t<div className=\"max-w-2xl px-4 mx-auto\">\n\t\t\t<Card className=\"p-6 sm:p-8 rounded-ui\" size=\"none\">\n\t\t\t\t<div className=\"mb-6\">\n\t\t\t\t\t<h2 className=\"text-2xl font-semibold text-title-foreground \">\n\t\t\t\t\t\tGet in Touch\n\t\t\t\t\t</h2>\n\t\t\t\t\t<p className=\"text-muted-foreground mt-2\">\n\t\t\t\t\t\tWe'd love to hear from you. Send us a message and we'll respond as\n\t\t\t\t\t\tsoon as possible.\n\t\t\t\t\t</p>\n\t\t\t\t</div>\n\t\t\t\t<form className=\"grid grid-cols-2 gap-y-6 gap-x-4\">\n\t\t\t\t\t<Input type=\"text\" placeholder=\"John\" label=\"First Name *\" />\n\t\t\t\t\t<Input type=\"text\" placeholder=\"Doe\" label=\"Last Name *\" />\n\n\t\t\t\t\t<Input\n\t\t\t\t\t\tid=\"email_ad\"\n\t\t\t\t\t\ttype=\"email\"\n\t\t\t\t\t\tplaceholder=\"john@example.com\"\n\t\t\t\t\t\tfieldGroupClass=\"col-span-full\"\n\t\t\t\t\t\tlabel=\"Email Address *\"\n\t\t\t\t\t/>\n\n\t\t\t\t\t<div className=\"flex flex-col space-y-2 col-span-full\">\n\t\t\t\t\t\t<Label>Subject</Label>\n\t\t\t\t\t\t<Select\n\t\t\t\t\t\t\taria-label=\"Subject\"\n\t\t\t\t\t\t\tplaceholder=\"Select…\"\n\t\t\t\t\t\t\tclassName=\"w-full\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<SelectTrigger />\n\t\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t\t<SelectItem id=\"General Inquiry\" textValue=\"General Inquiry\">\n\t\t\t\t\t\t\t\t\tGeneral Inquiry\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem\n\t\t\t\t\t\t\t\t\tid=\"Technical Support\"\n\t\t\t\t\t\t\t\t\ttextValue=\"Technical Support\"\n\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\tTechnical Support\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem id=\"Sales Question\" textValue=\"Sales Question\">\n\t\t\t\t\t\t\t\t\tSales Question\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem id=\"Partnership\" textValue=\"Partnership\">\n\t\t\t\t\t\t\t\t\tPartnership\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t\t</Select>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Textarea\n\t\t\t\t\t\tfieldGroupClass=\"col-span-full\"\n\t\t\t\t\t\tlabel=\"Message *\"\n\t\t\t\t\t\tplaceholder=\"Tell us how we can help you...\"\n\t\t\t\t\t\tclassName=\"h-32 resize-none pt-3\"\n\t\t\t\t\t/>\n\n\t\t\t\t\t<div className=\"flex items-center col-span-full\">\n\t\t\t\t\t\t<Checkbox id=\"agree\" className=\"mr-3\" isRequired />\n\t\t\t\t\t\t<Label htmlFor=\"agree\" className=\"text-sm text-foreground\">\n\t\t\t\t\t\t\tI agree to the{\" \"}\n\t\t\t\t\t\t\t<Link href=\"#\" className=\"text-primary hover:underline\">\n\t\t\t\t\t\t\t\tTerms of Service\n\t\t\t\t\t\t\t</Link>{\" \"}\n\t\t\t\t\t\t\tand{\" \"}\n\t\t\t\t\t\t\t<Link href=\"#\" className=\"text-primary hover:underline\">\n\t\t\t\t\t\t\t\tPrivacy Policy\n\t\t\t\t\t\t\t</Link>\n\t\t\t\t\t\t</Label>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex gap-4 col-span-full\">\n\t\t\t\t\t\t<Button type=\"submit\" size=\"sm\" className=\"justify-center flex-1\">\n\t\t\t\t\t\t\tSend Message\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button type=\"reset\" size=\"sm\" variant=\"outline\">\n\t\t\t\t\t\t\tClear Form\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</form>\n\t\t\t</Card>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/button",
+    "@jk-board/card",
+    "@jk-board/checkbox",
+    "@jk-board/input",
+    "@jk-board/link",
+    "@jk-board/select",
+    "@jk-board/textarea"
+  ]
+}

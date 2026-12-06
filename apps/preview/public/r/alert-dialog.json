@@ -1,0 +1,22 @@
+{
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "Alert Dialog",
+  "description": "A confirmation that needs an explicit answer.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/alert-dialog.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/alert-dialog.tsx",
+      "content": "\"use client\";\n\nimport { Button, type ButtonProps } from \"./button\";\nimport {\n\tDialogBody,\n\tDialogClose,\n\tDialogDescription,\n\tDialogFooter,\n\tDialogHeader,\n\tDialogTitle,\n} from \"./dialog\";\nimport { Modal, ModalContent } from \"./modal\";\n\n/**\n * Confirmation that interrupts the user: `role=\"alertdialog\"`, no light\n * dismiss (clicking outside or pressing Escape does not count as an answer\n * unless you opt in), and focus lands on the cancel action.\n */\nconst AlertDialog = Modal;\n\ninterface AlertDialogContentProps {\n\ttitle: string;\n\tdescription?: React.ReactNode;\n\t/** Label of the confirming action. */\n\tactionLabel?: string;\n\tcancelLabel?: string;\n\t/** `destructive` colore l'action de confirmation. */\n\tvariant?: ButtonProps[\"variant\"];\n\tonAction?: () => void;\n\tchildren?: React.ReactNode;\n\tsize?: React.ComponentProps<typeof ModalContent>[\"size\"];\n}\n\nconst AlertDialogContent = ({\n\ttitle,\n\tdescription,\n\tactionLabel = \"Confirm\",\n\tcancelLabel = \"Cancel\",\n\tvariant = \"default\",\n\tonAction,\n\tchildren,\n\tsize = \"sm\",\n}: AlertDialogContentProps) => (\n\t<ModalContent role=\"alertdialog\" isDismissable={false} size={size}>\n\t\t{({ close }) => (\n\t\t\t<>\n\t\t\t\t<DialogHeader>\n\t\t\t\t\t<DialogTitle>{title}</DialogTitle>\n\t\t\t\t\t{description && <DialogDescription>{description}</DialogDescription>}\n\t\t\t\t</DialogHeader>\n\t\t\t\t{children && <DialogBody>{children}</DialogBody>}\n\t\t\t\t<DialogFooter>\n\t\t\t\t\t<DialogClose autoFocus>{cancelLabel}</DialogClose>\n\t\t\t\t\t<Button\n\t\t\t\t\t\tvariant={variant}\n\t\t\t\t\t\tonPress={() => {\n\t\t\t\t\t\t\tonAction?.();\n\t\t\t\t\t\t\tclose();\n\t\t\t\t\t\t}}\n\t\t\t\t\t>\n\t\t\t\t\t\t{actionLabel}\n\t\t\t\t\t</Button>\n\t\t\t\t</DialogFooter>\n\t\t\t</>\n\t\t)}\n\t</ModalContent>\n);\n\nexport type { AlertDialogContentProps };\nexport { AlertDialog, AlertDialogContent };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,30 @@
+/*
+ * Gabarit du CSS principal d'une application qui consomme jk-board.
+ *
+ * Les deux seules valeurs a adapter par projet :
+ *   - le chemin relatif des `@reference` (ou `shadcn add @jk-board/base` a depose les
+ *     feuilles : `./styles/jk-board/...` si le CSS principal est `src/index.css`,
+ *     `./jk-board/...` s'il est `src/styles/globals.css`) ;
+ *   - les `prefixes` du plugin iconify, qui doivent correspondre aux jeux
+ *     d'icones reellement installes.
+ *
+ * Importer les tokens en forme `@import "..."` et NON `@import url(...)` : Tailwind v4
+ * ne resout lui-meme que la premiere forme, et doit voir le bloc `@theme inline`
+ * avant de resoudre les `@apply` des feuilles `@reference`-ees.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./jk-board/tokens.css";
+
+@reference "./jk-board/base.css";
+@reference "./jk-board/form.css";
+@reference "./jk-board/ui.css";
+@reference "./jk-board/utils.css";
+
+@plugin "@iconify/tailwind4" {
+	prefixes: ph, simple-icons;
+	scale: 1.2;
+}
+
+@custom-variant dark (&:is(.dark *));

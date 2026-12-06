@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./jk-board/tokens.css";
+
+@reference "./jk-board/base.css";
+@reference "./jk-board/form.css";
+@reference "./jk-board/ui.css";
+@reference "./jk-board/utils.css";
+
+@plugin "@iconify/tailwind4" {
+  prefixes: ph, hugeicons;
+  scale: 1.0;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+
+
+
+
+
+
+@layer base {
+  * {
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  html {
+    font-variation-settings: normal;
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
+  }
+}
+
+/*
+ * Entree de la page : une seule fois au chargement (evenement rare), opacite et
+ * 6px de translation, 240ms en --ease-out, decalee de 40ms par section
+ * (`--i`). Sans mouvement si l'utilisateur reduit les animations.
+ */
+@utility enter {
+  animation: enter 240ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes enter {
+    from {
+      opacity: 0;
+    }
+  }
+}

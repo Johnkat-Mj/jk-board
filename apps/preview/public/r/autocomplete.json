@@ -1,0 +1,22 @@
+{
+  "name": "autocomplete",
+  "type": "registry:ui",
+  "title": "Autocomplete",
+  "description": "Filter a Menu, ListBox, GridList or TagGroup from a search field.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/autocomplete.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/autocomplete.tsx",
+      "content": "\"use client\";\n\nimport {\n\ttype AutocompleteProps,\n\tAutocomplete as RACAutocomplete,\n\tuseFilter,\n} from \"react-aria-components/Autocomplete\";\n\n/**\n * Filtre une collection (Menu, ListBox, GridList, TagGroup, Table) a partir\n * d'un champ de recherche place dans le meme Autocomplete. Par defaut, le\n * filtre ignore la casse et les accents (« cafe » trouve « Café »).\n *\n * Avec un Menu ou un ListBox, les fleches parcourent la liste pendant que le\n * focus reste dans le champ (focus virtuel).\n */\nexport function Autocomplete({ filter, ...props }: AutocompleteProps) {\n\tconst { contains } = useFilter({ sensitivity: \"base\" });\n\treturn <RACAutocomplete filter={filter ?? contains} {...props} />;\n}\n\nexport type { AutocompleteProps };\nexport { useFilter };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

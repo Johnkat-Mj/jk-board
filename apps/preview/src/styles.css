@@ -1,0 +1,29 @@
+/*
+ * L'app de preview se cable exactement comme un projet utilisateur : elle possede
+ * `@import "tailwindcss"`, les `@reference` et le plugin iconify, et ne tire du
+ * package que les tokens et les feuilles jk-board.
+ *
+ * Les imports sont en forme `@import "..."` et NON `@import url(...)` : Tailwind v4
+ * resout lui-meme la premiere forme et voit donc le bloc `@theme inline` avant de
+ * resoudre les `@apply` des feuilles referencees. Avec `url()`, l'inlining est fait
+ * par postcss trop tard et `@apply border-ring/80` echoue.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "@jk-board/core/styles/tokens.css";
+@import "@jk-board/themes/css/default.css";
+
+@reference "@jk-board/core/styles/base.css";
+@reference "@jk-board/core/styles/form.css";
+@reference "@jk-board/core/styles/ui.css";
+@reference "@jk-board/core/styles/utils.css";
+
+/* Voir la note dans pro/src/styles/globals.css. */
+@source "../../../packages/ui/src";
+@source "../../../packages/blocks/src";
+
+@plugin "@iconify/tailwind4" {
+	prefixes: ph;
+	scale: 1.2;
+}

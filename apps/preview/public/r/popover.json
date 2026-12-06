@@ -1,0 +1,23 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "jk-board Popover Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/popover.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/popover.tsx",
+      "content": "import { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport type {\n\tDialogTriggerProps,\n\tPopoverProps as RAC_PopoverProps,\n} from \"react-aria-components/Popover\";\nimport {\n\tDialogTrigger as DialogTriggerPrimitive,\n\tOverlayArrow,\n\tPopover as RAC_Popover,\n} from \"react-aria-components/Popover\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDialogBody,\n\tDialogClose,\n\tDialogDescription,\n\tDialogFooter,\n\tDialogHeader,\n\tDialogTitle,\n\tDialogTrigger,\n} from \"./dialog\";\n\ntype PopoverProps = DialogTriggerProps;\nconst Popover = (props: PopoverProps) => {\n\treturn <DialogTriggerPrimitive {...props} />;\n};\n\nconst PopoverTitle = DialogTitle;\nconst PopoverHeader = DialogHeader;\nconst PopoverBody = DialogBody;\nconst PopoverFooter = DialogFooter;\n\ninterface PopoverContentProps extends RAC_PopoverProps {\n\tarrow?: boolean;\n\tref?: React.Ref<HTMLDivElement>;\n}\n\nconst PopoverContent = ({\n\tchildren,\n\tarrow = false,\n\tclassName,\n\tref,\n\t...props\n}: PopoverContentProps) => {\n\tconst offset = props.offset ?? (arrow ? 12 : 8);\n\treturn (\n\t\t<RAC_Popover\n\t\t\tref={ref}\n\t\t\toffset={offset}\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"group/popover min-w-(--trigger-width) max-w-xs origin-(--trigger-anchor-point)\",\n\t\t\t\t\t\"p-(--popover-padding) rounded-(--popover-radius)\",\n\t\t\t\t\t\"border border-(--popover-border) bg-popover text-(--control-text) shadow-(--popover-shadow)\",\n\t\t\t\t\t\"outline-hidden transition-transform \",\n\t\t\t\t\t\"sm:text-(length:--control-font-size)\",\n\t\t\t\t\t\"entering:fade-in entering:animate-in\",\n\t\t\t\t\t\"exiting:fade-out exiting:animate-out\",\n\t\t\t\t\t\"forced-colors:bg-[Canvas]\",\n\t\t\t\t\t\"popover-animation\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{(values) => (\n\t\t\t\t<>\n\t\t\t\t\t{arrow && (\n\t\t\t\t\t\t<OverlayArrow className=\"group\">\n\t\t\t\t\t\t\t<svg\n\t\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\t\twidth={12}\n\t\t\t\t\t\t\t\theight={12}\n\t\t\t\t\t\t\t\tviewBox=\"0 0 12 12\"\n\t\t\t\t\t\t\t\tclassName=\"block fill-overlay stroke-border group-placement-bottom:rotate-180 group-placement-left:-rotate-90 group-placement-right:rotate-90 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t<path d=\"M0 0 L6 6 L12 0\" />\n\t\t\t\t\t\t\t</svg>\n\t\t\t\t\t\t</OverlayArrow>\n\t\t\t\t\t)}\n\t\t\t\t\t{typeof children === \"function\" ? children(values) : children}\n\t\t\t\t</>\n\t\t\t)}\n\t\t</RAC_Popover>\n\t);\n};\n\nconst PopoverTrigger = DialogTrigger;\nconst PopoverClose = DialogClose;\nconst PopoverDescription = DialogDescription;\n\nexport type { PopoverProps, PopoverContentProps };\nexport {\n\tPopover,\n\tPopoverTrigger,\n\tPopoverClose,\n\tPopoverDescription,\n\tPopoverContent,\n\tPopoverBody,\n\tPopoverFooter,\n\tPopoverHeader,\n\tPopoverTitle,\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/dialog",
+    "@jk-board/base"
+  ]
+}

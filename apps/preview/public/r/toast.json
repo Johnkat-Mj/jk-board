@@ -1,0 +1,22 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Short messages that disappear on their own.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/toast.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/toast.tsx",
+      "content": "\"use client\";\n\nimport {\n\tButton,\n\tText,\n\tUNSTABLE_ToastContent as ToastContent,\n\tUNSTABLE_Toast as ToastPrimitive,\n\tUNSTABLE_ToastQueue as ToastQueue,\n\tUNSTABLE_ToastRegion as ToastRegion,\n} from \"react-aria-components/Toast\";\nimport { cx } from \"@/lib/utils\";\n\ntype ToastVariant = \"default\" | \"success\" | \"warning\" | \"destructive\";\n\ninterface ToastValue {\n\ttitle: string;\n\tdescription?: string;\n\tvariant?: ToastVariant;\n}\n\n/**\n * One queue for the whole app. Call `toast()` from anywhere (event handlers,\n * mutations, loaders) and mount `<Toaster />` once, near the root.\n *\n * react-aria still ships its toast under an `UNSTABLE_` prefix: the API can move\n * in a minor release. Everything that depends on it lives in this file.\n */\nconst toastQueue = new ToastQueue<ToastValue>({ maxVisibleToasts: 5 });\n\nconst toast = (value: ToastValue | string, options?: { timeout?: number }) =>\n\ttoastQueue.add(typeof value === \"string\" ? { title: value } : value, {\n\t\ttimeout: options?.timeout ?? 5000,\n\t});\n\nconst variants: Record<ToastVariant, string> = {\n\tdefault: \"\",\n\tsuccess: \"[--toast-accent:var(--color-success)]\",\n\twarning: \"[--toast-accent:var(--color-warning)]\",\n\tdestructive: \"[--toast-accent:var(--color-destructive)]\",\n};\n\nconst Toaster = ({ className }: { className?: string }) => (\n\t<ToastRegion\n\t\tqueue={toastQueue}\n\t\tclassName={cx(\n\t\t\t\"fixed right-4 bottom-4 z-100 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2 outline-hidden\",\n\t\t\tclassName,\n\t\t)}\n\t>\n\t\t{({ toast }) => (\n\t\t\t<ToastPrimitive\n\t\t\t\ttoast={toast}\n\t\t\t\tclassName={cx(\n\t\t\t\t\t\"relative flex items-start gap-3 rounded-ui border border-border bg-popover p-3.5 text-sm text-foreground shadow-lg outline-hidden\",\n\t\t\t\t\t\"border-l-4 border-l-(--toast-accent,var(--color-border-strong))\",\n\t\t\t\t\tvariants[toast.content.variant ?? \"default\"],\n\t\t\t\t)}\n\t\t\t>\n\t\t\t\t<ToastContent className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n\t\t\t\t\t<Text slot=\"title\" className=\"font-medium text-title-foreground\">\n\t\t\t\t\t\t{toast.content.title}\n\t\t\t\t\t</Text>\n\t\t\t\t\t{toast.content.description && (\n\t\t\t\t\t\t<Text slot=\"description\" className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t{toast.content.description}\n\t\t\t\t\t\t</Text>\n\t\t\t\t\t)}\n\t\t\t\t</ToastContent>\n\t\t\t\t<Button\n\t\t\t\t\tslot=\"close\"\n\t\t\t\t\taria-label=\"Dismiss\"\n\t\t\t\t\tclassName=\"flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-hidden data-hovered:bg-muted data-hovered:text-title-foreground focus-visible:ring-2 focus-visible:ring-ring/60\"\n\t\t\t\t>\n\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--x size-3.5\" />\n\t\t\t\t</Button>\n\t\t\t</ToastPrimitive>\n\t\t)}\n\t</ToastRegion>\n);\n\nexport type { ToastVariant, ToastValue };\nexport { Toaster, toast, toastQueue };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

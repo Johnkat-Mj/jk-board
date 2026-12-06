@@ -1,0 +1,21 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "jk-board Skeleton Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/skeleton.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/skeleton.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport { cx } from \"@/lib/utils\";\n\nexport interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n\tradius?: \"none\" | \"full\";\n\tbg?: boolean;\n}\n\nconst Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(\n\t({ className, radius = \"full\", bg = true, ...props }, ref) => {\n\t\treturn (\n\t\t\t<div\n\t\t\t\tclassName={cx(\n\t\t\t\t\t\"animate-pulse\",\n\t\t\t\t\tbg ? \"bg-muted\" : \"\",\n\t\t\t\t\tradius === \"full\" ? \"rounded-full\" : \"\",\n\t\t\t\t\tclassName,\n\t\t\t\t)}\n\t\t\t\tref={ref}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t);\n\t},\n);\nSkeleton.displayName = \"Skeleton\";\n\nexport { Skeleton };\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

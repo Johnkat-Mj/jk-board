@@ -1,0 +1,19 @@
+{
+  "name": "progress-bar-circle",
+  "type": "registry:ui",
+  "title": "Progress Bar Circle",
+  "description": "jk-board Circular Progress Bar Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/progress-bar-circle.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/progress-bar-circle.tsx",
+      "content": "\"use client\";\n\nimport { twMerge } from \"cn\";\nimport {\n\tProgressBar,\n\ttype ProgressBarProps,\n} from \"react-aria-components/ProgressBar\";\n\nexport type ProgressCircleProps = Omit<ProgressBarProps, \"className\"> & {\n\tclassName?: string;\n\tref?: React.RefObject<HTMLDivElement>;\n};\n\nexport const ProgressCircle = ({\n\tclassName,\n\tref,\n\t...props\n}: ProgressCircleProps) => {\n\tconst c = \"50%\";\n\tconst r = \"calc(50% - 2px)\";\n\treturn (\n\t\t<ProgressBar {...props} ref={ref}>\n\t\t\t{({ percentage, isIndeterminate }) => (\n\t\t\t\t<svg\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\tclassName={twMerge(\"size-4 shrink-0\", className)}\n\t\t\t\t\tviewBox=\"0 0 24 24\"\n\t\t\t\t\tfill=\"none\"\n\t\t\t\t\tdata-slot=\"icon\"\n\t\t\t\t>\n\t\t\t\t\t<circle\n\t\t\t\t\t\tcx={c}\n\t\t\t\t\t\tcy={c}\n\t\t\t\t\t\tr={r}\n\t\t\t\t\t\tstrokeWidth={3}\n\t\t\t\t\t\tstroke=\"currentColor\"\n\t\t\t\t\t\tstrokeOpacity={0.25}\n\t\t\t\t\t/>\n\t\t\t\t\t{!isIndeterminate ? (\n\t\t\t\t\t\t<circle\n\t\t\t\t\t\t\tcx={c}\n\t\t\t\t\t\t\tcy={c}\n\t\t\t\t\t\t\tr={r}\n\t\t\t\t\t\t\tstrokeWidth={3}\n\t\t\t\t\t\t\tstroke=\"currentColor\"\n\t\t\t\t\t\t\tpathLength={100}\n\t\t\t\t\t\t\tstrokeDasharray=\"100 200\"\n\t\t\t\t\t\t\tstrokeDashoffset={100 - (percentage ?? 0)}\n\t\t\t\t\t\t\tstrokeLinecap=\"round\"\n\t\t\t\t\t\t\ttransform=\"rotate(-90)\"\n\t\t\t\t\t\t\tclassName=\"origin-center\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<circle\n\t\t\t\t\t\t\tcx={c}\n\t\t\t\t\t\t\tcy={c}\n\t\t\t\t\t\t\tr={r}\n\t\t\t\t\t\t\tstrokeWidth={3}\n\t\t\t\t\t\t\tstroke=\"currentColor\"\n\t\t\t\t\t\t\tpathLength={100}\n\t\t\t\t\t\t\tstrokeDasharray=\"100 200\"\n\t\t\t\t\t\t\tstrokeDashoffset={100 - 30}\n\t\t\t\t\t\t\tstrokeLinecap=\"round\"\n\t\t\t\t\t\t\tclassName=\"origin-center animate-[spin_1s_cubic-bezier(0.4,0,0.2,1)_infinite]\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t)}\n\t\t\t\t</svg>\n\t\t\t)}\n\t\t</ProgressBar>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ]
+}

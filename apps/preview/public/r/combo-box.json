@@ -1,0 +1,26 @@
+{
+  "name": "combo-box",
+  "type": "registry:ui",
+  "title": "Combobox",
+  "description": "jk-board Combobox Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/combo-box.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/combo-box.tsx",
+      "content": "\"use client\";\n\nimport type {\n\tComboBoxProps as ComboBoxPrimitiveProps,\n\tComboBoxValueProps,\n\tListBoxProps,\n\tPopoverProps,\n} from \"react-aria-components\";\nimport {\n\tButton,\n\tComboBoxContext,\n\tComboBox as ComboBoxPrimitive,\n\tComboBoxValue as ComboBoxValuePrimitive,\n\tListBox,\n\tuseSlottedContext,\n} from \"react-aria-components\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDropdownDescription,\n\tDropdownItem,\n\tDropdownLabel,\n\tDropdownSection,\n\tItemIndicatorContext,\n\ttype ItemIndicatorOptions,\n} from \"./dropdown\";\nimport { Input, type InputProps } from \"./input\";\nimport { PopoverContent } from \"./popover\";\nimport { fieldStyles } from \"./text-field\";\n\ninterface ComboBoxProps<\n\tT extends object,\n\tM extends \"single\" | \"multiple\" = \"single\",\n> extends Omit<ComboBoxPrimitiveProps<T, M>, \"children\"> {\n\tchildren: React.ReactNode;\n}\n\nconst ComboBox = <\n\tT extends object,\n\tM extends \"single\" | \"multiple\" = \"single\",\n>({\n\tclassName,\n\t...props\n}: ComboBoxProps<T, M>) => {\n\treturn (\n\t\t<ComboBoxPrimitive\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(fieldStyles(), className),\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n};\n\ninterface ComboBoxListProps<T extends object>\n\textends Omit<ListBoxProps<T>, \"layout\" | \"orientation\">,\n\t\tPick<PopoverProps, \"placement\">,\n\t\tItemIndicatorOptions {\n\tpopover?: Omit<PopoverProps, \"children\">;\n}\n\nconst ComboBoxContent = <T extends object>({\n\tchildren,\n\titems,\n\tclassName,\n\tpopover,\n\tindicator,\n\tindicatorIcon,\n\tindicatorPosition,\n\t...props\n}: ComboBoxListProps<T>) => {\n\treturn (\n\t\t<ItemIndicatorContext\n\t\t\tvalue={{ indicator, indicatorIcon, indicatorPosition }}\n\t\t>\n\t\t\t<PopoverContent\n\t\t\t\tplacement={popover?.placement ?? \"bottom\"}\n\t\t\t\tclassName={composeRenderProps(popover?.className, (cls) =>\n\t\t\t\t\tcx(\n\t\t\t\t\t\t\"menu-surface min-w-(--trigger-width) scroll-py-1 overflow-y-auto overscroll-contain\",\n\t\t\t\t\t\tcls,\n\t\t\t\t\t),\n\t\t\t\t)}\n\t\t\t\t{...popover}\n\t\t\t>\n\t\t\t\t<ListBox\n\t\t\t\t\tlayout=\"stack\"\n\t\t\t\t\torientation=\"vertical\"\n\t\t\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\t\t\tcx(\n\t\t\t\t\t\t\t\"grid max-h-96 w-full grid-cols-[auto_1fr] flex-col gap-y-1 overflow-y-auto p-1 outline-hidden *:[[role='group']+[role=group]]:mt-4 *:[[role='group']+[role=separator]]:mt-1\",\n\t\t\t\t\t\t\tclassName,\n\t\t\t\t\t\t),\n\t\t\t\t\t)}\n\t\t\t\t\titems={items}\n\t\t\t\t\t{...props}\n\t\t\t\t>\n\t\t\t\t\t{children}\n\t\t\t\t</ListBox>\n\t\t\t</PopoverContent>\n\t\t</ItemIndicatorContext>\n\t);\n};\n\nconst ComboBoxInput = ({\n\tclassName,\n\tplaceholder,\n\twrapperClass = \"\",\n\t...rest\n}: InputProps & { wrapperClass?: string }) => {\n\tconst context = useSlottedContext(ComboBoxContext);\n\t// Pas de `throw` : au rendu serveur, React Aria construit d'abord la collection\n\t// sans le contexte du ComboBox ; le vrai rendu arrive juste apres.\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={cx(\"relative isolate block flex-1\", wrapperClass)}\n\t\t>\n\t\t\t<Input\n\t\t\t\tclassName={cx(\"pe-10\", className)}\n\t\t\t\t{...rest}\n\t\t\t\tplaceholder={placeholder}\n\t\t\t/>\n\t\t\t<Button className=\"absolute inset-e-0 top-0 grid h-full w-11 cursor-default place-content-center sm:w-9\">\n\t\t\t\t{!context?.inputValue && (\n\t\t\t\t\t<svg\n\t\t\t\t\t\tdata-slot=\"chevron\"\n\t\t\t\t\t\txmlns=\"http://www.w3.org/2000/svg\"\n\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\twidth={32}\n\t\t\t\t\t\theight={32}\n\t\t\t\t\t\tviewBox=\"0 0 256 256\"\n\t\t\t\t\t\tclassName=\"fill-muted-foreground -me-1 size-5 sm:size-4\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<path d=\"M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z\" />\n\t\t\t\t\t</svg>\n\t\t\t\t)}\n\t\t\t</Button>\n\t\t</span>\n\t);\n};\n\nconst ComboBoxSection = DropdownSection;\nconst ComboBoxItem = DropdownItem;\nconst ComboBoxLabel = DropdownLabel;\nconst ComboBoxDescription = DropdownDescription;\nconst ComboBoxValue = <T extends object>(props: ComboBoxValueProps<T>) => (\n\t<ComboBoxValuePrimitive data-slot=\"control\" {...props} />\n);\n\nexport type { ComboBoxProps, ComboBoxListProps };\nexport {\n\tComboBox,\n\tComboBoxInput,\n\tComboBoxContent,\n\tComboBoxItem,\n\tComboBoxLabel,\n\tComboBoxDescription,\n\tComboBoxSection,\n\tComboBoxValue,\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/text-field",
+    "@jk-board/input",
+    "@jk-board/dropdown",
+    "@jk-board/popover",
+    "@jk-board/base"
+  ]
+}

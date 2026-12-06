@@ -1,0 +1,19 @@
+{
+	"$comment": "Socle TS partage. Les alias `@/*` sont la CONVENTION CONSOMMATEUR : un fichier du registry s'importe exactement comme il s'importera dans le projet de l'utilisateur. C'est ce qui evite toute reecriture d'import au moment du serve.",
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true
+	}
+}

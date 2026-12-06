@@ -1,0 +1,22 @@
+{
+  "name": "heading",
+  "type": "registry:ui",
+  "title": "Heading",
+  "description": "jk-board Heading Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/heading.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/heading.tsx",
+      "content": "\"use client\";\n\nimport type { HeadingProps } from \"react-aria-components/Heading\";\nimport { Heading as RAC_Heading } from \"react-aria-components/Heading\";\nimport { cx } from \"@/lib/utils\";\n\ninterface JkHeadingProps extends HeadingProps {\n\tlevel?: 1 | 2 | 3 | 4 | 5;\n}\n\nconst levelSizeClasses = {\n\t1: \"text-3xl font-bold tracking-tight\",\n\t2: \"text-2xl font-semibold tracking-tight\",\n\t3: \"text-xl font-semibold\",\n\t4: \"text-lg font-medium\",\n\t5: \"text-base font-medium\",\n} as const;\n\nexport function Heading({ level = 1, className, ...props }: JkHeadingProps) {\n\tconst levelClass = levelSizeClasses[level] ?? levelSizeClasses[1];\n\n\treturn (\n\t\t<RAC_Heading\n\t\t\tlevel={level}\n\t\t\tdata-slot=\"heading\"\n\t\t\tclassName={cx(levelClass, \"text-title-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

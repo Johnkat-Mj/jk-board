@@ -1,0 +1,66 @@
+---
+title: Toggle Group
+description: Pressed buttons that work together, such as toolbars, segmented controls and view switchers.
+keywords: toggle, buttons, group, segmented control, toolbar, view switcher
+links:
+    - React aria ToggleButtonGroup : https://react-aria.adobe.com/ToggleButtonGroup
+group: "General & Navigation"
+order: 70
+---
+
+## Demo
+
+<ComponentPreview component="examples.demo-toggle-group" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/toggle-group" />
+
+`selectionMode="single"` (the default) keeps one value, like radio buttons; `disallowEmptySelection` keeps it from being cleared. `selectionMode="multiple"` keeps a set of keys. An icon-only item needs an `aria-label`.
+
+## Appearance
+
+`appearance`: `default` (a box around the buttons), `attached` (buttons that share their borders), or `segmented` (a track where the active button's background slides). `size` and `variant` apply to every item.
+
+<ComponentPreview component="examples.toggle-group-appearances" />
+
+## Segmented
+
+The muted track and raised thumb of the tabs, with text or icons.
+
+<ComponentPreview component="examples.toggle-group-segmented" />
+
+## Attached
+
+Buttons that share their borders: only the ends of the group are rounded.
+
+<ComponentPreview component="examples.toggle-group-attached" />
+
+## Multiple selection
+
+`variant="solid"` fills the selected items with the primary color.
+
+<ComponentPreview component="examples.toggle-group-multiple" />
+
+## View switcher
+
+<ComponentPreview component="examples.toggle-group-view" />
+
+## Vertical
+
+`orientation="vertical"` stacks the items at full width. `showCheckmark` adds a check at the end of the selected item, useful with text.
+
+<ComponentPreview component="examples.toggle-group-vertical" />
+
+## Disabled
+
+<ComponentPreview component="examples.toggle-group-disabled" />
+
+## Radius
+
+Items set inside the box (`default`, `segmented`) take `--radius-ui`, and the box adds its padding around them; `attached` rounds only its ends with `--radius-ui`. Change `--ui-radius` and the group follows.
+
+## Accessibility
+
+- With single selection, the group is a radio group and each item a radio; with multiple, items are toggle buttons with their pressed state.
+- One Tab stop per group; arrow keys move inside. Put several groups in a `Toolbar` to move between them with Tab.

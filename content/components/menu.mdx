@@ -1,0 +1,70 @@
+---
+title: Menu
+description: Dropdown list of actions triggered by a button.
+keywords: menu, dropdown, actions
+links:
+    - React Aria : https://react-aria.adobe.com/Menu
+    - IntentUI : http://intentui.com/docs/components/menu
+group: "Overlays & Disclosure"
+order: 90
+---
+
+## Demo
+<ComponentPreview noInTabs component="examples.menu-demo" />
+ 
+
+## Installation
+<Terminal command="npx shadcn@latest add @jk-board/menu" />
+
+
+## With icons
+
+<ComponentPreview component="examples.menu-with-icon" />
+
+
+
+## Checkbox items
+
+Set `selectionMode="multiple"` on `MenuContent` and each item becomes a checkbox: a check mark shows the items that are on, and the menu stays open so several can be toggled in a row. Keep the selection in state with `selectedKeys` and `onSelectionChange`.
+
+<ComponentPreview component="examples.menu-checkbox" />
+
+## Radio items
+
+With `selectionMode="single"` the items behave like radios: exactly one is on, shown with a dot. Add `disallowEmptySelection` so clicking the selected item does not clear it.
+
+<ComponentPreview component="examples.menu-radio" />
+
+## Mixed sections
+
+Selection is also set per `MenuSection`, so one menu can mix checkboxes, radios and plain actions, each group under its own header.
+
+<ComponentPreview component="examples.menu-sections" />
+
+<Callout type="note" title="Stable layout" message="The indicator column is reserved as soon as a menu has a selection mode, so labels do not move when an item is checked." />
+
+## Selection indicator
+
+When the menu (or a section) has a `selectionMode`, each item shows an indicator.
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `indicator` | `check`, `dot`, `checkbox`, `radio`, `none` | `dot` in `single`, `check` in `multiple` |
+| `indicatorIcon` | any node, replaces the check or the dot | none |
+| `indicatorPosition` | `start`, `end` | `start` |
+
+Set them on `MenuContent` for every item, or on a single item to override. The space for the indicator is reserved on every item whether it is selected or not, so selecting never shifts the labels. The indicator aligns with the first line of the item, even when the item has a description. Avoid `end` when items also show a keyboard shortcut.
+
+<ComponentPreview component="examples.menu-indicators" />
+
+## Checkbox and radio sections
+
+Each `MenuSection` can have its own `selectionMode`: checkboxes for visible columns, radios for sorting, and plain actions, in one menu.
+
+<ComponentPreview component="examples.menu-mixed-selection" />
+
+## Account menu
+
+A full composition: header, icons, descriptions, shortcuts, a link, a disabled item, a submenu with its own selection (check at the end), and a destructive action.
+
+<ComponentPreview component="examples.menu-account" />

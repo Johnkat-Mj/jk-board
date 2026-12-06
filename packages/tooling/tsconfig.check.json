@@ -1,0 +1,10 @@
+{
+	"$comment": "Verification de types seule : les packages de sources ne produisent aucun artefact, le registry distribue les .tsx tels quels. `types` est explicite parce que la decouverte automatique des @types ne remonte pas jusqu'a la racine du workspace depuis un package imbrique.",
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"composite": false,
+		"declaration": false,
+		"types": ["node", "react", "react-dom"]
+	}
+}

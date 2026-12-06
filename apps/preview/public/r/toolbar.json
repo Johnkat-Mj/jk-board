@@ -1,0 +1,22 @@
+{
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A group of controls with a single tab stop and arrow-key navigation.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/toolbar.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/toolbar.tsx",
+      "content": "\"use client\";\n\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { Group, type GroupProps } from \"react-aria-components/Group\";\nimport {\n\tSeparator as RACSeparator,\n\ttype SeparatorProps,\n} from \"react-aria-components/Separator\";\nimport { ToggleButtonGroupContext } from \"react-aria-components/ToggleButtonGroup\";\nimport {\n\tToolbar as RACToolbar,\n\ttype ToolbarProps as RACToolbarProps,\n} from \"react-aria-components/Toolbar\";\nimport { tv, type VariantProps } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\n\nconst toolbarStyles = tv({\n\tbase: \"flex flex-wrap gap-1\",\n\tvariants: {\n\t\torientation: {\n\t\t\thorizontal: \"flex-row items-center\",\n\t\t\tvertical: \"flex-col items-stretch\",\n\t\t},\n\t\tvariant: {\n\t\t\toutline:\n\t\t\t\t\"w-fit rounded-(--radius-lg) border border-border bg-background p-1 shadow-xs\",\n\t\t\tplain: \"\",\n\t\t},\n\t},\n\tdefaultVariants: { variant: \"outline\" },\n});\n\nexport interface ToolbarProps\n\textends RACToolbarProps,\n\t\tPick<VariantProps<typeof toolbarStyles>, \"variant\"> {}\n\n/**\n * Une barre d'outils : un seul arret de tabulation, les fleches passent d'un\n * controle a l'autre. Boutons, toggles, ToggleGroup, menus et champs s'y\n * placent tels quels.\n */\nexport function Toolbar({ className, variant, ...props }: ToolbarProps) {\n\treturn (\n\t\t<ToggleButtonGroupContext.Provider\n\t\t\tvalue={{ orientation: props.orientation }}\n\t\t>\n\t\t\t<RACToolbar\n\t\t\t\t{...props}\n\t\t\t\tdata-slot=\"toolbar\"\n\t\t\t\tclassName={composeRenderProps(className, (className, { orientation }) =>\n\t\t\t\t\ttoolbarStyles({ orientation, variant, className }),\n\t\t\t\t)}\n\t\t\t/>\n\t\t</ToggleButtonGroupContext.Provider>\n\t);\n}\n\n/** Regroupe des controles lies (avec un `aria-label`). */\nexport function ToolbarGroup({ className, ...props }: GroupProps) {\n\treturn (\n\t\t<Group\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\"flex items-center gap-1\", className),\n\t\t\t)}\n\t\t/>\n\t);\n}\n\n/**\n * Separateur. Vertical par defaut (pour une barre horizontale) ; passer\n * `orientation=\"horizontal\"` dans une barre verticale.\n */\nexport function ToolbarSeparator({\n\tclassName,\n\torientation = \"vertical\",\n\t...props\n}: SeparatorProps) {\n\treturn (\n\t\t<RACSeparator\n\t\t\t{...props}\n\t\t\torientation={orientation}\n\t\t\tclassName={cx(\n\t\t\t\t\"shrink-0 border-0 bg-border\",\n\t\t\t\torientation === \"vertical\"\n\t\t\t\t\t? \"mx-0.5 h-5 w-px self-center\"\n\t\t\t\t\t: \"my-0.5 h-px w-full\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

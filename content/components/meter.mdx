@@ -1,0 +1,54 @@
+---
+title: Meter
+description: A value within a known range, such as disk usage or a quota.
+keywords: meter, gauge, usage, quota, capacity
+links:
+    - React aria Meter : https://react-aria.adobe.com/Meter
+group: "Data Feedback"
+order: 100
+---
+
+## Demo
+
+<ComponentPreview component="examples.meter-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/meter" />
+
+## Meter or progress bar?
+
+A [progress bar](/components/progress-bar) shows how far a task has come and always moves toward done. A **meter** shows where a value sits in a range that is not a task: storage used, seats taken, battery left. react-aria exposes it as a separate role (`meter`) so assistive technology reads it correctly.
+
+By default the fill moves from success to warning to destructive as the value nears `maxValue`. Pass `variant` to pin a color.
+
+## Custom range and format
+
+<ComponentPreview component="examples.meter-custom" />
+
+## Breakdown
+
+The meter carries the accessible value; content passed as `children` renders under the bar, here a segmented breakdown.
+
+<ComponentPreview component="examples.meter-storage" />
+
+## When high is good
+
+`highIsGood` flips the colors for values where more is better, `valueLabel` replaces the percentage with words, and `thresholds` sets where the colors change.
+
+<ComponentPreview component="examples.meter-password" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | `0` |
+| `minValue` / `maxValue` | `number` | `0` / `100` |
+| `label` | `ReactNode` | none, linked with a `Label` |
+| `showValue` | `boolean` | `true` |
+| `variant` | `primary`, `success`, `warning`, `destructive` | automatic |
+| `formatOptions` | `Intl.NumberFormatOptions` | percent |
+| `valueLabel` | `ReactNode` | formatted value |
+| `highIsGood` | `boolean` | `false` |
+| `thresholds` | `{ warning, destructive }` in % | `70`, `90` |
+| `size` | `sm`, `md`, `lg` | `md` |

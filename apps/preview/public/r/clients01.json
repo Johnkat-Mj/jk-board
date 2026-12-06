@@ -1,0 +1,21 @@
+{
+  "name": "clients01",
+  "type": "registry:block",
+  "title": "Clients 01",
+  "description": "Top clients ranked by billing",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/clients01.tsx",
+      "type": "registry:block",
+      "target": "components/clients01.tsx",
+      "content": "import { cx } from \"@/lib/utils\";\n\nconst currency = \"€\";\nconst yearTotal = 455600;\nconst slowAfter = 30;\nconst clients = [\n\t{ name: \"Northwind Traders\", billed: 68400, days: 22 },\n\t{ name: \"Globex\", billed: 52100, days: 41 },\n\t{ name: \"Soylent Co.\", billed: 41800, days: 9 },\n\t{ name: \"Hooli\", billed: 33600, days: 14 },\n\t{ name: \"Initech\", billed: 27900, days: 27 },\n];\n\nconst top = Math.max(...clients.map((client) => client.billed), 1);\nconst share = Math.round(\n\t(clients.reduce((sum, client) => sum + client.billed, 0) /\n\t\tMath.max(yearTotal, 1)) *\n\t\t100,\n);\n\nexport const Clients01 = () => {\n\treturn (\n\t\t<section className=\"flex flex-col gap-3 rounded-card bg-background p-5 ring-1 ring-border\">\n\t\t\t<div className=\"flex items-baseline gap-3\">\n\t\t\t\t<h2 className=\"text-sm font-medium text-title-foreground\">\n\t\t\t\t\tTop clients\n\t\t\t\t</h2>\n\t\t\t\t<span className=\"hidden text-xs text-muted-foreground sm:inline\">\n\t\t\t\t\tbilled this year · {share}% from {clients.length} clients\n\t\t\t\t</span>\n\t\t\t\t<a\n\t\t\t\t\thref=\"/\"\n\t\t\t\t\tclassName=\"ms-auto text-xs font-medium text-title-foreground hover:underline\"\n\t\t\t\t>\n\t\t\t\t\tAll clients →\n\t\t\t\t</a>\n\t\t\t</div>\n\t\t\t<ul>\n\t\t\t\t{clients.map((client) => (\n\t\t\t\t\t<li\n\t\t\t\t\t\tkey={client.name}\n\t\t\t\t\t\tclassName=\"group grid h-9 grid-cols-[7.5rem_minmax(0,1fr)_2.5rem_2.75rem] items-center gap-3 border-t border-border text-xs first:border-t-0 sm:grid-cols-[9rem_minmax(0,1fr)_2.75rem_2.75rem]\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<span className=\"truncate text-foreground group-hover:text-title-foreground\">\n\t\t\t\t\t\t\t{client.name}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"flex items-center\">\n\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\tclassName=\"h-3 rounded-[2px] bg-title-foreground/80 transition-colors group-hover:bg-title-foreground\"\n\t\t\t\t\t\t\t\tstyle={{ width: `${((client.billed / top) * 78).toFixed(1)}%` }}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t<span className=\"ms-2 font-medium whitespace-nowrap text-title-foreground tabular-nums\">\n\t\t\t\t\t\t\t\t{currency}\n\t\t\t\t\t\t\t\t{client.billed.toLocaleString(\"en-US\")}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"text-end text-muted-foreground tabular-nums\">\n\t\t\t\t\t\t\t{Math.round((client.billed / Math.max(yearTotal, 1)) * 100)}%\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\"text-end tabular-nums\",\n\t\t\t\t\t\t\t\tclient.days > slowAfter\n\t\t\t\t\t\t\t\t\t? \"text-primary\"\n\t\t\t\t\t\t\t\t\t: \"text-muted-foreground\",\n\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\ttitle=\"Average days to pay\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{client.days} d\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</li>\n\t\t\t\t))}\n\t\t\t</ul>\n\t\t</section>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/base"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

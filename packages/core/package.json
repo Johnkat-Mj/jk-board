@@ -1,0 +1,25 @@
+{
+	"name": "@jk-board/core",
+	"version": "0.0.0",
+	"type": "module",
+	"exports": {
+		".": "./registry.ts",
+		"./items": "./items.ts",
+		"./styles/*": "./src/styles/*",
+		"./lib/*": "./src/lib/*",
+		"./hooks/*": "./src/hooks/*"
+	},
+	"scripts": {
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	},
+	"dependencies": {
+		"@jk-board/registry-core": "workspace:*",
+		"cn": "^0.5.2",
+		"react": "^19.2.0",
+		"tailwind-variants": "^3.2.2"
+	},
+	"devDependencies": {
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0"
+	}
+}

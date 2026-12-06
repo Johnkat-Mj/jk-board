@@ -1,0 +1,19 @@
+{
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "jk-board Toggle Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/toggle.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/toggle.tsx",
+      "content": "\"use client\";\n\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport type { ToggleButtonProps } from \"react-aria-components/ToggleButton\";\nimport { ToggleButton } from \"react-aria-components/ToggleButton\";\nimport { tv, type VariantProps } from \"tailwind-variants\";\n\n/** Variantes du toggle, a la shadcn : `default` ou `outline`, trois tailles. */\nexport const toggleVariants = tv({\n\tbase: [\n\t\t\"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-(--radius-ui) text-sm font-medium outline-none\",\n\t\t\"transition-[color,background-color,box-shadow,scale] duration-150 ease-(--ease-out)\",\n\t\t\"hover:bg-(--overlay-light) hover:text-title-foreground\",\n\t\t\"data-selected:bg-muted data-selected:text-title-foreground\",\n\t\t\"data-focus-visible:ring-3 data-focus-visible:ring-ring/40\",\n\t\t\"data-disabled:pointer-events-none data-disabled:opacity-50\",\n\t\t\"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\t\"data-pressed:scale-[0.97] motion-reduce:data-pressed:scale-100\",\n\t],\n\tvariants: {\n\t\tvariant: {\n\t\t\tdefault: \"bg-transparent text-foreground\",\n\t\t\toutline: \"border border-border bg-transparent text-foreground shadow-xs\",\n\t\t\t// Active : le fond primaire. Pour un etat « allume » tres visible.\n\t\t\tsolid:\n\t\t\t\t\"bg-transparent text-foreground data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary/90\",\n\t\t},\n\t\tsize: {\n\t\t\txs: \"h-7 min-w-7 gap-1 px-1.5 text-xs\",\n\t\t\tdefault: \"h-9 min-w-9 px-2\",\n\t\t\tsm: \"h-8 min-w-8 px-1.5\",\n\t\t\tlg: \"h-10 min-w-10 px-2.5\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tvariant: \"default\",\n\t\tsize: \"default\",\n\t},\n});\n\nexport type ToggleVariants = VariantProps<typeof toggleVariants>;\nexport type ToggleSize = NonNullable<ToggleVariants[\"size\"]>;\n\nexport interface ToggleProps extends ToggleButtonProps, ToggleVariants {\n\tref?: React.Ref<HTMLButtonElement>;\n}\n\nexport function Toggle({\n\tclassName,\n\tvariant,\n\tsize,\n\tref,\n\t...props\n}: ToggleProps) {\n\treturn (\n\t\t<ToggleButton\n\t\t\tref={ref}\n\t\t\tdata-slot=\"toggle\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\ttoggleVariants({ variant, size, className }),\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ]
+}

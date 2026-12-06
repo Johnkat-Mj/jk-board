@@ -1,0 +1,51 @@
+---
+title: Token Field
+description: A text field with inline tokens, for tags, mentions, structured search and multi-select.
+keywords: token field, tokens, tags input, mentions, chips, prompt, multi-select
+links:
+    - React aria TokenField : https://react-aria.adobe.com/TokenField
+group: "Form Inputs"
+order: 125
+---
+
+## Demo
+
+<ComponentPreview component="examples.token-field-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/token-field" />
+
+## Value
+
+The value is a `TokenFieldValue`: a sequence of text and token segments. Control it with `value` and `onChange`; `toString()` returns the plain text.
+
+<ComponentPreview component="examples.token-field-controlled" />
+
+## Tokenization
+
+A subclass decides how typed text becomes tokens. `TokenizingFieldValue` turns every match of a regular expression into a token (the demo above uses #hashtags and @mentions). `TagFieldValue` closes a tag on a comma, a space or `Enter`.
+
+<ComponentPreview component="examples.token-field-tags" />
+
+## Mentions and commands
+
+With an `Autocomplete`, a Popover anchored to the typed character (`getTargetRect` with `tokenFieldPositionToDOMRange`) offers completions. Arrow keys choose, `Enter` inserts the token, and focus stays in the field.
+
+<ComponentPreview component="examples.token-field-mentions" />
+
+## Structured search
+
+<ComponentPreview component="examples.token-field-search" />
+
+## Multi-select ComboBox
+
+A TokenField as the input of a `ComboBox` with `selectionMode="multiple"`. `ComboBoxTokenFieldValue` keeps the tokens and the selected keys in sync.
+
+<ComponentPreview component="examples.token-field-combobox" />
+
+## Prompt composer
+
+<ComponentPreview component="examples.token-field-prompt" />
+
+Use a [Tag Field](/components/tag-field) when tags should sit below the input, and a [Tag Group](/components/tag-group) to display or filter tags.

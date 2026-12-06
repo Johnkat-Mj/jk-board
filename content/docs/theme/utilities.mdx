@@ -1,0 +1,68 @@
+---
+title: Colors and Variants
+description: Badge and Alert variants, and the tinted colors jk-board adds
+group: "Design System"
+order: 40
+---
+
+Badge, Alert, Button and Toggle follow the shadcn API: a single `variant` prop, written with Tailwind utilities in the component file. jk-board adds three colors on top of shadcn — `success`, `warning` and `info` — with the tokens they need.
+
+<PreviewUI>
+<DemoUI />
+</PreviewUI>
+
+## Badge and Alert variants
+
+| Variant | Badge | Alert |
+|---------|-------|-------|
+| `default` | Primary fill | Card surface |
+| `secondary` | Muted fill | — |
+| `outline` | Border only | — |
+| `destructive` | Destructive fill | Tinted, destructive text |
+| `success` | Tinted, success text | Tinted, success text |
+| `warning` | Tinted, warning text | Tinted, warning text |
+| `info` | Tinted, info text | Tinted, info text |
+
+## Corners
+
+Badge and Alert take a `radius` prop: `default` follows the theme radius, `none` squares the corners, and Badge also accepts `full` for a pill. Callout forwards it to its Alert.
+
+```tsx
+<Badge variant="success" radius="full">Live</Badge>
+<Callout type="important" radius="none">…</Callout>
+```
+
+## Tinted text tokens
+
+A tinted badge or alert keeps the hue of its color and clamps its lightness, so the text stays readable on the tinted background in light and dark. jk-board exposes that as tokens:
+
+| Token | Utility |
+|-------|---------|
+| `--success-text` | `text-success-text` |
+| `--warning-text` | `text-warning-text` |
+| `--info-text` | `text-info-text` |
+| `--destructive-text` | `text-destructive-text` |
+
+Use them for your own tinted surfaces:
+
+```tsx
+<span className="rounded-md bg-success/12 px-2 py-0.5 text-success-text">
+  Paid
+</span>
+```
+
+## Card Utility
+
+The `ui-card` utility provides base card styling:
+
+| Utility | Effect |
+|---------|--------|
+| `ui-card` | Padding and border radius via `--card-padding` and `--card-radius` |
+
+Customize by overriding:
+- `--card-padding` — Padding size
+- `--card-radius` — Border radius
+
+## Inner Radius
+
+The `inner-radius` utility calculates `calc(var(--card-radius) - var(--card-padding))` for elements nested inside cards, ensuring proper visual alignment.

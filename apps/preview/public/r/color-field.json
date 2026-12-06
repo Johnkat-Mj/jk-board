@@ -1,0 +1,23 @@
+{
+  "name": "color-field",
+  "type": "registry:ui",
+  "title": "Color Field",
+  "description": "Type a color as hex, or a single channel as a number.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-field.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-field.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorField as RACColorField,\n\ttype ColorFieldProps as RACColorFieldProps,\n\tInput as RACInput,\n\ttype ValidationResult,\n} from \"react-aria-components/ColorField\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDescription,\n\tFieldError,\n\ttype InputSize,\n\tinputVariants,\n\tLabel,\n} from \"./input\";\n\nexport interface ColorFieldProps extends RACColorFieldProps {\n\tlabel?: string;\n\tdescription?: string;\n\terrorMessage?: string | ((validation: ValidationResult) => string);\n\tplaceholder?: string;\n\tsize?: Exclude<InputSize, \"none\">;\n\t/** Element affiche dans le champ, a gauche (par exemple un ColorSwatch). */\n\tprefix?: React.ReactNode;\n}\n\n/**\n * Saisie d'une couleur en texte : hexadecimal par defaut, ou un seul canal\n * avec `channel` (« red », « hue »...) et `colorSpace`. Les fleches haut/bas\n * incrementent la valeur.\n */\nexport function ColorField({\n\tlabel,\n\tdescription,\n\terrorMessage,\n\tplaceholder,\n\tsize = \"md\",\n\tprefix,\n\tclassName,\n\t...props\n}: ColorFieldProps) {\n\treturn (\n\t\t<RACColorField\n\t\t\t{...props}\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\"group flex flex-col gap-2\", className),\n\t\t\t)}\n\t\t>\n\t\t\t{label && <Label>{label}</Label>}\n\t\t\t<div className=\"relative flex items-center\">\n\t\t\t\t{prefix && (\n\t\t\t\t\t<span className=\"pointer-events-none absolute inset-s-2.5 flex items-center\">\n\t\t\t\t\t\t{prefix}\n\t\t\t\t\t</span>\n\t\t\t\t)}\n\t\t\t\t<RACInput\n\t\t\t\t\tplaceholder={placeholder}\n\t\t\t\t\tclassName={inputVariants({\n\t\t\t\t\t\tsize,\n\t\t\t\t\t\tclassName: cx(\n\t\t\t\t\t\t\t\"w-full font-mono tabular-nums uppercase placeholder:normal-case\",\n\t\t\t\t\t\t\tprefix ? \"ps-10\" : \"\",\n\t\t\t\t\t\t),\n\t\t\t\t\t})}\n\t\t\t\t/>\n\t\t\t</div>\n\t\t\t{description && <Description>{description}</Description>}\n\t\t\t<FieldError>{errorMessage}</FieldError>\n\t\t</RACColorField>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"paths": {
+			"@/components/jk/*": ["./packages/ui/src/*"],
+			"@/blocks/*": ["./packages/blocks/src/*"],
+			"@/lib/*": ["./packages/core/src/lib/*"],
+			"@/hooks/*": ["./packages/core/src/hooks/*"]
+		}
+	},
+	"include": ["registry.ts", "packages/**/*.ts", "packages/**/*.tsx"],
+	"exclude": ["**/node_modules", "**/dist"]
+}

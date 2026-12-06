@@ -1,0 +1,21 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "jk-board Separator Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/separator.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/separator.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cx } from \"@/lib/utils\";\n\nconst LABEL_SIZES = {\n\tdefault: \"divider-custom-1\",\n\t\"2\": \"divider-custom-2\",\n\t\"3\": \"divider-custom-3\",\n} as const;\n\nconst PLACEMENTS = {\n\tstart: \"justify-start\",\n\tmiddle: \"justify-center\",\n\tend: \"justify-end\",\n} as const;\n\nconst HR_SIZES = {\n\tdefault: \"\",\n\t\"2\": \"border-2\",\n\t\"3\": \"border-3\",\n\t\"4\": \"border-4\",\n} as const;\n\ntype SeparatorSize = keyof typeof LABEL_SIZES;\ntype LabelPlacement = keyof typeof PLACEMENTS;\n\ninterface SeparatorProps extends React.HTMLAttributes<HTMLElement> {\n\tsize?: SeparatorSize;\n\tlabel?: React.ReactNode;\n\tlabelPlacement?: LabelPlacement;\n\tlabelClass?: string;\n}\n\nexport const Separator = React.forwardRef<HTMLElement, SeparatorProps>(\n\t(\n\t\t{\n\t\t\tsize = \"default\",\n\t\t\tlabel,\n\t\t\tlabelPlacement = \"start\",\n\t\t\tlabelClass,\n\t\t\tclassName,\n\t\t\t...props\n\t\t},\n\t\tref,\n\t) => {\n\t\tif (label) {\n\t\t\treturn (\n\t\t\t\t<div\n\t\t\t\t\tref={ref as React.RefObject<HTMLDivElement>}\n\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\"divider-custom w-full flex items-center\",\n\t\t\t\t\t\tLABEL_SIZES[size],\n\t\t\t\t\t\tPLACEMENTS[labelPlacement] ?? \"justify-start\",\n\t\t\t\t\t\tclassName,\n\t\t\t\t\t)}\n\t\t\t\t\t{...props}\n\t\t\t\t>\n\t\t\t\t\t<span className={labelClass}>{label}</span>\n\t\t\t\t</div>\n\t\t\t);\n\t\t}\n\n\t\treturn (\n\t\t\t<hr\n\t\t\t\tref={ref as React.RefObject<HTMLHRElement>}\n\t\t\t\tclassName={cx(\"w-full\", HR_SIZES[size], className)}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t);\n\t},\n);\n\nSeparator.displayName = \"Separator\";\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

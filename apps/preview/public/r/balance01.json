@@ -1,0 +1,24 @@
+{
+  "name": "balance01",
+  "type": "registry:block",
+  "title": "Balance 01",
+  "description": "Account balance card with sparkline",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/balance01.tsx",
+      "type": "registry:block",
+      "target": "components/balance01.tsx",
+      "content": "import { Badge } from \"@/components/jk/badge\";\nimport { Button } from \"@/components/jk/button\";\nimport { Card } from \"@/components/jk/card\";\nimport { Icon } from \"@/components/jk/icon\";\n\nconst balance = [12, 18, 15, 22, 19, 27, 24, 31, 28, 36, 33, 41];\nconst line = balance\n\t.map(\n\t\t(value, index) =>\n\t\t\t`${((index / (balance.length - 1)) * 300).toFixed(1)},${(64 - (value / 41) * 56).toFixed(1)}`,\n\t)\n\t.join(\" L\");\n\nexport const Balance01 = () => {\n\treturn (\n\t\t<Card className=\"mx-auto flex w-full max-w-sm flex-col overflow-hidden [--ui-padding:0px]\">\n\t\t\t<div className=\"flex flex-col gap-3 p-5 pb-0\">\n\t\t\t\t<span className=\"flex items-center justify-between\">\n\t\t\t\t\t<span className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\tAvailable balance\n\t\t\t\t\t</span>\n\t\t\t\t\t<Badge variant=\"warning\" className=\"gap-1.5\">\n\t\t\t\t\t\t<span className=\"size-1.5 animate-pulse rounded-full bg-current\" />\n\t\t\t\t\t\tIn review\n\t\t\t\t\t</Badge>\n\t\t\t\t</span>\n\t\t\t\t<span className=\"text-4xl font-semibold tracking-tight text-title-foreground tabular-nums\">\n\t\t\t\t\t€12,480<span className=\"text-muted-foreground\">.20</span>\n\t\t\t\t</span>\n\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t<span className=\"font-medium text-success\">+€3,214</span> since last\n\t\t\t\t\tweek\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t<svg\n\t\t\t\tviewBox=\"0 0 300 68\"\n\t\t\t\tpreserveAspectRatio=\"none\"\n\t\t\t\tclassName=\"mt-2 h-20 w-full text-primary\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t>\n\t\t\t\t<defs>\n\t\t\t\t\t<linearGradient id=\"jk-balance-fill\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n\t\t\t\t\t\t<stop offset=\"0\" stopColor=\"currentColor\" stopOpacity=\".28\" />\n\t\t\t\t\t\t<stop offset=\"1\" stopColor=\"currentColor\" stopOpacity=\"0\" />\n\t\t\t\t\t</linearGradient>\n\t\t\t\t</defs>\n\t\t\t\t<path d={`M${line} L300,68 L0,68 Z`} fill=\"url(#jk-balance-fill)\" />\n\t\t\t\t<path\n\t\t\t\t\td={`M${line}`}\n\t\t\t\t\tfill=\"none\"\n\t\t\t\t\tstroke=\"currentColor\"\n\t\t\t\t\tstrokeWidth=\"2\"\n\t\t\t\t\tvectorEffect=\"non-scaling-stroke\"\n\t\t\t\t\tstrokeLinejoin=\"round\"\n\t\t\t\t/>\n\t\t\t</svg>\n\t\t\t<div className=\"flex gap-2 border-t border-border bg-muted/40 p-3\">\n\t\t\t\t<Button\n\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\tclassName=\"flex-1 justify-center bg-background\"\n\t\t\t\t>\n\t\t\t\t\tStatement\n\t\t\t\t</Button>\n\t\t\t\t<Button size=\"sm\" className=\"flex-1 justify-center gap-1.5\">\n\t\t\t\t\t<Icon name=\"ph--arrow-up-right\" size=\"xs\" />\n\t\t\t\t\tWithdraw\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</Card>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/badge",
+    "@jk-board/button",
+    "@jk-board/card",
+    "@jk-board/icon"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

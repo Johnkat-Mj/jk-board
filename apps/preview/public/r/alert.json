@@ -1,0 +1,21 @@
+{
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "jk-board Alert Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/alert.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/alert.tsx",
+      "content": "import { tv, type VariantProps } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\n\n/**\n * Alerte, a la shadcn : `Alert`, `AlertTitle`, `AlertDescription`. La grille\n * icone + texte ne s'applique qu'avec `AlertTitle` ou `AlertDescription` : un\n * contenu libre garde sa mise en page. L'icone peut etre un `svg` ou une\n * icone `.iconify`. `success`, `warning` et `info` sont les couleurs jk-board.\n */\nexport const alertVariants = tv({\n\tbase: [\n\t\t\"relative w-full border px-4 py-3 text-sm\",\n\t\t// Grille icone + texte, seulement avec AlertTitle / AlertDescription.\n\t\t\"has-[>[data-slot=alert-title],>[data-slot=alert-description]]:grid has-[>[data-slot=alert-title],>[data-slot=alert-description]]:grid-cols-[0_1fr] has-[>[data-slot=alert-title],>[data-slot=alert-description]]:items-start has-[>[data-slot=alert-title],>[data-slot=alert-description]]:gap-y-0.5 has-[>[data-slot=alert-title],>[data-slot=alert-description]]:has-[>svg,>.iconify]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>[data-slot=alert-title],>[data-slot=alert-description]]:has-[>svg,>.iconify]:gap-x-3 has-[>[data-slot=alert-title],>[data-slot=alert-description]]:[&>svg]:size-4 has-[>[data-slot=alert-title],>[data-slot=alert-description]]:[&>svg]:translate-y-0.5 has-[>[data-slot=alert-title],>[data-slot=alert-description]]:[&>svg]:text-current has-[>[data-slot=alert-title],>[data-slot=alert-description]]:[&>.iconify]:size-4 has-[>[data-slot=alert-title],>[data-slot=alert-description]]:[&>.iconify]:translate-y-0.5\",\n\t],\n\tvariants: {\n\t\tvariant: {\n\t\t\tdefault: \"border-border bg-card text-card-foreground\",\n\t\t\tdestructive:\n\t\t\t\t\"border-destructive/30 bg-destructive/6 text-destructive-text *:data-[slot=alert-description]:text-destructive-text/90\",\n\t\t\tsuccess:\n\t\t\t\t\"border-success/30 bg-success/8 text-success-text *:data-[slot=alert-description]:text-success-text/90\",\n\t\t\twarning:\n\t\t\t\t\"border-warning/35 bg-warning/10 text-warning-text *:data-[slot=alert-description]:text-warning-text/90\",\n\t\t\tinfo: \"border-info/30 bg-info/8 text-info-text *:data-[slot=alert-description]:text-info-text/90\",\n\t\t},\n\t\tradius: {\n\t\t\tdefault: \"rounded-(--radius-ui)\",\n\t\t\tnone: \"rounded-none\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tvariant: \"default\",\n\t\tradius: \"default\",\n\t},\n});\n\nexport type AlertVariants = VariantProps<typeof alertVariants>;\n\nexport interface AlertProps\n\textends React.ComponentProps<\"div\">,\n\t\tAlertVariants {}\n\nexport const Alert = ({ className, variant, radius, ...props }: AlertProps) => (\n\t<div\n\t\tdata-slot=\"alert\"\n\t\trole=\"alert\"\n\t\tclassName={alertVariants({ variant, radius, className })}\n\t\t{...props}\n\t/>\n);\n\nexport const AlertTitle = ({\n\tclassName,\n\t...props\n}: React.ComponentProps<\"div\">) => (\n\t<div\n\t\tdata-slot=\"alert-title\"\n\t\tclassName={cx(\n\t\t\t\"col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...props}\n\t/>\n);\n\nexport const AlertDescription = ({\n\tclassName,\n\t...props\n}: React.ComponentProps<\"div\">) => (\n\t<div\n\t\tdata-slot=\"alert-description\"\n\t\tclassName={cx(\n\t\t\t\"col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...props}\n\t/>\n);\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "analytics04",
+  "type": "registry:block",
+  "title": "Analytics 04",
+  "description": "Billing overview composed from the pro dashboard cards",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/analytics04.tsx",
+      "type": "registry:block",
+      "target": "components/analytics04.tsx",
+      "content": "import { Cashflow01 } from \"@/components/cashflow01\";\nimport { Clients01 } from \"@/components/clients01\";\nimport { Due01 } from \"@/components/due01\";\nimport { Metrics01 } from \"@/components/metrics01\";\nimport { Outstanding01 } from \"@/components/outstanding01\";\nimport { Payments01 } from \"@/components/payments01\";\nimport { Table04 } from \"@/components/table04\";\n\n/** A billing overview composed from the pro dashboard cards. */\nexport const Analytics04 = () => {\n\treturn (\n\t\t<div className=\"flex flex-col gap-4 p-4 sm:p-6\">\n\t\t\t<div className=\"flex flex-col gap-1\">\n\t\t\t\t<span className=\"font-mono text-[11px] font-medium tracking-[.08em] text-muted-foreground uppercase\">\n\t\t\t\t\tFri 16 Oct · Week 42\n\t\t\t\t</span>\n\t\t\t\t<h1 className=\"text-lg font-medium tracking-tight text-title-foreground\">\n\t\t\t\t\tGood morning, Ines\n\t\t\t\t</h1>\n\t\t\t</div>\n\t\t\t<Outstanding01 />\n\t\t\t<Metrics01 />\n\t\t\t<div className=\"grid gap-4 xl:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]\">\n\t\t\t\t<div className=\"flex min-w-0 flex-col gap-4\">\n\t\t\t\t\t<Cashflow01 />\n\t\t\t\t\t<Clients01 />\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex flex-col gap-4\">\n\t\t\t\t\t<Due01 />\n\t\t\t\t\t<Payments01 />\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<Table04 />\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/cashflow01",
+    "@jk-board/clients01",
+    "@jk-board/due01",
+    "@jk-board/metrics01",
+    "@jk-board/outstanding01",
+    "@jk-board/payments01",
+    "@jk-board/table04"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

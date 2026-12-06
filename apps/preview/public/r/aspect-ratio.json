@@ -1,0 +1,18 @@
+{
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "jk-board Aspect Ratio Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/aspect-ratio.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { tv } from \"tailwind-variants\";\n\nconst aspectVariants = tv({\n\tbase: \"aspect-square\",\n\tvariants: {\n\t\taspect: {\n\t\t\tvideo: \"aspect-video\",\n\t\t\tsquare: \"aspect-square\",\n\t\t\t\"35mm-film\": \"aspect-35mm-film\",\n\t\t\t\"standard-tv\": \"aspect-standard-tv\",\n\t\t\tultrawide: \"aspect-ultrawide\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\taspect: \"video\",\n\t},\n});\n\ntype AspectRatioProps = {\n\taspect?: \"video\" | \"square\" | \"35mm-film\" | \"standard-tv\" | \"ultrawide\";\n\tclassName?: string;\n} & ComponentProps<\"div\">;\n\nexport const AspectRatio = ({\n\taspect = \"video\",\n\tclassName,\n\t...rest\n}: AspectRatioProps) => {\n\treturn <div className={aspectVariants({ aspect, className })} {...rest} />;\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ]
+}

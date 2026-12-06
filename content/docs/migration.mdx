@@ -1,0 +1,207 @@
+---
+title: Migration Guide
+description: Start using jk-board in an existing shadcn/ui project
+keywords: migration, shadcn, switch, upgrade, react-aria
+group: "Getting Started"
+order: 60
+---
+
+This guide shows how to adopt jk-board components alongside your existing shadcn/ui setup. You can migrate incrementally — install jk-board components as you need them without removing shadcn/ui.
+
+## Why jk-board?
+
+jk-board offers:
+
+- **Full theming system** with 17 built-in theme presets
+- **React Aria Components** for better accessibility
+- **Same component API as shadcn** — `variant` and `size`, plus `success`, `warning` and `info` colors
+- **Pre-built blocks** for common page layouts
+- **Familiar to shadcn users** — same registry-based installation model
+
+## Migration Strategy
+
+You can use jk-board and shadcn/ui **side-by-side**. No need to replace everything at once.
+
+**Recommended approach:**
+1. Install jk-board base + icons
+2. Start using jk-board components in new pages
+3. Gradually replace shadcn components when building new features
+4. Keep shadcn components where they're working fine
+
+## Setup: 7 Steps
+
+**Step 1: Register the @jk-board namespace**
+```bash
+bunx shadcn@latest registry add @jk-board=https://jk-ui.unoforge.com/r/{name}.json
+```
+
+**Step 2: Install an icon library** (if not already done)
+```bash
+# Phosphor (jk-board default)
+bun add -D @iconify-json/ph
+```
+
+**Step 3: Install jk-board/base**
+```bash
+bunx shadcn add @jk-board/base
+```
+
+**Step 4: Update your main CSS**
+
+Add these references to your main CSS file:
+```css
+@reference "./jk-board/base.css";
+@reference "./jk-board/form.css";
+@reference "./jk-board/ui.css";
+@reference "./jk-board/utils.css";
+```
+
+(You may need to add the `@plugin "@iconify/tailwind4"` block if not already present — see [Installation](/docs/installation))
+
+**Step 5: Update components.json** (if needed)
+```json
+{
+  "iconLibrary": "ph"
+}
+```
+
+**Step 6: Start installing jk-board components**
+```bash
+bunx shadcn add @jk-board/button
+bunx shadcn add @jk-board/card
+bunx shadcn add @jk-board/input
+```
+
+**Step 7: Use them alongside shadcn/ui**
+
+You can now use both:
+```tsx
+// shadcn/ui (existing)
+import { Button as ShadcnButton } from "@/components/ui/button"
+
+// jk-board (new)
+import { Button } from "@/components/jk/button"
+
+export function MyComponent() {
+  return (
+    <>
+      <ShadcnButton>Old shadcn button</ShadcnButton>
+      <Button>New jk-board button</Button>
+    </>
+  )
+}
+```
+
+## Key Differences from shadcn/ui
+
+### Button
+
+**shadcn/ui:**
+```tsx
+<Button>Click me</Button>
+<Button variant="destructive">Delete</Button>
+```
+
+**jk-board:**
+```tsx
+<Button>Click me</Button>
+<Button variant="destructive">Delete</Button>
+```
+
+The props are the same. jk-board adds the `success`, `warning` and `info` variants.
+
+### Input
+
+**shadcn/ui:**
+```tsx
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+<div>
+  <Label htmlFor="email">Email</Label>
+  <Input id="email" type="email" />
+</div>
+```
+
+**jk-board:**
+```tsx
+import { Input } from "@/components/jk/input"
+
+<Input label="Email" type="email" />
+```
+
+jk-board's `Input` includes a built-in `label` prop.
+
+### Dialog → Modal
+
+**shadcn/ui:**
+```tsx
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>Content</DialogContent>
+</Dialog>
+```
+
+**jk-board:**
+```tsx
+<Modal>
+  <Button>Open</Button>
+  <ModalContent>Content</ModalContent>
+</Modal>
+```
+
+Both work fine — choose based on your needs.
+
+## Coexistence Tips
+
+**File organization:**
+```
+components/
+├── ui/              # shadcn/ui components
+│   ├── button.tsx
+│   ├── input.tsx
+│   └── ...
+├── jk/              # jk-board components
+│   ├── button.tsx
+│   ├── input.tsx
+│   └── ...
+└── atoms/           # Your custom components
+```
+
+**Avoid naming conflicts:**
+
+In `components.json`, make sure both registries coexist:
+```json
+{
+  "registries": {
+    "default": "https://ui.shadcn.com/r",
+    "@jk-board": "https://jk-ui.unoforge.com/r/{name}.json"
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
+  }
+}
+```
+
+**CSS colors:**
+
+jk-board uses the same semantic token names as shadcn/ui, so your existing theme colors will work for both.
+
+## Full Migration Path (Optional)
+
+If you want to migrate completely to jk-board:
+
+1. Install all jk-board components you need
+2. Gradually replace `@/components/ui/{name}` imports with `@/components/jk/{name}`
+3. Update component usage to match jk-board APIs
+4. Remove shadcn/ui components from `components/ui/`
+5. Uninstall Radix dependencies: `bun remove @radix-ui/*`
+
+But remember: partial adoption works great too. Use what makes sense for your project.
+
+## Need Help?
+
+- Check [Components](/components) for individual jk-board component docs
+- Visit [Theming](/docs/theme) for customization
+- Read [Working with AI](/docs/ai) to give your assistant accurate jk-board knowledge

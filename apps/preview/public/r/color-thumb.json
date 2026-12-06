@@ -1,0 +1,22 @@
+{
+  "name": "color-thumb",
+  "type": "registry:ui",
+  "title": "Color Thumb",
+  "description": "The draggable handle shared by ColorArea, ColorSlider and ColorWheel.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-thumb.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-thumb.tsx",
+      "content": "\"use client\";\n\nimport {\n\ttype ColorThumbProps,\n\tColorThumb as RACColorThumb,\n} from \"react-aria-components/ColorThumb\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\n\n/**\n * La poignee commune a ColorArea, ColorSlider et ColorWheel. Elle prend la\n * couleur courante en fond ; React Aria la positionne via `defaultStyle`.\n */\nexport function ColorThumb({ className, style, ...props }: ColorThumbProps) {\n\treturn (\n\t\t<RACColorThumb\n\t\t\t{...props}\n\t\t\tdata-slot=\"color-thumb\"\n\t\t\tstyle={composeRenderProps(\n\t\t\t\tstyle,\n\t\t\t\t(style, { defaultStyle, isDisabled }) => ({\n\t\t\t\t\t...defaultStyle,\n\t\t\t\t\tbackgroundColor: isDisabled\n\t\t\t\t\t\t? undefined\n\t\t\t\t\t\t: defaultStyle.backgroundColor,\n\t\t\t\t\t...style,\n\t\t\t\t}),\n\t\t\t)}\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"top-1/2 left-1/2 box-border size-5 rounded-full border-2 border-white\",\n\t\t\t\t\t\"shadow-[0_0_0_1px_rgb(0_0_0/0.35),inset_0_0_0_1px_rgb(0_0_0/0.25)]\",\n\t\t\t\t\t\"transition-[width,height] duration-(--duration-fast) ease-(--ease-out) motion-reduce:transition-none\",\n\t\t\t\t\t\"data-dragging:size-6 data-focus-visible:size-7\",\n\t\t\t\t\t\"data-disabled:border-border data-disabled:bg-muted\",\n\t\t\t\t\t\"forced-colors:data-disabled:bg-[GrayText]\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

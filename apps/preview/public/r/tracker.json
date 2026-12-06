@@ -1,0 +1,22 @@
+{
+  "name": "tracker",
+  "type": "registry:ui",
+  "title": "Tracker",
+  "description": "jk-board Tracker Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/tracker.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/tracker.tsx",
+      "content": "\"use client\";\n\nimport { twJoin, twMerge } from \"cn\";\nimport { useState } from \"react\";\nimport { Pressable } from \"react-aria-components/Pressable\";\nimport { Tooltip, TooltipContent } from \"./tooltip\";\n\ninterface TrackerBlockProps {\n\tkey?: string | number;\n\tcolor?: string;\n\ttooltip?: string;\n\tdefaultBackgroundColor?: string;\n\tdisabledTooltip?: boolean;\n}\n\nconst Block = ({\n\tcolor,\n\ttooltip,\n\tdisabledTooltip,\n\tdefaultBackgroundColor = \"bg-secondary\",\n}: TrackerBlockProps) => {\n\tconst [open, setOpen] = useState(false);\n\n\treturn disabledTooltip ? (\n\t\t<div className=\"size-full overflow-hidden px-[0.5px] transition first:rounded-s-sm first:ps-0 last:rounded-e-sm last:pe-0 sm:px-px\">\n\t\t\t<div\n\t\t\t\tclassName={twJoin(\n\t\t\t\t\t\"size-full rounded-[1px]\",\n\t\t\t\t\tcolor || defaultBackgroundColor,\n\t\t\t\t\t\"hover:opacity-50\",\n\t\t\t\t)}\n\t\t\t/>\n\t\t</div>\n\t) : (\n\t\t<Tooltip isOpen={open} onOpenChange={setOpen} delay={0} closeDelay={0}>\n\t\t\t<Pressable onPress={() => setOpen(true)}>\n\t\t\t\t<div\n\t\t\t\t\trole=\"img\"\n\t\t\t\t\taria-label={tooltip}\n\t\t\t\t\tclassName=\"size-full overflow-hidden px-[0.5px] transition first:rounded-s-sm first:ps-0 last:rounded-e-sm last:pe-0 sm:px-px\"\n\t\t\t\t>\n\t\t\t\t\t<div\n\t\t\t\t\t\tclassName={twJoin(\n\t\t\t\t\t\t\t\"size-full rounded-[1px]\",\n\t\t\t\t\t\t\tcolor || defaultBackgroundColor,\n\t\t\t\t\t\t\t\"hover:opacity-50\",\n\t\t\t\t\t\t)}\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t</Pressable>\n\t\t\t<TooltipContent\n\t\t\t\tarrow={false}\n\t\t\t\toffset={10}\n\t\t\t\tplacement=\"top\"\n\t\t\t\tinverse\n\t\t\t\tclassName=\"px-2 py-1.5 text-xs\"\n\t\t\t>\n\t\t\t\t{tooltip}\n\t\t\t</TooltipContent>\n\t\t</Tooltip>\n\t);\n};\n\ninterface TrackerProps\n\textends React.ComponentProps<\"div\">,\n\t\tPick<TrackerBlockProps, \"disabledTooltip\"> {\n\tdata: TrackerBlockProps[];\n\tdefaultBackgroundColor?: string;\n}\n\nconst Tracker = ({\n\tdata = [],\n\tdisabledTooltip = false,\n\tclassName,\n\tref,\n\t...props\n}: TrackerProps) => {\n\treturn (\n\t\t<div\n\t\t\tref={ref}\n\t\t\tclassName={twMerge(\"group flex h-8 w-full items-center\", className)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{data.map(({ key, ...block }, index) => (\n\t\t\t\t// `key` est retire du spread : React refuse une prop `key` etalee.\n\t\t\t\t<Block\n\t\t\t\t\tkey={key ?? index}\n\t\t\t\t\tdisabledTooltip={disabledTooltip}\n\t\t\t\t\t{...block}\n\t\t\t\t/>\n\t\t\t))}\n\t\t</div>\n\t);\n};\n\nexport { Tracker, type TrackerBlockProps };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/tooltip"
+  ]
+}

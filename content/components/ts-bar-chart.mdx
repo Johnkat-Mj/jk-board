@@ -1,0 +1,78 @@
+---
+title: Bar Chart (TanStack)
+description: Vertical or horizontal bars, grouped or stacked, with a highlight and a forecast, drawn with TanStack Charts.
+keywords: chart, bar chart, tanstack charts, stacked, ranking, forecast
+links:
+    - TanStack Charts : https://tanstack.com/charts
+group: "Visualizations"
+order: 97
+---
+
+## Demo
+
+<ComponentPreview component="examples.ts-bar-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/ts-bar-chart" />
+
+Several series sit side by side. Each bar is a little lighter at the top and has a fine outline a shade darker, and the other bars step back while one is focused.
+
+## Highlight one bar
+
+`highlight` takes a value of the `index` column. That bar keeps its color, the others turn pale: the current month, the best week, the selected item.
+
+<ComponentPreview component="examples.ts-bar-highlight" />
+
+## Stacked
+
+`layout="stacked"` stacks the series, for parts of one total.
+
+<ComponentPreview component="examples.ts-bar-stacked" />
+
+## Flat bars and breakdown
+
+`flatBars` drops the gradient and the outline, `segmentGap` separates the stacked segments, and `tooltipVariant="breakdown"` gives the tooltip more room to detail a total. `axisFormat` and `tooltipFormat` let the axis stay short (`12k`) while the tooltip shows the full value.
+
+<ComponentPreview component="examples.ts-bar-flat" />
+
+## Forecast
+
+`forecast={3}` marks the last three categories as projected: pale bars with a dashed outline.
+
+<ComponentPreview component="examples.ts-bar-forecast" />
+
+## Ranking
+
+`orientation="horizontal"` lays the bars down, which suits long labels and rankings. `valueLabels` writes each value at the end of its bar and drops the value axis.
+
+<ComponentPreview component="examples.ts-bar-ranking" />
+
+## Single series
+
+With one series and no highlight, it is a plain bar chart and the legend is hidden.
+
+<ComponentPreview component="examples.ts-bar-single" />
+
+## Props
+
+The [Line Chart](/components/ts-line-chart) page lists the shared props (`config`, `title`, `value`, `delta`, `action`, `yFormat`…). The bar chart adds:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `layout` | `"grouped"`, `"stacked"` | `"grouped"` |
+| `orientation` | `"vertical"`, `"horizontal"` | `"vertical"` |
+| `highlight` | a value of the `index` column | none |
+| `forecast` | number of projected categories, from the end | `0` |
+| `valueLabels` | `boolean` | `false` |
+| `flatBars` | `boolean`, no gradient or outline, square corners | `false` |
+| `barRadius` | corner radius in pixels | `6`, `5` horizontal, `0` with `flatBars` |
+| `barMaxThickness` | maximum bar thickness in pixels | `28`, `20` horizontal |
+| `segmentGap` | gap between stacked segments in pixels | `0` |
+| `solidGrid` | `boolean`, solid grid lines | `false` |
+| `axisFormat` | `(value) => string` | `yFormat` |
+| `tooltipFormat` | `(value) => string` | `yFormat` |
+| `tooltipTitle` | `string`, or `(category) => string` | the category |
+| `tooltipVariant` | `"default"`, `"breakdown"` | `"default"` |
+| `height` | number of pixels, or `"auto"` to size it with `chartClassName` | `280` |
+| `chartClassName` | classes of the chart itself, for example `h-60! lg:h-80!` | none |

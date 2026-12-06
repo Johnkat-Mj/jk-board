@@ -1,0 +1,21 @@
+{
+  "name": "kpi07",
+  "type": "registry:block",
+  "title": "KPI 07",
+  "description": "KPI cards with trends",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/kpi07.tsx",
+      "type": "registry:block",
+      "target": "components/kpi07.tsx",
+      "content": "import { Card } from \"@/components/jk/card\";\n\nexport const Kpi07 = () => {\n\treturn (\n\t\t<div className=\"max-w-7xl px-4 mx-auto\">\n\t\t\t<Card className=\"block w-full\" size=\"md\">\n\t\t\t\t<h2 className=\"block text-title-foreground  text-lg font-medium\">\n\t\t\t\t\tOverview\n\t\t\t\t</h2>\n\t\t\t\t<p className=\"text-muted-foreground mt-1 text-sm\">\n\t\t\t\t\tVisualize your main activities data\n\t\t\t\t</p>\n\t\t\t\t<div className=\"mt-6 grid gap-6 divide-y sm:grid-cols-2 divide-border-card sm:divide-x lg:divide-y-0 lg:grid-cols-4\">\n\t\t\t\t\t<div className=\"sm:pr-6\">\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-sm\">New Orders</span>\n\t\t\t\t\t\t<div className=\"mt-2 flex items-center justify-between gap-3\">\n\t\t\t\t\t\t\t<span className=\"block text-title-foreground  text-xl font-semibold\">\n\t\t\t\t\t\t\t\t639400\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center text-success\">\n\t\t\t\t\t\t\t\t<span className=\"size-4 iconify ph--trend-up mr-1.5\"></span>\n\t\t\t\t\t\t\t\t<p className=\"text-sm\">32%</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"max-lg:border-r-0 pt-6 sm:pl-6 lg:pr-6 sm:pt-0\">\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-sm\">New Customers</span>\n\t\t\t\t\t\t<div className=\"mt-2 flex items-center justify-between gap-3\">\n\t\t\t\t\t\t\t<span className=\"block text-title-foreground  text-xl font-semibold\">\n\t\t\t\t\t\t\t\t478000\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center text-danger\">\n\t\t\t\t\t\t\t\t<span className=\"size-4 iconify ph--trend-down mr-1.5\"></span>\n\t\t\t\t\t\t\t\t<p className=\"text-sm\">15%</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"max-lg:border-l-0 pt-6 sm:pr-6 lg:pl-6 sm:pt-0\">\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-sm\">New Customers</span>\n\t\t\t\t\t\t<div className=\"mt-2 flex items-center justify-between gap-3\">\n\t\t\t\t\t\t\t<span className=\"block text-title-foreground  text-xl font-semibold\">\n\t\t\t\t\t\t\t\t478000\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center text-danger\">\n\t\t\t\t\t\t\t\t<span className=\"size-4 iconify ph--trend-down mr-1.5\"></span>\n\t\t\t\t\t\t\t\t<p className=\"text-sm\">15%</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"pt-6 max-lg:border-l-0 sm:pt-0\">\n\t\t\t\t\t\t<span className=\"text-muted-foreground text-sm\">New Customers</span>\n\t\t\t\t\t\t<div className=\"mt-2 flex items-center justify-between gap-3\">\n\t\t\t\t\t\t\t<span className=\"block text-title-foreground  text-xl font-semibold\">\n\t\t\t\t\t\t\t\t478000\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center text-danger\">\n\t\t\t\t\t\t\t\t<span className=\"size-4 iconify ph--trend-down mr-1.5\"></span>\n\t\t\t\t\t\t\t\t<p className=\"text-sm\">15%</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</Card>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/card"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

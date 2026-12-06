@@ -1,0 +1,74 @@
+---
+title: Theming
+description: Customize JK-BOARD semantic tokens from your main CSS file
+group: "Design System"
+order: 10
+---
+
+JK-BOARD keeps theming shadcn-friendly: semantic values, dark-mode values, component variables, and Tailwind mappings live directly in the main CSS file declared in `components.json`.
+
+Installing `@jk-board/base` (via `bunx shadcn add @jk-board/base`) adds the default variables to that file. It does not create a second palette or theme file.
+
+## File responsibilities
+
+| File | Responsibility |
+|---|---|
+| Main CSS file | `:root`, `.dark`, `@theme inline`, global component variables, imports and references |
+| `styles/jk-board/ui.css` | Shared sizing and layout utilities |
+| `styles/jk-board/base.css`, `form.css`, `utils.css` | Structural, form, state, and helper utilities |
+
+## Semantic values
+
+Customize the values already present in the main CSS:
+
+```css
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.01 260);
+  --primary: oklch(0.52 0.14 215);
+  --primary-foreground: oklch(1 0 0);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.92 0.01 260);
+}
+
+.dark {
+  --background: oklch(0.14 0.01 260);
+  --foreground: oklch(0.9 0.01 260);
+  --primary: oklch(0.62 0.15 215);
+}
+```
+
+Use the standard shadcn vocabulary in application components:
+
+```tsx
+<section className="bg-background text-foreground">
+  <div className="border border-border bg-card" />
+</section>
+```
+
+## Palette policy
+
+Primary, secondary, accent, and state colors use direct values. JK-BOARD does not require unused `50–950` scales for every color family. Gray may keep a complete scale because neutral surfaces, borders, and text frequently need several levels.
+
+Add another shade only when the product actually consumes it.
+
+## Extended roles
+
+JK-BOARD retains a small set of distinct roles used by its utilities: `title-foreground`, `subtitle-foreground`, `subtle`, `surface-background`, `overlay`, `border-strong`, `border-card`, and `border-input`. These are declared once in the `@jk-board/base` defaults and only overridden by a theme preset when the palette calls for it.
+
+There are no public `bg-bg`, `text-fg`, or `danger` aliases. Use `bg-background`, `text-foreground`, and `destructive`.
+
+## Variants
+
+Variants live in each component file, as Tailwind classes, and read the semantic values above:
+
+```tsx
+<Button variant="outline">Cancel</Button>
+<Badge variant="success">Paid</Badge>
+```
+
+See [Button Variants](/docs/theme/buttons) and [Colors and Variants](/docs/theme/utilities).
+
+Theme presets are optional. Installing `@jk-board/theme-{name}` updates the semantic values in the same main CSS file.
+
+See [Colors](/docs/theme/colors) for the token map.

@@ -1,0 +1,28 @@
+{
+  "name": "input-date",
+  "type": "registry:ui",
+  "title": "Input Date",
+  "description": "jk-board Input Date Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/input-date.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/input-date.tsx",
+      "content": "\"use client\";\n\nimport {\n\tDateField as AriaDateField,\n\ttype DateFieldProps as AriaDateFieldProps,\n\tDateInput as AriaDateInput,\n\tcomposeRenderProps,\n\ttype DateInputProps,\n\tDateSegment,\n\ttype DateValue,\n\ttype ValidationResult,\n} from \"react-aria-components\";\nimport { tv } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDescription,\n\tFieldError,\n\ttype InputSize,\n\tinputGroupVariants,\n\tLabel,\n} from \"./input\";\n\nexport interface DateFieldProps<T extends DateValue>\n\textends AriaDateFieldProps<T> {\n\tlabel?: string;\n\tdescription?: string;\n\tsize?: InputSize;\n\tborder?: boolean;\n\tbgNone?: boolean;\n\tradius?: boolean;\n\terrorMessage?: string | ((validation: ValidationResult) => string);\n}\n\nexport function InputDate<T extends DateValue>({\n\tlabel,\n\tdescription,\n\terrorMessage,\n\tsize,\n\tradius = true,\n\t...props\n}: DateFieldProps<T>) {\n\treturn (\n\t\t<AriaDateField\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (cls) =>\n\t\t\t\tcx(\"flex flex-col gap-1\", cls),\n\t\t\t)}\n\t\t>\n\t\t\t{label ? <Label>{label}</Label> : null}\n\t\t\t<DateInput\n\t\t\t\tclassName={inputGroupVariants({\n\t\t\t\t\tsize,\n\t\t\t\t\tradius,\n\t\t\t\t})}\n\t\t\t/>\n\t\t\t{description && <Description>{description}</Description>}\n\t\t\t<FieldError>{errorMessage}</FieldError>\n\t\t</AriaDateField>\n\t);\n}\n\nconst segmentStyles = tv({\n\tbase: \"inline px-0.5 py-px whitespace-nowrap type-literal:p-0 rounded outline outline-0 forced-color-adjust-none caret-transparent text-muted-foreground forced-colors:text-[ButtonText] [-webkit-tap-highlight-color:transparent]\",\n\tvariants: {\n\t\tisPlaceholder: {\n\t\t\ttrue: \"ui-data-segment-placeholder\",\n\t\t},\n\t\tisDisabled: {\n\t\t\ttrue: \"text-border-strong/80 forced-colors:text-[GrayText]\",\n\t\t},\n\t\tisFocused: {\n\t\t\ttrue: \"ui-date-segment\",\n\t\t},\n\t},\n});\n\nexport function DateInput(\n\tprops: Omit<DateInputProps, \"children\"> & { unStyled?: boolean },\n) {\n\treturn (\n\t\t<AriaDateInput\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (cls) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"inline px-3 text-sm leading-8.5 font-sans cursor-text data-disabled:cursor-default whitespace-nowrap overflow-x-auto scrollbar-none\",\n\t\t\t\t\tcls,\n\t\t\t\t),\n\t\t\t)}\n\t\t>\n\t\t\t{(segment) => <DateSegment segment={segment} className={segmentStyles} />}\n\t\t</AriaDateInput>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ],
+  "cssVars": {
+    "light": {
+      "date-segment-focus-bg": "var(--primary)",
+      "date-segment-focus-fg": "var(--primary-foreground)"
+    }
+  }
+}

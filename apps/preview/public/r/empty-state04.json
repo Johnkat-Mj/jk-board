@@ -1,0 +1,23 @@
+{
+  "name": "empty-state04",
+  "type": "registry:block",
+  "title": "Empty State 04",
+  "description": "Full-page empty state with badge and call to action",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/empty-state/empty-state04.tsx",
+      "type": "registry:block",
+      "target": "components/empty-state.tsx",
+      "content": "import { Badge } from \"@/components/jk/badge\";\nimport { Button } from \"@/components/jk/button\";\nimport { Link } from \"@/components/jk/link\";\n\nexport const EmptyState04 = () => {\n\treturn (\n\t\t<div className=\"px-4 py-6 md:px-6 mx-auto max-w-3xl\">\n\t\t\t<div className=\"w-full flex flex-col items-center text-center\">\n\t\t\t\t<Badge variant=\"secondary\" className=\"gap-1\">\n\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--lightbulb size-3\" />\n\t\t\t\t\tGetting started\n\t\t\t\t</Badge>\n\n\t\t\t\t<div className=\"relative mt-8\">\n\t\t\t\t\t<div className=\"size-24 border border-border bg-muted/60 text-foreground d-flex-place-center rounded-3xl\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"size-10 iconify ph--chart-bar text-muted-foreground\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"absolute -top-2 -right-3 size-8 border border-border bg-muted/60 text-foreground d-flex-place-center rounded-full border-4 border-background\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify ph--sparkle size-4 text-muted-foreground\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"absolute -bottom-2 -left-3 size-8 border border-border bg-muted/60 text-foreground d-flex-place-center rounded-full border-4 border-background\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify ph--trend-up size-4 text-muted-foreground\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</span>\n\t\t\t\t</div>\n\n\t\t\t\t<h2 className=\"text-foreground text-xl font-semibold tracking-tight mt-7\">\n\t\t\t\t\tVisualize your first report\n\t\t\t\t</h2>\n\t\t\t\t<p className=\"text-muted-foreground text-sm mt-2.5 max-w-md leading-relaxed\">\n\t\t\t\t\tConnect a data source and jk-board will turn it into interactive\n\t\t\t\t\tcharts, KPIs, and tables you can share with your team.\n\t\t\t\t</p>\n\n\t\t\t\t<div className=\"flex flex-wrap items-center justify-center gap-3 mt-8\">\n\t\t\t\t\t<Button className=\"justify-center\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify ph--plus size-4 mr-1.5\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\tConnect data source\n\t\t\t\t\t</Button>\n\t\t\t\t\t<Button variant=\"outline\" className=\"justify-center\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify ph--file-dashed size-4 mr-1.5\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\tBrowse templates\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\n\t\t\t\t<p className=\"text-sm text-muted-foreground mt-6\">\n\t\t\t\t\tNot sure where to start?\n\t\t\t\t\t<Link href=\"#\" className=\"font-medium text-primary ml-1\">\n\t\t\t\t\t\tRead the docs\n\t\t\t\t\t</Link>\n\t\t\t\t</p>\n\t\t\t</div>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/badge",
+    "@jk-board/button",
+    "@jk-board/link"
+  ]
+}

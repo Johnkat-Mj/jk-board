@@ -1,0 +1,93 @@
+<a href="https://jk-ui.unoforge.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/cover-dark.png">
+    <img src="./.github/assets/cover-light.png" alt="jk-board: ship dashboards with AI that look handcrafted">
+  </picture>
+</a>
+
+# jk-board
+
+React components, blocks, themes and dashboard templates, built on [React Aria](https://react-aria.adobe.com/) and [Tailwind CSS v4](https://tailwindcss.com/). You install them with the [shadcn](https://ui.shadcn.com/) CLI: the source is copied into your project, and you own it.
+
+[Documentation](https://jk-ui.unoforge.com/docs/introduction) · [Components](https://jk-ui.unoforge.com/components/button) · [Blocks](https://jk-ui.unoforge.com/blocks) · [Themes](https://jk-ui.unoforge.com/themes) · [Templates](https://jk-ui.unoforge.com/templates)
+
+## Quick start
+
+Set up shadcn with the React Aria base, then register jk-board:
+
+```bash
+bunx shadcn@latest init --base aria
+bunx shadcn@latest registry add @jk-board=https://jk-ui.unoforge.com/r/{name}.json
+bunx shadcn@latest add @jk-board/base
+```
+
+Add the jk-board styles to your main CSS file, as shown in the [installation guide](https://jk-ui.unoforge.com/docs/installation). Then add what you need:
+
+```bash
+bunx shadcn@latest add @jk-board/button
+```
+
+```tsx
+import { Button } from "@/components/jk/button"
+
+export function Example() {
+  return <Button>Save changes</Button>
+}
+```
+
+## Templates
+
+Complete dashboards, free. Download only the one you want with [degit](https://github.com/Rich-Harris/degit), without cloning this repository:
+
+```bash
+npx degit Johnkat-Mj/ui/templates/kasa-sales my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<table>
+<tr>
+<td width="50%"><a href="./templates/commerce-dashboard"><img src="./templates/commerce-dashboard/screenshot.webp" alt="ShopFlow Commerce"></a><br><a href="./templates/commerce-dashboard"><b>ShopFlow Commerce</b></a> · E-commerce</td>
+<td width="50%"><a href="./templates/kasa-sales"><img src="./templates/kasa-sales/screenshot.webp" alt="Kasa Sales"></a><br><a href="./templates/kasa-sales"><b>Kasa Sales</b></a> · Sales</td>
+</tr>
+<tr>
+<td width="50%"><a href="./templates/crm-dashboard"><img src="./templates/crm-dashboard/screenshot.webp" alt="Meridian CRM"></a><br><a href="./templates/crm-dashboard"><b>Meridian CRM</b></a> · Sales</td>
+<td width="50%"><a href="./templates/lms-dashboard"><img src="./templates/lms-dashboard/screenshot.webp" alt="Lumen LMS"></a><br><a href="./templates/lms-dashboard"><b>Lumen LMS</b></a> · Education</td>
+</tr>
+<tr>
+<td width="50%"><a href="./templates/axon-analytics"><img src="./templates/axon-analytics/screenshot.webp" alt="Axon Analytics"></a><br><a href="./templates/axon-analytics"><b>Axon Analytics</b></a> · Analytics</td>
+<td width="50%"><a href="./templates/mailpulse-analytics"><img src="./templates/mailpulse-analytics/screenshot.webp" alt="MailPulse Analytics"></a><br><a href="./templates/mailpulse-analytics"><b>MailPulse Analytics</b></a> · Marketing</td>
+</tr>
+<tr>
+<td width="50%"><a href="./templates/newsletter-analytics"><img src="./templates/newsletter-analytics/screenshot.webp" alt="Dispatch Newsletter"></a><br><a href="./templates/newsletter-analytics"><b>Dispatch Newsletter</b></a> · Marketing</td>
+</tr>
+</table>
+
+## Repository
+
+| Folder | Content |
+| --- | --- |
+| `packages/ui` | components |
+| `packages/blocks` | blocks |
+| `packages/themes` | themes |
+| `packages/core` | shared styles, hooks and utilities (the `base` item) |
+| `packages/registry-core` | the registry engine: types, resolution, validation |
+| `packages/mcp` | the MCP server for AI assistants |
+| `apps/preview` | local preview, and the static registry build |
+| `content`, `examples` | documentation pages and their demos |
+| `templates` | free dashboard templates |
+
+## Development
+
+```bash
+bun install
+bun run --filter @jk-board/preview registry:build
+bun run dev
+```
+
+The preview runs on <http://localhost:3100>. To add a component, a block or a documentation page, read [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## License
+
+[MIT](./LICENSE)

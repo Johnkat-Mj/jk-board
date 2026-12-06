@@ -1,0 +1,21 @@
+{
+  "name": "empty-state05",
+  "type": "registry:block",
+  "title": "Empty State 05",
+  "description": "Inbox empty state with compose action",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/empty-state/empty-state05.tsx",
+      "type": "registry:block",
+      "target": "components/empty-state05.tsx",
+      "content": "import { Button } from \"@/components/jk/button\";\n\nexport const EmptyState05 = () => {\n\treturn (\n\t\t<div className=\"flex min-h-96 flex-col items-center justify-center gap-2 px-6 py-16 text-center\">\n\t\t\t<span className=\"flex size-11 items-center justify-center rounded-full bg-subtle text-title-foreground\">\n\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--package text-lg\"></span>\n\t\t\t</span>\n\t\t\t<h2 className=\"mt-1 text-sm font-semibold text-title-foreground\">\n\t\t\t\tInbox zero\n\t\t\t</h2>\n\t\t\t<p className=\"max-w-70 text-[13px] text-muted-foreground\">\n\t\t\t\tMessages from leads and contacts land here, threaded by deal.\n\t\t\t</p>\n\t\t\t<Button size=\"xs\" className=\"mt-2 h-8 gap-1.5 px-3 text-xs\">\n\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--plus\"></span>Compose\n\t\t\t</Button>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/button"
+  ],
+  "categories": [
+    "empty-state"
+  ]
+}

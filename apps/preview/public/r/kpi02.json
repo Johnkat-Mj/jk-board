@@ -1,0 +1,21 @@
+{
+  "name": "kpi02",
+  "type": "registry:block",
+  "title": "KPI Card 02",
+  "description": "Key performance indicator card with metric and trend",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dash-card/kpi02.tsx",
+      "type": "registry:block",
+      "target": "components/kpi02.tsx",
+      "content": "import { Card } from \"@/components/jk/card\";\n\nexport const Kpi02 = () => {\n\treturn (\n\t\t<div className=\"max-w-7xl px-4 mx-auto my-4\">\n\t\t\t<div className=\"grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n\t\t\t\t<Card className=\"flex flex-col\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<span className=\"text-sm font-medium text-muted-foreground\">\n\t\t\t\t\t\t\tMonthly Recurring Revenue\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"iconify ph--currency-circle-dollar size-5 text-primary\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"text-3xl font-semibold text-foreground mt-3\">\n\t\t\t\t\t\t$48.5K\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"w-max bg-success/10 text-success-text mt-4 inline-flex items-center gap-x-1.5 rounded-md px-2 py-1.5 text-xs font-medium\">\n\t\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify size-4 ph--trend-up\" />\n\t\t\t\t\t\t+12.5% MoM\n\t\t\t\t\t</span>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"flex flex-col\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<span className=\"text-sm font-medium text-muted-foreground\">\n\t\t\t\t\t\t\tActive Subscriptions\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"iconify ph--users-three size-5 text-primary\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"text-3xl font-semibold text-foreground mt-3\">\n\t\t\t\t\t\t1,247\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"w-max bg-success/10 text-success-text mt-4 inline-flex items-center gap-x-1.5 rounded-md px-2 py-1.5 text-xs font-medium\">\n\t\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify size-4 ph--trend-up\" />\n\t\t\t\t\t\t+28 this month\n\t\t\t\t\t</span>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"flex flex-col\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<span className=\"text-sm font-medium text-muted-foreground\">\n\t\t\t\t\t\t\tChurn Rate\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"iconify ph--chart-line-down size-5 text-destructive\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"text-3xl font-semibold text-foreground mt-3\">\n\t\t\t\t\t\t2.3%\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"w-max bg-destructive/10 text-destructive-text mt-4 inline-flex items-center gap-x-1.5 rounded-md px-2 py-1.5 text-xs font-medium\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify size-4 ph--trend-down\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\tCritical threshold: 3%\n\t\t\t\t\t</span>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"flex flex-col\">\n\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t<span className=\"text-sm font-medium text-muted-foreground\">\n\t\t\t\t\t\t\tCustomer Lifetime Value\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"iconify ph--target size-5 text-primary\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"text-3xl font-semibold text-foreground mt-3\">\n\t\t\t\t\t\t$2,847\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"w-max bg-success/10 text-success-text mt-4 inline-flex items-center gap-x-1.5 rounded-md px-2 py-1.5 text-xs font-medium\">\n\t\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify size-4 ph--trend-up\" />\n\t\t\t\t\t\t+18% YoY\n\t\t\t\t\t</span>\n\t\t\t\t</Card>\n\t\t\t</div>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/card"
+  ]
+}

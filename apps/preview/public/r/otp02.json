@@ -1,0 +1,23 @@
+{
+  "name": "otp02",
+  "type": "registry:block",
+  "title": "OTP 02",
+  "description": "Six digit code confirmation",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/auth/otp02.tsx",
+      "type": "registry:block",
+      "target": "components/otp02.tsx",
+      "content": "// TODO(port): unmapped: ui.otp, ui.otp.input\nimport { Button } from \"@/components/jk/button\";\nimport {\n\tInputOTP,\n\tInputOTPControl,\n\tInputOTPGroup,\n\tInputOTPSlot,\n} from \"@/components/jk/input-otp\";\nimport { Link } from \"@/components/jk/link\";\n\nexport const Otp02 = () => {\n\treturn (\n\t\t<main className=\"d-flex-place-center w-full h-max min-h-dvh px-6 py-12 \">\n\t\t\t<div className=\"max-w-md w-full block bg-background ring ring-border-card ui-card [--card-radius:var(--radius-ui)] [--card-padding:--spacing(1)] relative h-fit shadow-xl shadow-gray-950/10\">\n\t\t\t\t<div className=\"p-10\">\n\t\t\t\t\t<div>\n\t\t\t\t\t\t<h1 className=\"block text-title-foreground  text-xl font-semibold mb-1\">\n\t\t\t\t\t\t\tConfirm your email\n\t\t\t\t\t\t</h1>\n\t\t\t\t\t\t<p className=\"text-muted-foreground text-sm font-normal my-0\">\n\t\t\t\t\t\t\tWe sent a 6-digit code to your email address\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t\t<form className=\"mx-auto mt-8 space-y-6\">\n\t\t\t\t\t\t<InputOTP containerClassName=\"w-full\" maxLength={6}>\n\t\t\t\t\t\t\t<InputOTPControl>\n\t\t\t\t\t\t\t\t<InputOTPGroup className=\"flex-1\">\n\t\t\t\t\t\t\t\t\t{[...Array(6)].map((_, i) => (\n\t\t\t\t\t\t\t\t\t\t<InputOTPSlot\n\t\t\t\t\t\t\t\t\t\t\t// biome-ignore lint/suspicious/noArrayIndexKey: liste de longueur fixe, jamais reordonnee\n\t\t\t\t\t\t\t\t\t\t\tkey={i + 0}\n\t\t\t\t\t\t\t\t\t\t\tclassName=\"size-10 flex-1\"\n\t\t\t\t\t\t\t\t\t\t\tindex={i + 0}\n\t\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t\t</InputOTPGroup>\n\t\t\t\t\t\t\t</InputOTPControl>\n\t\t\t\t\t\t</InputOTP>\n\n\t\t\t\t\t\t<p className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\t\tDidn't receive the code?{\" \"}\n\t\t\t\t\t\t\t<Link href=\"/\" underlined className=\"text-primary\">\n\t\t\t\t\t\t\t\tResend\n\t\t\t\t\t\t\t</Link>\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<Button className=\"w-full justify-center\">Continue</Button>\n\t\t\t\t\t</form>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"block p-4 bg-muted/40 inner-radius\">\n\t\t\t\t\t<p className=\"text-muted-foreground text-sm font-normal text-center\">\n\t\t\t\t\t\tBy clicking continue, you agree to our{\" \"}\n\t\t\t\t\t\t<Link href=\"/\" underlined className=\"text-primary\">\n\t\t\t\t\t\t\tTerms of Service\n\t\t\t\t\t\t</Link>{\" \"}\n\t\t\t\t\t\tand{\" \"}\n\t\t\t\t\t\t<Link href=\"/\" underlined className=\"text-primary\">\n\t\t\t\t\t\t\tPrivacy Policy\n\t\t\t\t\t\t</Link>\n\t\t\t\t\t\t.\n\t\t\t\t\t</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</main>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/button",
+    "@jk-board/input-otp",
+    "@jk-board/link"
+  ],
+  "categories": [
+    "auth"
+  ]
+}

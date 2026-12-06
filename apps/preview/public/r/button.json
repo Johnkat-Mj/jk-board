@@ -1,0 +1,19 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "jk-board Button Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/button.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/button.tsx",
+      "content": "\"use client\";\n\nimport {\n\tButton as RACButton,\n\ttype ButtonProps as RACButtonProps,\n} from \"react-aria-components/Button\";\nimport { tv, type VariantProps } from \"tailwind-variants\";\n\n/**\n * Variantes du bouton, a la shadcn : `variant` choisit le rendu, `size` la\n * taille, `radius` les coins. `success`, `warning` et `info` s'ajoutent aux variantes shadcn : ce\n * sont les couleurs que jk-board apporte en plus. Tout est en classes Tailwind.\n */\nexport const buttonVariants = tv({\n\tbase: [\n\t\t\"inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap text-sm font-medium outline-none select-none\",\n\t\t\"transition-[color,background-color,border-color,box-shadow] duration-150 ease-(--ease-out)\",\n\t\t\"focus-visible:ring-3 focus-visible:ring-ring/40 data-focus-visible:ring-3 data-focus-visible:ring-ring/40\",\n\t\t\"disabled:pointer-events-none disabled:opacity-60 data-disabled:pointer-events-none data-disabled:opacity-60\",\n\t\t\"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t],\n\tvariants: {\n\t\tvariant: {\n\t\t\tdefault:\n\t\t\t\t\"bg-primary text-primary-foreground shadow-xs hover:bg-primary/90\",\n\t\t\tsecondary: \"bg-muted text-title-foreground hover:bg-muted/70\",\n\t\t\tdestructive:\n\t\t\t\t\"bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90\",\n\t\t\toutline:\n\t\t\t\t\"border border-border bg-(--control-raised) text-title-foreground shadow-(--shadow-button) hover:bg-(--control-raised-hover)\",\n\t\t\tghost:\n\t\t\t\t\"text-foreground hover:bg-(--overlay-light) hover:text-title-foreground\",\n\t\t\tlink: \"text-primary underline-offset-4 hover:underline\",\n\t\t\tsuccess: \"bg-success text-white shadow-xs hover:bg-success/90\",\n\t\t\twarning:\n\t\t\t\t\"bg-warning text-(--on-solid-dark) shadow-xs hover:bg-warning/90\",\n\t\t\tinfo: \"bg-info text-white shadow-xs hover:bg-info/90\",\n\t\t},\n\t\tsize: {\n\t\t\tdefault: \"h-10 px-4 has-[>svg]:px-3.5\",\n\t\t\txs: \"h-7 gap-1 px-2.5 text-xs has-[>svg]:px-2\",\n\t\t\tsm: \"h-9 px-3.5 has-[>svg]:px-3\",\n\t\t\tlg: \"h-11 px-5.5 has-[>svg]:px-4.5\",\n\t\t\ticon: \"size-10\",\n\t\t\t\"icon-xs\": \"size-7 text-xs\",\n\t\t\t\"icon-sm\": \"size-9\",\n\t\t\t\"icon-lg\": \"size-11\",\n\t\t},\n\t\tradius: {\n\t\t\tdefault: \"rounded-(--radius-ui)\",\n\t\t\tnone: \"rounded-none\",\n\t\t\tfull: \"rounded-full\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tvariant: \"default\",\n\t\tsize: \"default\",\n\t\tradius: \"default\",\n\t},\n});\n\nexport type ButtonVariants = VariantProps<typeof buttonVariants>;\nexport type ButtonVariant = NonNullable<ButtonVariants[\"variant\"]>;\nexport type ButtonSize = NonNullable<ButtonVariants[\"size\"]>;\n\nexport interface ButtonProps\n\textends Omit<RACButtonProps, \"className\">,\n\t\tButtonVariants {\n\tclassName?: string;\n\tref?: React.Ref<HTMLButtonElement>;\n}\n\nexport const Button = ({\n\tclassName,\n\tvariant,\n\tsize,\n\tradius,\n\tref,\n\t...props\n}: ButtonProps) => (\n\t<RACButton\n\t\tref={ref}\n\t\tdata-slot=\"button\"\n\t\t{...props}\n\t\tclassName={buttonVariants({ variant, size, radius, className })}\n\t/>\n);\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ]
+}

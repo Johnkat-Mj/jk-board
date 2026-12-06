@@ -1,0 +1,25 @@
+{
+  "name": "color-slider",
+  "type": "registry:ui",
+  "title": "Color Slider",
+  "description": "Adjust one channel of a color: hue, alpha, red...",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-slider.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-slider.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorSlider as RACColorSlider,\n\ttype ColorSliderProps as RACColorSliderProps,\n\tSliderOutput,\n\tSliderTrack,\n} from \"react-aria-components/ColorSlider\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport { checkerboard } from \"./color-swatch\";\nimport { ColorThumb } from \"./color-thumb\";\nimport { Label } from \"./input\";\n\nexport interface ColorSliderProps extends RACColorSliderProps {\n\t/** Libelle visible. Sans lui, le nom du canal sert de nom accessible. */\n\tlabel?: string;\n\t/** Affiche la valeur du canal a cote du libelle. */\n\tshowValue?: boolean;\n}\n\n/** Ajuste un seul canal (teinte, alpha, rouge...) d'une couleur. */\nexport function ColorSlider({\n\tlabel,\n\tshowValue = true,\n\tclassName,\n\t...props\n}: ColorSliderProps) {\n\treturn (\n\t\t<RACColorSlider\n\t\t\t{...props}\n\t\t\tdata-slot=\"color-slider\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"group/color-slider flex flex-col gap-2\",\n\t\t\t\t\t\"data-[orientation=horizontal]:w-full data-[orientation=horizontal]:max-w-56\",\n\t\t\t\t\t\"data-[orientation=vertical]:items-center\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t>\n\t\t\t{(label || showValue) && (\n\t\t\t\t<div className=\"flex items-center justify-between gap-2 group-data-[orientation=vertical]/color-slider:hidden\">\n\t\t\t\t\t{label && <Label>{label}</Label>}\n\t\t\t\t\t{showValue && (\n\t\t\t\t\t\t<SliderOutput className=\"ms-auto text-sm font-medium text-muted-foreground tabular-nums\" />\n\t\t\t\t\t)}\n\t\t\t\t</div>\n\t\t\t)}\n\t\t\t<SliderTrack\n\t\t\t\tclassName={cx(\n\t\t\t\t\t\"rounded-(--radius-ui) shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]\",\n\t\t\t\t\t\"data-[orientation=horizontal]:h-6 data-[orientation=horizontal]:w-full\",\n\t\t\t\t\t\"data-[orientation=vertical]:h-48 data-[orientation=vertical]:w-6\",\n\t\t\t\t\t\"data-disabled:bg-muted forced-colors:data-disabled:bg-[GrayText]\",\n\t\t\t\t)}\n\t\t\t\tstyle={({ defaultStyle, isDisabled }) => ({\n\t\t\t\t\t...defaultStyle,\n\t\t\t\t\tbackground: isDisabled\n\t\t\t\t\t\t? undefined\n\t\t\t\t\t\t: `${defaultStyle.background}, ${checkerboard}`,\n\t\t\t\t})}\n\t\t\t>\n\t\t\t\t<ColorThumb />\n\t\t\t</SliderTrack>\n\t\t</RACColorSlider>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/color-thumb",
+    "@jk-board/color-swatch",
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

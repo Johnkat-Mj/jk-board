@@ -1,0 +1,42 @@
+---
+title: Pie Chart (TanStack)
+description: Pie and donut charts with their total and a legend of values, drawn with TanStack Charts.
+keywords: chart, pie chart, donut, tanstack charts, share
+links:
+    - TanStack Charts : https://tanstack.com/charts
+group: "Visualizations"
+order: 98
+---
+
+## Demo
+
+<ComponentPreview component="examples.ts-pie-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/ts-pie-chart" />
+
+The default is a donut with a small gap between slices. `hole` sets the share of the radius left empty, and the other slices step back while one is focused.
+
+## Total and values
+
+`centerLabel` writes the total in the hole. The `side` legend, the default, lists every slice with its value and share; it moves under the chart when the card is narrow.
+
+<ComponentPreview component="examples.ts-pie-donut" />
+
+## Pie
+
+<ComponentPreview component="examples.ts-pie-solid" />
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | rows | required |
+| `name` | key of the slice name | required |
+| `value` | key of the slice value | required |
+| `hole` | `0` to `1` | `0.64` |
+| `centerLabel` | text under the total, in the hole | none |
+| `legend` | `"side"`, `"bottom"`, `false` | `"side"` |
+| `valueFormat` | `(value) => string` | compact numbers |
+| `height` | `number` | `220` |
+
+See the [Line Chart](/components/ts-line-chart) page for how this relates to the Recharts [Pie Chart](/components/pie-chart).

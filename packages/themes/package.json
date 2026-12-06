@@ -1,0 +1,16 @@
+{
+	"name": "@jk-board/themes",
+	"version": "0.0.0",
+	"type": "module",
+	"exports": {
+		".": "./registry.ts",
+		"./items": "./items.ts",
+		"./css/*": "./src/*"
+	},
+	"scripts": {
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	},
+	"dependencies": {
+		"@jk-board/registry-core": "workspace:*"
+	}
+}

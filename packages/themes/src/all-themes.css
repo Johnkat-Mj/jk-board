@@ -1,0 +1,30 @@
+/*
+ * Genere par scripts/sync-flexiwind-themes.ts — ne pas editer.
+ * Forme `@import "..."` et non `@import url(...)` : Tailwind v4 n'inline que la
+ * premiere.
+ */
+@import "./air.css";
+@import "./amber.css";
+@import "./caffeine.css";
+@import "./claude.css";
+@import "./default.css";
+@import "./earth.css";
+@import "./emerald.css";
+@import "./energy.css";
+@import "./fire.css";
+@import "./flexiwind.css";
+@import "./indigo.css";
+@import "./mono.css";
+@import "./mystery.css";
+@import "./nature.css";
+@import "./orange.css";
+@import "./oz.css";
+@import "./passion.css";
+@import "./romance.css";
+@import "./rose.css";
+@import "./spotify.css";
+@import "./spring.css";
+@import "./trust.css";
+@import "./violet.css";
+@import "./water.css";
+@import "./winter.css";

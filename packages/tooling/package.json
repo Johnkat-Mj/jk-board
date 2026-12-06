@@ -1,0 +1,10 @@
+{
+	"name": "@jk-board/tooling",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"files": [
+		"biome.base.json",
+		"tsconfig.app.json"
+	]
+}

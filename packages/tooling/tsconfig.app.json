@@ -1,0 +1,7 @@
+{
+	"$comment": "Pour une application (site de doc, preview OSS, template).",
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"types": ["vite/client"]
+	}
+}

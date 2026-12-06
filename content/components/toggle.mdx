@@ -1,0 +1,40 @@
+---
+title: Toggle
+description: Single toggle button with pressed state.
+keywords: toggle, button, pressed
+links:
+    - React aria ToggleButton : https://react-aria.adobe.com/ToggleButton
+group: "General & Navigation"
+order: 60
+---
+
+## Demo
+
+<ComponentPreview component="examples.demo-toggle" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/toggle" />
+
+
+## Examples
+
+### With icons 
+
+<ComponentPreview component="examples.toggle-icons"/>
+
+### Variants and sizes
+
+`variant`: `default` (ghost), `outline`, or `solid` (primary background when on). `size`: `xs`, `sm`, `default`, `lg`.
+
+<ComponentPreview component="examples.toggle-variants" />
+
+### Content that follows the state
+
+Children can be a function of `isSelected`. Keep the accessible name stable: the pressed state is what screen readers announce.
+
+<ComponentPreview component="examples.toggle-favorite" />
+
+### Follow button
+
+<ComponentPreview component="examples.toggle-follow" />

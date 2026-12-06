@@ -1,0 +1,21 @@
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "jk-board Badge Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/badge.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/badge.tsx",
+      "content": "import { tv, type VariantProps } from \"tailwind-variants\";\n\n/**\n * Variantes du badge, a la shadcn. `success`, `warning` et `info` sont les\n * couleurs que jk-board ajoute : fond teinte, texte lisible (--*-text).\n */\nexport const badgeVariants = tv({\n\tbase: \"inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap border px-2 py-0.5 text-xs font-medium transition-[color,box-shadow] [&>svg]:pointer-events-none [&>svg]:size-3\",\n\tvariants: {\n\t\tvariant: {\n\t\t\tdefault: \"border-transparent bg-primary text-primary-foreground\",\n\t\t\tsecondary: \"border-transparent bg-muted text-title-foreground\",\n\t\t\tdestructive:\n\t\t\t\t\"border-transparent bg-destructive text-destructive-foreground\",\n\t\t\toutline: \"border-border text-foreground\",\n\t\t\tsuccess: \"border-transparent bg-success/12 text-success-text\",\n\t\t\twarning: \"border-transparent bg-warning/14 text-warning-text\",\n\t\t\tinfo: \"border-transparent bg-info/12 text-info-text\",\n\t\t},\n\t\tradius: {\n\t\t\tdefault: \"rounded-(--badge-radius,var(--radius-ui))\",\n\t\t\tnone: \"rounded-none\",\n\t\t\tfull: \"rounded-full\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tvariant: \"default\",\n\t\tradius: \"default\",\n\t},\n});\n\nexport type BadgeVariants = VariantProps<typeof badgeVariants>;\n\nexport interface BadgeProps\n\textends React.ComponentProps<\"span\">,\n\t\tBadgeVariants {}\n\nexport const Badge = ({ className, variant, radius, ...props }: BadgeProps) => (\n\t<span\n\t\tdata-slot=\"badge\"\n\t\tclassName={badgeVariants({ variant, radius, className })}\n\t\t{...props}\n\t/>\n);\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+	"name": "@jk-board/preview",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite --port 3100",
+		"build": "bun run registry:build && vite build",
+		"preview": "vite preview --port 3100",
+		"registry:build": "bun ../../packages/registry-core/bin/build-static.ts ../../registry.ts ./public/r",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	},
+	"dependencies": {
+		"@jk-board/blocks": "workspace:*",
+		"@jk-board/core": "workspace:*",
+		"@jk-board/registry-core": "workspace:*",
+		"@jk-board/themes": "workspace:*",
+		"@jk-board/ui": "workspace:*",
+		"react": "^19.2.0",
+		"react-aria-components": "^1.22.0",
+		"react-dom": "^19.2.0",
+		"tailwind-merge": "^3.6.0",
+		"tailwind-variants": "^3.2.2",
+		"tw-animate-css": "^1.4.0"
+	},
+	"devDependencies": {
+		"@iconify-json/ph": "^1.2.2",
+		"@iconify/tailwind4": "^1.2.3",
+		"@tailwindcss/vite": "^4.1.18",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"@vitejs/plugin-react": "^6.0.1",
+		"tailwindcss": "^4.1.18",
+		"vite": "^8.0.0"
+	}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "drop-zone",
+  "type": "registry:ui",
+  "title": "Drop Zone",
+  "description": "jk-board Drop Zone Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/drop-zone.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/drop-zone.tsx",
+      "content": "\"use client\";\n\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport {\n\ttype DropZoneProps,\n\tDropZone as RACDropZone,\n} from \"react-aria-components/DropZone\";\nimport { tv } from \"tailwind-variants\";\n\nconst dropZone = tv({\n\tbase: \"flex items-center justify-center p-8 min-h-24 w-[30%] font-sans text-base text-balance text-center rounded-ui border border-1 border-input/70 bg-background\",\n\tvariants: {\n\t\tisFocusVisible: {\n\t\t\ttrue: \"outline outline-2 -outline-offset-1 outline-primary forced-colors:outline-[Highlight]\",\n\t\t},\n\t\tisDropTarget: {\n\t\t\ttrue: \"bg-blue-100/40 dark:bg-blue-900/60 outline outline-2 -outline-offset-1 outline-primary forced-colors:outline-[Highlight]\",\n\t\t},\n\t},\n});\n\nexport function DropZone(props: DropZoneProps) {\n\treturn (\n\t\t<RACDropZone\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (className, renderProps) =>\n\t\t\t\tdropZone({ ...renderProps, className }),\n\t\t\t)}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ]
+}

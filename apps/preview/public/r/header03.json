@@ -1,0 +1,22 @@
+{
+  "name": "header03",
+  "type": "registry:block",
+  "title": "Header 03",
+  "description": "Breadcrumb header with search and mailbox actions",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/header/header03.tsx",
+      "type": "registry:block",
+      "target": "components/header.tsx",
+      "content": "import { Breadcrumbs, BreadcrumbsItem } from \"@/components/jk/breadcrumbs\";\nimport { Button } from \"@/components/jk/button\";\n\nexport const Header03 = () => {\n\treturn (\n\t\t<header className=\"h-14 bg-background border-b border-border flex items-center justify-between px-6 sticky top-0 z-10\">\n\t\t\t<div className=\"flex items-center gap-4\">\n\t\t\t\t<div className=\"flex md:hidden border-r border-border pr-2\">\n\t\t\t\t\t<Button variant=\"secondary\" size=\"icon-sm\" className=\"\">\n\t\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--door-open\" />\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t\t<Breadcrumbs className=\"text-xs sm:text-sm text-muted-foreground\">\n\t\t\t\t\t<BreadcrumbsItem href=\"#\">Core</BreadcrumbsItem>\n\t\t\t\t\t<BreadcrumbsItem>Dashboard</BreadcrumbsItem>\n\t\t\t\t</Breadcrumbs>\n\t\t\t</div>\n\t\t\t<div className=\"flex items-center gap-1\">\n\t\t\t\t<div className=\"h-6 w-px bg-border mx-2 hidden sm:block\" />\n\t\t\t\t<Button variant=\"ghost\" size=\"icon-sm\">\n\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--magnifying-glass\" />\n\t\t\t\t</Button>\n\t\t\t\t<Button variant=\"ghost\" size=\"icon-sm\">\n\t\t\t\t\t<span aria-hidden=\"true\" className=\"iconify ph--mailbox\" />\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</header>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/breadcrumbs",
+    "@jk-board/button"
+  ]
+}

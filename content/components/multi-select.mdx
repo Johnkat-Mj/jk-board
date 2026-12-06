@@ -1,0 +1,82 @@
+---
+title: Multi Select
+description: Pick several options from a searchable list, shown as removable tags.
+keywords: multi select, selection, tags, chips, choices, multiple, checkbox, searchable
+group: "Form Inputs"
+order: 120
+---
+
+## Demo
+
+<ComponentPreview component="examples.multi-select-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/multi-select" />
+
+## Anatomy
+
+`MultiSelect` is a React Aria `Select` with `selectionMode="multiple"`. The selected options show as tags in the field; each tag has a remove button. Click anywhere in the field, or press the button, to open the list. `MultiSelectContent` describes the list, and `MultiSelect` renders it in its popover, under a search field.
+
+Items compose like every jk-board list: `MultiSelectIcon` in the first column, `MultiSelectLabel` and `MultiSelectDescription` stacked in the second. The list shows a checkbox at the start of each item; change it with `indicator` and `indicatorPosition` on `MultiSelectContent`.
+
+## Descriptions
+
+<ComponentPreview component="examples.multi-select-with-label" />
+
+## Icons
+
+`renderTag` sets what a tag shows. Here, the channel icon is in the list and in the tag. A short list doesn't need search: `isSearchable={false}`.
+
+<ComponentPreview component="examples.multi-select-icons" />
+
+## Avatars
+
+<ComponentPreview component="examples.multi-select-avatars" />
+
+## Sections
+
+Pass the groups to `items` and render a `MultiSelectSection` for each one. Search filters across groups and hides the empty ones.
+
+<ComponentPreview component="examples.multi-select-sections" />
+
+## Maximum tags
+
+`maxVisibleTags` keeps the field on one line: the other selected options are counted in a "+N more" summary.
+
+<ComponentPreview component="examples.multi-select-max-tags" />
+
+## Controlled
+
+`value` and `onChange` take and return an array of keys.
+
+<ComponentPreview component="examples.multi-select-controlled" />
+
+## Disabled
+
+`disabledKeys` disables some options; `isDisabled` disables the whole field.
+
+<ComponentPreview component="examples.multi-select-disabled" />
+
+## Form and validation
+
+With `name`, the form receives one value per selected key. `isRequired` and `validate` block submission, and `FieldError` shows the message under the field.
+
+<ComponentPreview component="examples.multi-select-form" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Iterable<Key>` | — |
+| `defaultValue` | `Iterable<Key>` | — |
+| `onChange` | `(value: Key[]) => void` | — |
+| `placeholder` | `string` | `"Select options"` |
+| `isSearchable` | `boolean` | `true` |
+| `searchPlaceholder` | `string` | `"Search"` |
+| `maxVisibleTags` | `number` | — |
+| `renderTag` | `(item) => ReactNode` | `item.name` |
+
+It also takes the React Aria `Select` props: `name`, `isRequired`, `validate`, `isDisabled`, `disabledKeys`, `isInvalid`... `MultiSelectContent` takes the `ListBox` props plus `indicator` (`"checkbox"`, `"check"`, `"dot"`, `"radio"`, `"none"`), `indicatorIcon` and `indicatorPosition`.
+
+`selectedKeys`, `defaultSelectedKeys` and `onSelectionChange` still work, but are deprecated in favor of `value`, `defaultValue` and `onChange`.

@@ -1,0 +1,23 @@
+{
+  "name": "link",
+  "type": "registry:ui",
+  "title": "Link",
+  "description": "jk-board Link Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/link.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/link.tsx",
+      "content": "\"use client\";\n\nimport {\n\tLink as LinkPrimitive,\n\ttype LinkProps as LinkPrimitiveProps,\n} from \"react-aria-components\";\n\nimport { cx } from \"@/lib/utils\";\nimport { type ButtonSize, type ButtonVariant, buttonVariants } from \"./button\";\n\ntype UnderlineOffset = \"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"8\";\n\ninterface BaseLinkProps {\n\tclassName?: string;\n\tunderlined?: boolean;\n\tunderlineOffset?: UnderlineOffset;\n\tdisabled?: boolean;\n\tchildren?: React.ReactNode;\n}\n\ntype ConditionalLinkProps =\n\t| {\n\t\t\tasButton: true;\n\t\t\tvariant?: ButtonVariant;\n\t\t\tsize?: ButtonSize;\n\t  }\n\t| {\n\t\t\tasButton?: false;\n\t\t\tvariant?: never;\n\t\t\tsize?: never;\n\t  };\n\nexport type LinkProps = {\n\tref?: React.RefObject<HTMLAnchorElement>;\n} & BaseLinkProps &\n\tConditionalLinkProps;\n\nconst underlineOffsetClasses: Record<UnderlineOffset, string> = {\n\tnone: \"\",\n\t\"1\": \"underline-offset-1\",\n\t\"2\": \"underline-offset-2\",\n\t\"3\": \"underline-offset-3\",\n\t\"4\": \"underline-offset-4\",\n\t\"8\": \"underline-offset-8\",\n};\n\nexport const Link = ({\n\tref,\n\tclassName,\n\tunderlined = false,\n\tunderlineOffset = \"none\",\n\tdisabled = false,\n\tasButton = false,\n\tchildren,\n\t...props\n}: LinkPrimitiveProps & LinkProps) => {\n\tconst underlineOffsetClass = underlineOffset\n\t\t? underlineOffsetClasses[underlineOffset]\n\t\t: \"\";\n\tconst underlineClass = underlined\n\t\t? cx(\"underline\", underlineOffsetClass)\n\t\t: \"\";\n\n\tconst { variant, size, ...restProps } = props;\n\n\tconst finalClassName = asButton\n\t\t? buttonVariants({\n\t\t\t\tvariant,\n\t\t\t\tsize,\n\t\t\t\tclassName: cx(underlineClass, className),\n\t\t\t})\n\t\t: cx(underlineClass, className);\n\n\treturn (\n\t\t<LinkPrimitive\n\t\t\tref={ref}\n\t\t\tclassName={finalClassName}\n\t\t\tisDisabled={disabled}\n\t\t\t{...restProps}\n\t\t>\n\t\t\t{children}\n\t\t</LinkPrimitive>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/button",
+    "@jk-board/base"
+  ]
+}

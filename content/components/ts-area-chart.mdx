@@ -1,0 +1,27 @@
+---
+title: Area Chart (TanStack)
+description: Stacked areas or a soft wash under a line, drawn with TanStack Charts.
+keywords: chart, area chart, tanstack charts, stacked, kpi
+links:
+    - TanStack Charts : https://tanstack.com/charts
+group: "Visualizations"
+order: 96
+---
+
+## Demo
+
+<ComponentPreview component="examples.ts-area-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/ts-area-chart" />
+
+Series stack by default, which reads as parts of a total.
+
+## A figure and its trend
+
+With `stacked={false}`, each series is a crisp line over a wash that fades downward. One series, a `value` and a `delta` in the header make a compact KPI card.
+
+<ComponentPreview component="examples.ts-area-kpi" />
+
+Areas also take `curve` and `annotations`. See the [Line Chart](/components/ts-line-chart) page for the shared props and for how this relates to the Recharts [Area Chart](/components/area-chart).

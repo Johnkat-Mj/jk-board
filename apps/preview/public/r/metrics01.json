@@ -1,0 +1,21 @@
+{
+  "name": "metrics01",
+  "type": "registry:block",
+  "title": "Metrics 01",
+  "description": "Key figures strip with trend bars",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/metrics01.tsx",
+      "type": "registry:block",
+      "target": "components/metrics01.tsx",
+      "content": "import { cx } from \"@/lib/utils\";\n\nconst compare = \"vs last period\";\nconst metrics = [\n\t{\n\t\tlabel: \"Collected\",\n\t\tvalue: \"€36,400\",\n\t\tdelta: \"+18%\",\n\t\tgood: true,\n\t\ttrend: [58, 67, 61, 78, 72, 83, 81, 92, 86, 100],\n\t},\n\t{\n\t\tlabel: \"Invoiced\",\n\t\tvalue: \"€52,100\",\n\t\tdelta: \"+9%\",\n\t\tgood: true,\n\t\ttrend: [58, 65, 60, 73, 69, 79, 77, 85, 90, 100],\n\t},\n\t{\n\t\tlabel: \"Avg. days to pay\",\n\t\tvalue: \"18 d\",\n\t\tdelta: \"−3 d\",\n\t\tgood: true,\n\t\ttrend: [100, 96, 92, 88, 88, 85, 81, 77, 73, 69],\n\t},\n\t{\n\t\tlabel: \"Recurring\",\n\t\tvalue: \"€14,200\",\n\t\tdelta: \"+€1.8k\",\n\t\tgood: true,\n\t\ttrend: [64, 64, 71, 79, 79, 86, 86, 93, 93, 100],\n\t},\n\t{\n\t\tlabel: \"Collection rate\",\n\t\tvalue: \"94%\",\n\t\tdelta: \"−1 pt\",\n\t\tgood: false,\n\t\ttrend: [100, 99, 100, 99, 100, 99, 99, 98, 99, 98],\n\t},\n];\n\nexport const Metrics01 = () => {\n\treturn (\n\t\t<section\n\t\t\taria-label=\"Key figures\"\n\t\t\tclassName=\"grid grid-cols-2 overflow-hidden rounded-card bg-background ring-1 ring-border md:grid-cols-3 xl:grid-cols-5\"\n\t\t>\n\t\t\t{metrics.map((metric) => {\n\t\t\t\tconst max = Math.max(...metric.trend);\n\t\t\t\treturn (\n\t\t\t\t\t<div\n\t\t\t\t\t\tkey={metric.label}\n\t\t\t\t\t\tclassName=\"flex flex-col gap-2 border-border p-4 not-last:border-b xl:border-b-0 xl:not-first:border-s\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<span className=\"font-mono text-[11px] font-medium tracking-[.08em] text-muted-foreground uppercase\">\n\t\t\t\t\t\t\t{metric.label}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"flex items-end justify-between gap-2\">\n\t\t\t\t\t\t\t<span className=\"text-xl leading-none font-medium tracking-tight text-title-foreground tabular-nums\">\n\t\t\t\t\t\t\t\t{metric.value}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\tclassName=\"flex h-5 items-end gap-0.5\"\n\t\t\t\t\t\t\t\trole=\"img\"\n\t\t\t\t\t\t\t\taria-label={`${metric.label} trend`}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{metric.trend.map((bar, index) => (\n\t\t\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\t\t\t// biome-ignore lint/suspicious/noArrayIndexKey: barres statiques, ordre fixe\n\t\t\t\t\t\t\t\t\t\tkey={index}\n\t\t\t\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\t\t\t\"w-[3px] rounded-[1px]\",\n\t\t\t\t\t\t\t\t\t\t\tindex === metric.trend.length - 1\n\t\t\t\t\t\t\t\t\t\t\t\t? \"bg-primary\"\n\t\t\t\t\t\t\t\t\t\t\t\t: \"bg-border-strong\",\n\t\t\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t\t\t\tstyle={{ height: `${Math.round((bar / max) * 100)}%` }}\n\t\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t))}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\"font-mono text-[11px] font-medium\",\n\t\t\t\t\t\t\t\tmetric.good ? \"text-title-foreground\" : \"text-primary\",\n\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{metric.delta}{\" \"}\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground\">{compare}</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t);\n\t\t\t})}\n\t\t</section>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/base"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

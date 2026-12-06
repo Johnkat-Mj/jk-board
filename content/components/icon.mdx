@@ -1,0 +1,36 @@
+---
+title: Icon
+description: Iconify icon wrapper with size and color variants.
+keywords: icon, iconify, svg
+group: "Typography"
+order: 20
+---
+
+## Demo
+
+<ComponentPreview noInTabs component="examples.icon-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/icon" />
+
+## Usage
+
+The Icon component provides a simple wrapper around Iconify icons. Use the `name` prop to specify the icon class, `size` for predefined sizes. Color it with a text utility (`text-muted-foreground`, `text-primary`…); it inherits the current color by default.
+
+## Examples
+
+### Sizes
+
+<ComponentPreview noInTabs component="examples.icon-sizes" />
+
+### Intents
+
+<ComponentPreview noInTabs component="examples.icon-common" />
+
+## API
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| name | `string` | The Iconify icon class name (e.g., ph--house, ph--user). |
+| size | `xs \| sm \| md \| lg \| xl \| 2xl` | Predefined size for the icon. |

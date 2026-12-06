@@ -1,0 +1,23 @@
+---
+title: Color Area
+description: Adjust two channels of a color on a 2D surface.
+keywords: color, area, saturation, brightness, picker
+links:
+    - React aria ColorArea : https://react-aria.adobe.com/ColorArea
+group: "Color"
+order: 20
+---
+
+## Demo
+
+The area sets saturation and brightness; the slider next to it sets the hue. Both read and write the same `Color` value.
+
+<ComponentPreview component="examples.color-area-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/color-area" />
+
+## Channels
+
+Choose the color space with `colorSpace` (`rgb`, `hsl`, `hsb`) and the two channels with `xChannel` and `yChannel`. Arrow keys move the handle by one step, `Shift` + arrows by ten, `Page Up` and `Page Down` move along the y axis.

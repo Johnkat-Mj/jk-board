@@ -1,0 +1,27 @@
+{
+  "name": "date-range-picker",
+  "type": "registry:ui",
+  "title": "Date Range Picker",
+  "description": "jk-board Date Range Picker Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/date-range-picker.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/date-range-picker.tsx",
+      "content": "\"use client\";\n\nimport { composeRenderProps } from \"react-aria-components\";\n\nimport {\n\tDateRangePicker as AriaDateRangePicker,\n\ttype DateRangePickerProps as AriaDateRangePickerProps,\n\ttype DateValue,\n\ttype ValidationResult,\n} from \"react-aria-components/DateRangePicker\";\nimport { cx } from \"@/lib/utils\";\nimport { FieldButton } from \"./field-button\";\nimport {\n\tDescription,\n\tFieldError,\n\tInputGroup as FieldGroup,\n\tLabel,\n} from \"./input\";\nimport { DateInput } from \"./input-date\";\nimport { PopoverContent } from \"./popover\";\nimport { RangeCalendar } from \"./range-calendar\";\n\nexport interface DateRangePickerProps<T extends DateValue>\n\textends AriaDateRangePickerProps<T> {\n\tlabel?: string;\n\tdescription?: string;\n\terrorMessage?: string | ((validation: ValidationResult) => string);\n}\n\nexport function DateRangePicker<T extends DateValue>({\n\tlabel,\n\tdescription,\n\terrorMessage,\n\t...props\n}: DateRangePickerProps<T>) {\n\treturn (\n\t\t<AriaDateRangePicker\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (cls) =>\n\t\t\t\tcx(\"group flex flex-col gap-1 font-sans max-w-full\", cls),\n\t\t\t)}\n\t\t>\n\t\t\t{label && <Label>{label}</Label>}\n\t\t\t<FieldGroup className=\"min-w-52 w-auto cursor-text data-disabled:cursor-default\">\n\t\t\t\t<div className=\"flex-1 flex items-center overflow-x-auto overflow-y-clip scrollbar-none\">\n\t\t\t\t\t<DateInput\n\t\t\t\t\t\tslot=\"start\"\n\t\t\t\t\t\tclassName=\"ps-3 pe-2 text-sm flex-1 min-w-max w-max\"\n\t\t\t\t\t/>\n\t\t\t\t\t<span\n\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\tclassName=\"text-muted-foreground forced-colors:text-[ButtonText] group-disabled:text-muted/60 forced-colors:group-disabled:text-[GrayText]\"\n\t\t\t\t\t>\n\t\t\t\t\t\t–\n\t\t\t\t\t</span>\n\t\t\t\t\t<DateInput\n\t\t\t\t\t\tslot=\"end\"\n\t\t\t\t\t\tclassName=\"flex-1 ps-2 pe-3 text-sm min-w-max w-max\"\n\t\t\t\t\t/>\n\t\t\t\t</div>\n\t\t\t\t<FieldButton className=\"w-8 py-px mr-0.5 outline-offset-0\">\n\t\t\t\t\t<span aria-hidden className=\"text-sm iconify ph--calendar\" />\n\t\t\t\t</FieldButton>\n\t\t\t</FieldGroup>\n\t\t\t{description && <Description>{description}</Description>}\n\t\t\t<FieldError>{errorMessage}</FieldError>\n\t\t\t<PopoverContent className=\"p-2 min-w-max\">\n\t\t\t\t<RangeCalendar />\n\t\t\t</PopoverContent>\n\t\t</AriaDateRangePicker>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/field-button",
+    "@jk-board/range-calendar",
+    "@jk-board/input",
+    "@jk-board/input-date",
+    "@jk-board/popover",
+    "@jk-board/base"
+  ]
+}

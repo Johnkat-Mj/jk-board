@@ -1,0 +1,21 @@
+{
+  "name": "activity02",
+  "type": "registry:block",
+  "title": "Activity 02",
+  "description": "Recent activity feed card with timeline",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dash-card/activity02.tsx",
+      "type": "registry:block",
+      "target": "components/activity02.tsx",
+      "content": "import { Badge } from \"@/components/jk/badge\";\nimport { Card } from \"@/components/jk/card\";\nimport { Icon } from \"@/components/jk/icon\";\nimport { Link } from \"@/components/jk/link\";\n\nexport const Activity02 = () => {\n\treturn (\n\t\t<Card className=\"rounded-ui\" size=\"none\">\n\t\t\t<div className=\"p-4 border-b border-border\">\n\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t<h3 className=\"font-semibold text-foreground\">Notifications</h3>\n\t\t\t\t\t<Badge\n\t\t\t\t\t\tclassName=\"border-transparent bg-primary/10 text-primary\"\n\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t>\n\t\t\t\t\t\t3 new\n\t\t\t\t\t</Badge>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div className=\"divide-y divide-border\">\n\t\t\t\t<div className=\"flex items-start gap-3 p-4 hover:bg-muted/30 transition-colors\">\n\t\t\t\t\t<div className=\"size-9 bg-primary/10 text-primary rounded-lg d-flex-place-center shrink-0\">\n\t\t\t\t\t\t<Icon name=\"ph--user-check\" className=\"size-4\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex-1 min-w-0\">\n\t\t\t\t\t\t<p className=\"text-sm text-foreground\">\n\t\t\t\t\t\t\t<span className=\"font-medium\">Lisa Park</span>\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground\">joined your team</span>\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground mt-0.5\">\n\t\t\t\t\t\t\t3 minutes ago\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t\t<span className=\"size-2 rounded-full bg-primary shrink-0 mt-1.5\"></span>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex items-start gap-3 p-4 hover:bg-muted/30 transition-colors\">\n\t\t\t\t\t<div className=\"size-8 bg-success/10 text-success rounded-lg d-flex-place-center shrink-0\">\n\t\t\t\t\t\t<Icon name=\"ph--check\" className=\"size-4\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex-1 min-w-0\">\n\t\t\t\t\t\t<p className=\"text-sm text-foreground\">\n\t\t\t\t\t\t\t<span className=\"font-medium\">Task completed</span>\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t\t— Design review finished\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground mt-0.5\">\n\t\t\t\t\t\t\t12 minutes ago\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex items-start gap-3 p-4 hover:bg-muted/30 transition-colors\">\n\t\t\t\t\t<div className=\"size-8 bg-warning/10 text-warning rounded-lg d-flex-place-center shrink-0\">\n\t\t\t\t\t\t<Icon name=\"ph--clock\" className=\"size-4\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex-1 min-w-0\">\n\t\t\t\t\t\t<p className=\"text-sm text-foreground\">\n\t\t\t\t\t\t\t<span className=\"font-medium\">Deadline approaching</span>\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground\">for Project Atlas</span>\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground mt-0.5\">1 hour ago</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div className=\"flex items-start gap-3 p-4 hover:bg-muted/30 transition-colors\">\n\t\t\t\t\t<div className=\"size-8 bg-accent/10 text-accent rounded-lg d-flex-place-center shrink-0\">\n\t\t\t\t\t\t<Icon name=\"ph--chat-text\" className=\"size-4\" />\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex-1 min-w-0\">\n\t\t\t\t\t\t<p className=\"text-sm text-foreground\">\n\t\t\t\t\t\t\t<span className=\"font-medium\">Alex Rivera</span>\n\t\t\t\t\t\t\t<span className=\"text-muted-foreground\">\n\t\t\t\t\t\t\t\tmentioned you in a comment\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground mt-0.5\">2 hours ago</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div className=\"p-3 text-center border-t border-border\">\n\t\t\t\t<Link href=\"#\" className=\"text-sm font-medium\">\n\t\t\t\t\tView all notifications\n\t\t\t\t</Link>\n\t\t\t</div>\n\t\t</Card>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/badge",
+    "@jk-board/card",
+    "@jk-board/icon",
+    "@jk-board/link"
+  ]
+}

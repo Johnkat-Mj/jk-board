@@ -1,0 +1,24 @@
+{
+  "name": "transactions01",
+  "type": "registry:block",
+  "title": "Transactions 01",
+  "description": "Recent transactions list",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/transactions01.tsx",
+      "type": "registry:block",
+      "target": "components/transactions01.tsx",
+      "content": "import { Card } from \"@/components/jk/card\";\nimport { Icon } from \"@/components/jk/icon\";\nimport { Link } from \"@/components/jk/link\";\nimport { cx } from \"@/lib/utils\";\n\nconst transactions = [\n\t{\n\t\ticon: \"ph--coffee\",\n\t\tname: \"Blue Bottle\",\n\t\tcategory: \"Food & drink\",\n\t\tamount: \"−€6.40\",\n\t},\n\t{\n\t\ticon: \"ph--receipt\",\n\t\tname: \"Northwind Traders\",\n\t\tcategory: \"Invoice LDG-0418\",\n\t\tamount: \"+€6,400\",\n\t},\n\t{\n\t\ticon: \"ph--cloud\",\n\t\tname: \"Hetzner\",\n\t\tcategory: \"Hosting\",\n\t\tamount: \"−€38.00\",\n\t},\n\t{\n\t\ticon: \"ph--airplane-tilt\",\n\t\tname: \"Air France\",\n\t\tcategory: \"Travel\",\n\t\tamount: \"−€212.00\",\n\t},\n];\n\nexport const Transactions01 = () => {\n\treturn (\n\t\t<Card className=\"mx-auto flex w-full max-w-sm flex-col gap-4 [--ui-padding:--spacing(5)]\">\n\t\t\t<div className=\"flex items-start justify-between gap-3\">\n\t\t\t\t<span className=\"flex min-w-0 flex-col gap-1\">\n\t\t\t\t\t<span className=\"text-[15px] font-semibold text-title-foreground\">\n\t\t\t\t\t\tRecent transactions\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\tYour latest account activity.\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t\t<Link href=\"/\" className=\"text-xs font-medium\">\n\t\t\t\t\tSee all\n\t\t\t\t</Link>\n\t\t\t</div>\n\t\t\t<ul className=\"-mx-2 flex flex-col\">\n\t\t\t\t{transactions.map((transaction) => (\n\t\t\t\t\t<li\n\t\t\t\t\t\tkey={transaction.name}\n\t\t\t\t\t\tclassName=\"flex items-center gap-3 rounded-ui px-2 py-2 transition-colors hover:bg-muted/60\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<span className=\"flex size-9 shrink-0 items-center justify-center rounded-ui bg-muted text-title-foreground ring-1 ring-border\">\n\t\t\t\t\t\t\t<Icon name={transaction.icon} />\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"flex min-w-0 flex-1 flex-col\">\n\t\t\t\t\t\t\t<span className=\"truncate text-sm font-medium text-title-foreground\">\n\t\t\t\t\t\t\t\t{transaction.name}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t{transaction.category}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\"text-sm font-medium tabular-nums\",\n\t\t\t\t\t\t\t\ttransaction.amount.startsWith(\"+\")\n\t\t\t\t\t\t\t\t\t? \"text-success\"\n\t\t\t\t\t\t\t\t\t: \"text-title-foreground\",\n\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t{transaction.amount}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</li>\n\t\t\t\t))}\n\t\t\t</ul>\n\t\t</Card>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/base",
+    "@jk-board/card",
+    "@jk-board/icon",
+    "@jk-board/link"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

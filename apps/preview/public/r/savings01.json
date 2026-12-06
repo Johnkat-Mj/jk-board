@@ -1,0 +1,22 @@
+{
+  "name": "savings01",
+  "type": "registry:block",
+  "title": "Savings 01",
+  "description": "Savings targets with ring and progress",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/savings01.tsx",
+      "type": "registry:block",
+      "target": "components/savings01.tsx",
+      "content": "import { Card } from \"@/components/jk/card\";\nimport { ProgressBar, ProgressBarTrack } from \"@/components/jk/progress-bar\";\n\nconst circumference = 2 * Math.PI * 34;\n\nexport const Savings01 = () => {\n\treturn (\n\t\t<Card className=\"mx-auto flex w-full max-w-sm flex-col gap-4 [--ui-padding:--spacing(5)]\">\n\t\t\t<div className=\"flex items-start justify-between gap-3\">\n\t\t\t\t<span className=\"flex min-w-0 flex-col gap-1\">\n\t\t\t\t\t<span className=\"text-[15px] font-semibold text-title-foreground\">\n\t\t\t\t\t\tSavings targets\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\tWhat the studio puts aside in 2026.\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t<div className=\"flex items-center gap-5\">\n\t\t\t\t<svg\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\tviewBox=\"0 0 80 80\"\n\t\t\t\t\tclassName=\"size-24 shrink-0 -rotate-90\"\n\t\t\t\t\trole=\"img\"\n\t\t\t\t\taria-label=\"Tax reserve, 72% reached\"\n\t\t\t\t>\n\t\t\t\t\t<circle\n\t\t\t\t\t\tcx=\"40\"\n\t\t\t\t\t\tcy=\"40\"\n\t\t\t\t\t\tr=\"34\"\n\t\t\t\t\t\tfill=\"none\"\n\t\t\t\t\t\tstrokeWidth=\"8\"\n\t\t\t\t\t\tclassName=\"stroke-muted\"\n\t\t\t\t\t/>\n\t\t\t\t\t<circle\n\t\t\t\t\t\tcx=\"40\"\n\t\t\t\t\t\tcy=\"40\"\n\t\t\t\t\t\tr=\"34\"\n\t\t\t\t\t\tfill=\"none\"\n\t\t\t\t\t\tstrokeWidth=\"8\"\n\t\t\t\t\t\tstrokeLinecap=\"round\"\n\t\t\t\t\t\tclassName=\"stroke-primary\"\n\t\t\t\t\t\tstrokeDasharray={`${(circumference * 0.72).toFixed(1)} 999`}\n\t\t\t\t\t/>\n\t\t\t\t</svg>\n\t\t\t\t<span className=\"flex flex-col gap-0.5\">\n\t\t\t\t\t<span className=\"text-[11px] font-medium tracking-wide text-muted-foreground uppercase\">\n\t\t\t\t\t\tTax reserve\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"text-2xl font-semibold tracking-tight text-title-foreground tabular-nums\">\n\t\t\t\t\t\t€17,280\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t72% of €24,000 · on track\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t<div className=\"flex flex-col gap-2 border-t border-border pt-4\">\n\t\t\t\t<span className=\"flex justify-between text-sm\">\n\t\t\t\t\t<span className=\"font-medium text-title-foreground\">\n\t\t\t\t\t\tNew equipment\n\t\t\t\t\t</span>\n\t\t\t\t\t<span className=\"text-muted-foreground tabular-nums\">\n\t\t\t\t\t\t€3,230 / €8,500\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t\t<ProgressBar\n\t\t\t\t\taria-label=\"New equipment\"\n\t\t\t\t\tvalue={38}\n\t\t\t\t\tmaxValue={100}\n\t\t\t\t\tclassName=\"w-full text-primary\"\n\t\t\t\t>\n\t\t\t\t\t<ProgressBarTrack />\n\t\t\t\t</ProgressBar>\n\t\t\t</div>\n\t\t</Card>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/card",
+    "@jk-board/progress-bar"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

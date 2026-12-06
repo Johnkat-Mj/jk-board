@@ -1,0 +1,38 @@
+---
+title: Alert Dialog
+description: A confirmation that interrupts the user and needs an explicit answer.
+keywords: alert dialog, confirm, confirmation, destructive, modal
+links:
+    - React aria Modal : https://react-aria.adobe.com/Modal
+group: "Overlays & Disclosure"
+order: 30
+---
+
+## Demo
+
+<ComponentPreview component="examples.alert-dialog-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/alert-dialog" />
+
+## When to use it
+
+Use an alert dialog when the next step cannot be undone or needs attention: deleting data, leaving with unsaved changes, revoking access. For anything the user can dismiss and come back to, use a [Modal](/components/modal).
+
+It differs from a modal on three points, all handled for you:
+
+- the dialog has `role="alertdialog"`, so screen readers announce it as urgent;
+- it cannot be dismissed by clicking outside, only by one of its two actions;
+- focus starts on the cancel action, so pressing `Enter` by reflex does not confirm.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | required |
+| `description` | `ReactNode` | none |
+| `actionLabel` | `string` | `Confirm` |
+| `cancelLabel` | `string` | `Cancel` |
+| `variant` | button variant, `destructive` for dangerous actions | `default` |
+| `onAction` | `() => void` | none |

@@ -1,0 +1,23 @@
+{
+  "name": "modal",
+  "type": "registry:ui",
+  "title": "Modal",
+  "description": "jk-board Modal Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/modal.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/modal.tsx",
+      "content": "import type {\n\tDialogProps,\n\tDialogTriggerProps,\n\tModalOverlayProps,\n} from \"react-aria-components\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport {\n\tModalOverlay,\n\tDialogTrigger as RAC_DialogTrigger,\n\tModal as RAC_Modal,\n} from \"react-aria-components/Modal\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDialog,\n\tDialogBody,\n\tDialogClose,\n\tDialogCloseIcon,\n\tDialogDescription,\n\tDialogFooter,\n\tDialogHeader,\n\tDialogTitle,\n\tDialogTrigger,\n} from \"./dialog\";\n\nconst Modal = (props: DialogTriggerProps) => {\n\treturn <RAC_DialogTrigger {...props} />;\n};\n\nconst sizes = {\n\t\"2xs\": \"sm:max-w-2xs\",\n\txs: \"sm:max-w-xs\",\n\tsm: \"sm:max-w-sm\",\n\tmd: \"sm:max-w-md\",\n\tlg: \"sm:max-w-lg\",\n\txl: \"sm:max-w-xl\",\n\t\"2xl\": \"sm:max-w-2xl\",\n\t\"3xl\": \"sm:max-w-3xl\",\n\t\"4xl\": \"sm:max-w-4xl\",\n\t\"5xl\": \"sm:max-w-5xl\",\n\tfullscreen: \"max-w-full\",\n};\n\ninterface ModalContentProps\n\textends Omit<ModalOverlayProps, \"children\">,\n\t\tPick<DialogProps, \"aria-label\" | \"aria-labelledby\" | \"role\" | \"children\"> {\n\tsize?: keyof typeof sizes;\n\tcloseButton?: boolean;\n\tisBlurred?: boolean;\n\toverlay?: Omit<ModalOverlayProps, \"children\">;\n}\n\nconst ModalContent = ({\n\tclassName,\n\tisDismissable: isDismissableInternal,\n\tisBlurred = false,\n\tchildren,\n\toverlay,\n\tsize = \"lg\",\n\trole = \"dialog\",\n\tcloseButton = true,\n\t\"aria-label\": ariaLabel,\n\t\"aria-labelledby\": ariaLabelledby,\n\t...props\n}: ModalContentProps) => {\n\tconst isDismissable = isDismissableInternal ?? role !== \"alertdialog\";\n\n\treturn (\n\t\t<ModalOverlay\n\t\t\tdata-slot=\"modal-overlay\"\n\t\t\tisDismissable={isDismissable}\n\t\t\t{...props}\n\t\t\t{...overlay}\n\t\t\tclassName={composeRenderProps(overlay?.className, (cls) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"modal-overlay\",\n\t\t\t\t\t\"flex items-center justify-center p-4\",\n\t\t\t\t\t\"modal-overlay-entering\",\n\t\t\t\t\t\"modal-overlay-exiting\",\n\t\t\t\t\tisBlurred && \"backdrop-blur-xs\",\n\t\t\t\t\tcls,\n\t\t\t\t),\n\t\t\t)}\n\t\t>\n\t\t\t<RAC_Modal\n\t\t\t\tdata-slot=\"modal-content\"\n\t\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\t\tcx(\n\t\t\t\t\t\t\"flex max-h-[calc(var(--visual-viewport-height,100svh)-2rem)] min-h-0 w-full flex-col text-left align-middle\",\n\t\t\t\t\t\t\"[--visual-viewport-vertical-padding:16px]\",\n\t\t\t\t\t\tsize === \"fullscreen\"\n\t\t\t\t\t\t\t? \"modal-size-fullscreen h-[calc(var(--visual-viewport-height,100svh)-1.5rem)]\"\n\t\t\t\t\t\t\t: \"sm:rounded-xl sm:[--visual-viewport-vertical-padding:32px]\",\n\t\t\t\t\t\t// `overflow-clip` rather than `overflow-hidden`: an `overflow: hidden`\n\t\t\t\t\t\t// box is still a scroll container, so the browser can scroll it\n\t\t\t\t\t\t// programmatically (e.g. to reveal a focused input) with no scrollbar\n\t\t\t\t\t\t// to bring it back. `overflow: clip` never becomes a scroll port.\n\t\t\t\t\t\t\"relative overflow-clip bg-popover text-muted-foreground\",\n\t\t\t\t\t\t\"rounded-t-2xl shadow-lg ring ring-foreground/5 dark:ring-border\",\n\t\t\t\t\t\tsizes[size],\n\t\t\t\t\t\t\"modal-transition-entering\",\n\t\t\t\t\t\t\"modal-transition-exiting\",\n\t\t\t\t\t\tclassName,\n\t\t\t\t\t),\n\t\t\t\t)}\n\t\t\t>\n\t\t\t\t<Dialog\n\t\t\t\t\trole={role}\n\t\t\t\t\taria-label={ariaLabel}\n\t\t\t\t\taria-labelledby={ariaLabelledby}\n\t\t\t\t\tclassName=\"min-h-0 flex-1\"\n\t\t\t\t>\n\t\t\t\t\t{(values) => (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t{typeof children === \"function\" ? children(values) : children}\n\t\t\t\t\t\t\t{closeButton ? (\n\t\t\t\t\t\t\t\t<DialogCloseIcon isDismissable={isDismissable} />\n\t\t\t\t\t\t\t) : null}\n\t\t\t\t\t\t</>\n\t\t\t\t\t)}\n\t\t\t\t</Dialog>\n\t\t\t</RAC_Modal>\n\t\t</ModalOverlay>\n\t);\n};\n\nconst ModalTrigger = DialogTrigger;\nconst ModalHeader = DialogHeader;\nconst ModalTitle = DialogTitle;\nconst ModalDescription = DialogDescription;\nconst ModalFooter = DialogFooter;\nconst ModalBody = DialogBody;\nconst ModalClose = DialogClose;\n\nexport {\n\tModal,\n\tModalTrigger,\n\tModalHeader,\n\tModalTitle,\n\tModalDescription,\n\tModalFooter,\n\tModalBody,\n\tModalClose,\n\tModalContent,\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/dialog",
+    "@jk-board/base"
+  ]
+}

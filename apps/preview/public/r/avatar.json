@@ -1,0 +1,21 @@
+{
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "jk-board Avatar Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/avatar.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/avatar.tsx",
+      "content": "\"use client\";\n\nimport { cx } from \"@/lib/utils\";\n\ntype AvatarSize = \"default\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";\ntype AvatarRadius = \"none\" | \"default\" | \"full\";\n\ninterface BaseAvatarProps {\n\tsize?: AvatarSize;\n\tradius?: AvatarRadius;\n\tclassName?: string;\n}\n\ninterface AvatarImageProps\n\textends BaseAvatarProps,\n\t\tReact.ImgHTMLAttributes<HTMLImageElement> {\n\tsrc: string;\n\talt?: string;\n}\n\ninterface AvatarPlaceholderProps extends BaseAvatarProps {\n\tsrc?: never;\n\ttext?: string | null;\n\tchildren?: React.ReactNode;\n}\n\ntype AvatarProps = AvatarImageProps | AvatarPlaceholderProps;\n\n/** Avatar : une image, ou des initiales sur fond `bg-muted` (couleur via className). */\nconst Avatar = ({\n\tsize = \"default\",\n\tradius = \"full\",\n\tclassName,\n\t...props\n}: AvatarProps &\n\tOmit<React.ComponentPropsWithoutRef<\"img\" | \"span\">, \"radius\">) => {\n\t// Size mapping for image avatars\n\tconst imageSizes: Record<AvatarSize, string> = {\n\t\tdefault: \"avatar-md\",\n\t\txs: \"avatar-xs\",\n\t\tsm: \"avatar-sm\",\n\t\tmd: \"avatar-md\",\n\t\tlg: \"avatar-lg\",\n\t\txl: \"avatar-xl\",\n\t};\n\n\t// Size mapping for placeholder avatars\n\tconst placeholderSizes: Record<AvatarSize, string> = {\n\t\tdefault: \"avatar-placeholder-md\",\n\t\txs: \"avatar-placeholder-xs\",\n\t\tsm: \"avatar-placeholder-sm\",\n\t\tmd: \"avatar-placeholder-md\",\n\t\tlg: \"avatar-placeholder-lg\",\n\t\txl: \"avatar-placeholder-xl\",\n\t};\n\n\t// Radius mapping\n\tconst radii: Record<AvatarRadius, string> = {\n\t\tnone: \"\",\n\t\tdefault: \"rounded-ui\",\n\t\tfull: \"rounded-full\",\n\t};\n\n\t// Check if this is an image avatar\n\tif (\"src\" in props && props.src) {\n\t\tconst {\n\t\t\tsrc,\n\t\t\talt = \"\",\n\t\t\t...restProps\n\t\t} = props as AvatarImageProps & React.ComponentPropsWithoutRef<\"img\">;\n\n\t\treturn (\n\t\t\t<img\n\t\t\t\tsrc={src}\n\t\t\t\talt={alt}\n\t\t\t\tdata-slot=\"avatar\"\n\t\t\t\tclassName={cx(\n\t\t\t\t\timageSizes[size] ?? imageSizes.default,\n\t\t\t\t\t\"object-cover\",\n\t\t\t\t\tradii[radius] ?? radii.full,\n\t\t\t\t\tclassName,\n\t\t\t\t)}\n\t\t\t\t{...restProps}\n\t\t\t/>\n\t\t);\n\t}\n\n\t// This is a placeholder avatar\n\tconst { text, children, ...restProps } = props as AvatarPlaceholderProps &\n\t\tReact.ComponentPropsWithoutRef<\"span\">;\n\n\t// For placeholder, use radius prop if \"none\", otherwise use radius prop from parent\n\tconst placeholderRadius =\n\t\tradius === \"none\" ? \"\" : (radii[radius] ?? radii.full);\n\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"avatar\"\n\t\t\tclassName={cx(\n\t\t\t\t\"avatar-placeholder\",\n\t\t\t\tplaceholderSizes[size] ?? placeholderSizes.default,\n\t\t\t\t\"bg-muted font-medium text-title-foreground\",\n\t\t\t\tplaceholderRadius,\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...restProps}\n\t\t>\n\t\t\t{text ? text : children}\n\t\t</span>\n\t);\n};\n\nexport type { AvatarProps, AvatarSize, AvatarRadius };\nexport { Avatar };\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

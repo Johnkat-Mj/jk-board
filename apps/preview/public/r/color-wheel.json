@@ -1,0 +1,24 @@
+{
+  "name": "color-wheel",
+  "type": "registry:ui",
+  "title": "Color Wheel",
+  "description": "Pick a hue on a circular track.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-wheel.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-wheel.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorWheelTrack,\n\tColorWheel as RACColorWheel,\n\ttype ColorWheelProps as RACColorWheelProps,\n} from \"react-aria-components/ColorWheel\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport { checkerboard } from \"./color-swatch\";\nimport { ColorThumb } from \"./color-thumb\";\n\nexport interface ColorWheelProps\n\textends Omit<RACColorWheelProps, \"outerRadius\" | \"innerRadius\"> {\n\t/** Rayon exterieur, en px. */\n\touterRadius?: number;\n\t/** Rayon interieur, en px : l'epaisseur de l'anneau est la difference. */\n\tinnerRadius?: number;\n}\n\n/**\n * Un anneau pour choisir la teinte. Le centre est libre : y placer un apercu\n * ou une ColorArea (voir les exemples).\n */\nexport function ColorWheel({\n\touterRadius = 100,\n\tinnerRadius = 74,\n\tclassName,\n\tchildren,\n\t...props\n}: ColorWheelProps) {\n\treturn (\n\t\t<RACColorWheel\n\t\t\t{...props}\n\t\t\touterRadius={outerRadius}\n\t\t\tinnerRadius={innerRadius}\n\t\t\tdata-slot=\"color-wheel\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\"relative shrink-0\", className),\n\t\t\t)}\n\t\t>\n\t\t\t{composeRenderProps(children, (children) => (\n\t\t\t\t<>\n\t\t\t\t\t<ColorWheelTrack\n\t\t\t\t\t\tclassName=\"data-disabled:bg-muted forced-colors:data-disabled:bg-[GrayText]\"\n\t\t\t\t\t\tstyle={({ defaultStyle, isDisabled }) => ({\n\t\t\t\t\t\t\t...defaultStyle,\n\t\t\t\t\t\t\tbackground: isDisabled\n\t\t\t\t\t\t\t\t? undefined\n\t\t\t\t\t\t\t\t: `${defaultStyle.background}, ${checkerboard}`,\n\t\t\t\t\t\t})}\n\t\t\t\t\t/>\n\t\t\t\t\t<ColorThumb />\n\t\t\t\t\t{children}\n\t\t\t\t</>\n\t\t\t))}\n\t\t</RACColorWheel>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/color-thumb",
+    "@jk-board/color-swatch",
+    "@jk-board/base"
+  ]
+}

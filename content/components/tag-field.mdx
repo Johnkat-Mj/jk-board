@@ -1,0 +1,74 @@
+---
+title: Tag Field
+description: Type free values that become tags, such as topics, emails or keywords.
+keywords: tag input, tags, chips, input, emails, keywords, multiple values
+group: "Form Inputs"
+order: 140
+---
+
+## Demo
+
+<ComponentPreview component="examples.demo-tag-field" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/tag-field" />
+
+Enter or a comma adds what was typed. Pasting `a, b, c` adds three tags, and Backspace in an empty field removes the last one. Duplicates are ignored. With `maxTags`, a counter shows next to the label and the field stops accepting input at the limit. The tags are a React Aria `TagGroup`: arrow keys move between them, and Backspace or Delete removes the focused one.
+
+## Validation
+
+`type="email"`, `type="url"` or a `pattern` checks each tag as it is added; `validateTag` takes your own rule and returns a message. An invalid tag turns red, and the message under the field names it.
+
+<ComponentPreview component="examples.tag-field-validation" />
+
+## Suggestions
+
+`suggestions` lists known values in a panel while typing: arrow keys move through them and Enter picks one. The typed value can still be added, unless `allowsCustomValue={false}`.
+
+<ComponentPreview component="examples.tag-field-suggestions" />
+
+## States
+
+<ComponentPreview component="examples.tag-field-states" />
+
+## Controlled
+
+`value` and `onChange` take and return an array of strings.
+
+<ComponentPreview component="examples.tag-field-controlled" />
+
+## Form
+
+With `name`, each tag is sent as its own form value. `isRequired` blocks submission while the list is empty. Enter never submits the surrounding form.
+
+<ComponentPreview component="examples.tag-field-form" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label`, `description` | `ReactNode` | — |
+| `placeholder` | `string` | — |
+| `value`, `defaultValue` | `Iterable<string>` | — |
+| `onChange` | `(tags: string[]) => void` | — |
+| `name` | `string` | — |
+| `maxTags` | `number` | — |
+| `separators` | `string[]` | `[","]` |
+| `type` | `"text" \| "email" \| "url"` | `"text"` |
+| `pattern` | `RegExp` | — |
+| `validateTag` | `(tag: string) => string \| null` | — |
+| `suggestions` | `string[]` | — |
+| `allowsCustomValue` | `boolean` | `true` |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid` | `boolean` | — |
+| `errorMessage` | `string` | — |
+
+## Accessibility
+
+- With `suggestions`, the input is linked to its list: arrow keys move, Enter picks.
+- Enter never submits the surrounding form.
+- Remove buttons are named after their tag, and the tag count is announced when it changes.
+- Typed values are rendered as text, never as HTML.
+
+For mentions, structured search or tags mixed with free text, see [Token Field](/components/token-field).

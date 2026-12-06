@@ -1,0 +1,24 @@
+{
+  "name": "file-trigger",
+  "type": "registry:ui",
+  "title": "File Trigger",
+  "description": "jk-board File Trigger Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/file-trigger.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/file-trigger.tsx",
+      "content": "\"use client\";\n\nimport {\n\tButton as AriaButton,\n\tFileTrigger as FileTriggerPrimitive,\n\ttype FileTriggerProps as FileTriggerPrimitiveProps,\n} from \"react-aria-components\";\nimport { cx } from \"@/lib/utils\";\nimport { type ButtonSize, type ButtonVariant, buttonVariants } from \"./button\";\nimport { Loader } from \"./loader\";\n\nexport interface FileTriggerProps extends FileTriggerPrimitiveProps {\n\tisDisabled?: boolean;\n\tisPending?: boolean;\n\tref?: React.RefObject<HTMLInputElement>;\n\tclassName?: string;\n\tvariant?: ButtonVariant;\n\tsize?: ButtonSize;\n}\n\nexport const FileTrigger = ({\n\tvariant = \"outline\",\n\tsize = \"default\",\n\tref,\n\tclassName,\n\t...props\n}: FileTriggerProps) => {\n\treturn (\n\t\t<FileTriggerPrimitive ref={ref} {...props}>\n\t\t\t<AriaButton\n\t\t\t\tclassName={buttonVariants({\n\t\t\t\t\tsize,\n\t\t\t\t\tvariant,\n\t\t\t\t\tclassName: cx(\"gap-x-1.5\", className),\n\t\t\t\t})}\n\t\t\t\tisDisabled={props.isDisabled}\n\t\t\t>\n\t\t\t\t{!props.isPending ? (\n\t\t\t\t\tprops.defaultCamera ? (\n\t\t\t\t\t\t<span aria-hidden className=\"iconify size-4 ph--camera\" />\n\t\t\t\t\t) : props.acceptDirectory ? (\n\t\t\t\t\t\t<span aria-hidden className=\"iconify size-4 ph--folder\" />\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<span aria-hidden className=\"iconify size-4 ph--paperclip\" />\n\t\t\t\t\t)\n\t\t\t\t) : (\n\t\t\t\t\t<Loader />\n\t\t\t\t)}\n\t\t\t\t{props.children ? (\n\t\t\t\t\tprops.children\n\t\t\t\t) : (\n\t\t\t\t\t<>\n\t\t\t\t\t\t{props.allowsMultiple\n\t\t\t\t\t\t\t? \"Browse a files\"\n\t\t\t\t\t\t\t: props.acceptDirectory\n\t\t\t\t\t\t\t\t? \"Browse\"\n\t\t\t\t\t\t\t\t: \"Browse a file\"}\n\t\t\t\t\t\t...\n\t\t\t\t\t</>\n\t\t\t\t)}\n\t\t\t</AriaButton>\n\t\t</FileTriggerPrimitive>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/button",
+    "@jk-board/loader",
+    "@jk-board/base"
+  ]
+}

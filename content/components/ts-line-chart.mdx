@@ -1,0 +1,81 @@
+---
+title: Line Chart (TanStack)
+description: Smooth lines with a dashed comparison and annotations, drawn with TanStack Charts.
+keywords: chart, line chart, tanstack charts, trend, comparison, annotation
+links:
+    - TanStack Charts : https://tanstack.com/charts
+group: "Visualizations"
+order: 95
+---
+
+## Demo
+
+<ComponentPreview component="examples.ts-line-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/ts-line-chart" />
+
+## Compare with a previous period
+
+List a series in `compare` to draw it as a quieter dashed line: last year, a target, a forecast. Give it a neutral `color` so the current series keeps the attention.
+
+<ComponentPreview component="examples.ts-line-compare" />
+
+## Annotate an event
+
+`annotations` places a dashed rule, a dot on the first series and a label at an x value. Use it to explain a jump right where it happens.
+
+<ComponentPreview component="examples.ts-line-annotation" />
+
+## Recharts or TanStack Charts?
+
+jk-board ships both. The [Line Chart](/components/line-chart) is built on Recharts; this one is built on [TanStack Charts](https://tanstack.com/charts), a typed, framework-agnostic grammar of graphics that renders to SVG (or Canvas) with a built-in tooltip and keyboard focus. They take the same kind of data, so you can pick per chart.
+
+## The shared finish
+
+Every TanStack chart in jk-board shares the same details, set once in `ts-chart.tsx`:
+
+- a dashed grid and a solid baseline, without axis lines or tick marks;
+- smooth curves without dots, a dot appearing only on the focused point;
+- a tooltip card that uses the theme's popover surface, one row per series;
+- an optional header with a figure (`value`) and its change (`delta`).
+
+The series use `--chart-1` to `--chart-5`, the guides use the border and muted tokens, in light and dark.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | rows, one per x value | required |
+| `index` | key of the x axis | required |
+| `series` | keys of the numeric series | required |
+| `config` | `{ [key]: { label?, color? } }` | labels from keys |
+| `ariaLabel` | `string` | required |
+| `title`, `description` | `string` | none |
+| `value` | the main figure, formatted | none |
+| `delta` | `{ value, label?, invert? }` | none |
+| `action` | a control next to the title | none |
+| `curve` | `"smooth"`, `"linear"`, `"step"` | `"smooth"` |
+| `compare` | keys drawn as a dashed comparison | none |
+| `annotations` | `{ x, label }[]` | none |
+| `points` | `boolean` | `false` |
+| `height` | `number` | `280` |
+| `legend` | `boolean` | when several series |
+| `yFormat` | `(value) => string` | compact numbers |
+
+`delta.value` is a percentage. A positive change reads as good news; set `invert` when a drop is the good news, like a wait time or a cost.
+
+## Custom colors
+
+Pass a `color` in `config` to override the theme for a series.
+
+```tsx
+<TsLineChart
+  data={data}
+  index="month"
+  series={["desktop"]}
+  config={{ desktop: { label: "Desktop", color: "var(--success)" } }}
+  ariaLabel="Desktop visitors"
+/>
+```

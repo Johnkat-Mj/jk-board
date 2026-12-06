@@ -1,0 +1,24 @@
+{
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number Field",
+  "description": "jk-board Number Field Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/number-field.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/number-field.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport type { ButtonProps, NumberFieldProps } from \"react-aria-components\";\nimport {\n\tButton,\n\tNumberField as NumberFieldPrimitive,\n} from \"react-aria-components\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport { Input, InputGroup, type InputProps } from \"./input\";\nimport { fieldStyles } from \"./text-field\";\n\nconst NumberField = ({ className, ...props }: NumberFieldProps) => {\n\treturn (\n\t\t<NumberFieldPrimitive\n\t\t\t{...props}\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(fieldStyles(), className),\n\t\t\t)}\n\t\t/>\n\t);\n};\n\nfunction NumberInput({\n\tclassName,\n\tcontrols,\n\tgroupClass,\n\t...props\n}: InputProps & { controls?: ReactNode; groupClass?: boolean }) {\n\treturn (\n\t\t<InputGroup\n\t\t\tclassName={cx(\"[--input-gutter-end:--spacing(20)]\", groupClass)}\n\t\t>\n\t\t\t<Input\n\t\t\t\tvariant=\"unstyled\"\n\t\t\t\tclassName={cx(\"tabular-nums ps-3\", className)}\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t\t{!controls ? (\n\t\t\t\t<div\n\t\t\t\t\tdata-slot=\"text\"\n\t\t\t\t\tclassName=\"in-disabled:pointer-events-none pointer-events-auto inset-e-0 p-px in-disabled:opacity-50\"\n\t\t\t\t>\n\t\t\t\t\t<div className=\"flex h-full items-center divide-x divide-input border-input overflow-hidden rounded-e-[calc(var(--radius-ui)-1px)] border-s\">\n\t\t\t\t\t\t<StepperButton slot=\"decrement\" />\n\t\t\t\t\t\t<StepperButton slot=\"increment\" />\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t) : (\n\t\t\t\tcontrols\n\t\t\t)}\n\t\t</InputGroup>\n\t);\n}\n\ninterface StepperButtonProps extends ButtonProps {\n\tslot: \"increment\" | \"decrement\";\n\temblemType?: \"chevron\" | \"default\";\n\tclassName?: string;\n\tunStyled?: boolean;\n\ticon?: string;\n}\n\nconst StepperButton = ({\n\tslot,\n\tclassName,\n\temblemType = \"default\",\n\tunStyled = false,\n\ticon,\n\t...props\n}: StepperButtonProps) => {\n\treturn (\n\t\t<Button\n\t\t\tclassName={cx(\n\t\t\t\t!unStyled\n\t\t\t\t\t? [\n\t\t\t\t\t\t\t\"inline-grid place-content-center data-pressed:text-foreground text-muted-foreground data-hovered:text-foreground\",\n\t\t\t\t\t\t\t\"size-full min-w-11 grow bg-input/20 data-pressed:bg-input/60 sm:min-w-8.5\",\n\t\t\t\t\t\t\t\"disabled:pointer-events-none disabled:opacity-50\",\n\t\t\t\t\t\t]\n\t\t\t\t\t: \"\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\tslot={slot}\n\t\t\t{...props}\n\t\t>\n\t\t\t<span\n\t\t\t\taria-hidden\n\t\t\t\tclassName={cx(\n\t\t\t\t\t\"size-4 iconify\",\n\t\t\t\t\t{\n\t\t\t\t\t\t\"ph--plus\": !icon && slot === \"increment\",\n\t\t\t\t\t\t\"ph--minus\": !icon && slot === \"decrement\",\n\t\t\t\t\t},\n\t\t\t\t\ticon ?? \"\",\n\t\t\t\t)}\n\t\t\t\tdata-slot=\"stepper-icon\"\n\t\t\t/>\n\t\t</Button>\n\t);\n};\n\nexport type { NumberFieldProps };\nexport { NumberInput, NumberField, StepperButton };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input",
+    "@jk-board/text-field",
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+	"name": "@jk-board/free",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"packages/*",
+		"apps/*"
+	],
+	"scripts": {
+		"dev": "bun --filter @jk-board/preview dev",
+		"check": "biome check",
+		"registry:validate": "bun packages/registry-core/bin/validate.ts ./registry.ts",
+		"typecheck": "bun --filter '@jk-board/registry-core' --filter '@jk-board/mcp' --filter '@jk-board/core' --filter '@jk-board/ui' --filter '@jk-board/blocks' --filter '@jk-board/themes' --filter '@jk-board/preview' typecheck"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.5",
+		"typescript": "^6.0.2",
+		"@types/node": "^22.10.2",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"@jk-board/registry-core": "workspace:*"
+	}
+}

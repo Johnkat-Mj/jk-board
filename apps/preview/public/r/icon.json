@@ -1,0 +1,21 @@
+{
+  "name": "icon",
+  "type": "registry:ui",
+  "title": "Icon",
+  "description": "jk-board Icon Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/icon.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/icon.tsx",
+      "content": "\"use client\";\n\nimport { cx } from \"@/lib/utils\";\n\ninterface IconProps extends React.HTMLAttributes<HTMLSpanElement> {\n\tname: string;\n\tsize?: \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\";\n}\n\nconst sizeClasses = {\n\txs: \"size-3.5\",\n\tsm: \"size-4\",\n\tmd: \"size-5\",\n\tlg: \"size-6.5\",\n\txl: \"size-7.5\",\n\t\"2xl\": \"size-9\",\n} as const;\n\nexport function Icon({ name, size = \"sm\", className, ...props }: IconProps) {\n\tconst sizeClass = sizeClasses[size] ?? sizeClasses.md;\n\n\treturn (\n\t\t<span\n\t\t\tdata-slot=\"icon\"\n\t\t\taria-hidden=\"true\"\n\t\t\tclassName={cx(\"flex iconify\", name, sizeClass, className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

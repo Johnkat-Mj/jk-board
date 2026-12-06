@@ -1,0 +1,31 @@
+{
+	"extends": "../tooling/tsconfig.check.json",
+	"compilerOptions": {
+		"paths": {
+			"@/components/jk/*": ["../ui/src/*"],
+			"@/blocks/*": ["./src/*"],
+			"@/components/*": [
+				"./src/application/app-shell/*",
+				"./src/application/auth/*",
+				"./src/application/dash-card/*",
+				"./src/application/dashboard/*",
+				"./src/application/empty-state/*",
+				"./src/application/forms/*",
+				"./src/application/header/*",
+				"./src/application/navbar/*",
+				"./src/application/profile/*",
+				"./src/application/settings/*",
+				"./src/application/sidebar/*",
+				"./src/application/sidebar/03/*",
+				"./src/application/sidebar/04/*",
+				"./src/application/stats-panel/*",
+				"./src/application/table/*",
+				"./src/application/user-management/*"
+			],
+			"@/lib/*": ["../core/src/lib/*"],
+			"@/hooks/*": ["../core/src/hooks/*"]
+		}
+	},
+	"include": ["**/*.ts", "**/*.tsx"],
+	"exclude": ["node_modules", "dist"]
+}

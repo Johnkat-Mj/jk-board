@@ -1,0 +1,47 @@
+---
+title: Command Menu
+description: A searchable palette of actions, opened with a keyboard shortcut.
+keywords: command menu, command palette, search, shortcut, cmdk
+links:
+    - React aria Autocomplete : https://react-aria.adobe.com/Autocomplete
+group: "Overlays & Disclosure"
+order: 100
+---
+
+## Demo
+
+<ComponentPreview component="examples.command-menu-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/command-menu" />
+
+## Anatomy
+
+A `CommandMenu` is a modal around react-aria's `Autocomplete`: typing in `CommandMenuSearch` filters the items of `CommandMenuList`. Group them with `CommandMenuSection`, and attach an action with `onAction` on each `CommandMenuItem`.
+
+The `shortcut` prop opens the menu on `Cmd`/`Ctrl` plus that key. Pick one the page does not already use: the site search here takes `⌘K`, so the demo opens on `⌘/`. The menu is controlled: you own `isOpen` and `onOpenChange`. `Escape` closes it, even with text in the search field.
+
+## Items
+
+An item takes an icon (`data-slot="icon"`), a `CommandMenuLabel`, then an optional `CommandMenuShortcut` or `CommandMenuDescription`. The description sits at the end of the row by default, for a short hint; `position="below"` puts it under the label on one truncated line, for search results.
+
+Give an item an `href` and it becomes a link: navigation goes through react-aria's `RouterProvider`, so client-side routing works.
+
+## Empty state
+
+`CommandMenuList` shows "No results found." when nothing matches. Pass `renderEmptyState` to replace it, for example with an illustration or a hint that depends on the query.
+
+## Your own filtering
+
+By default the items are filtered on their `textValue`, ignoring case and accents. To rank results, cap them or search fields the label does not show, control the query with `inputValue` and `onInputChange`, filter the items yourself and pass `filter={() => true}` so the menu keeps them as they are.
+
+## Async results
+
+Pass `isPending` while results load: the search icon turns into a spinner.
+
+## Settings palette
+
+Sections can have their own `selectionMode`: checkable preferences, a radio theme picker and plain actions in one palette. Items take the same indicator props as the [Menu](/components/menu#selection-indicator).
+
+<ComponentPreview component="examples.command-menu-settings" />

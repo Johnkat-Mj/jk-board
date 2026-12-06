@@ -1,0 +1,24 @@
+{
+  "name": "input-time",
+  "type": "registry:ui",
+  "title": "Input Time",
+  "description": "jk-board Input Time Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/input-time.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/input-time.tsx",
+      "content": "\"use client\";\n\nimport {\n\tTimeField as AriaTimeField,\n\ttype TimeFieldProps as AriaTimeFieldProps,\n\tcomposeRenderProps,\n\ttype TimeValue,\n\ttype ValidationResult,\n} from \"react-aria-components\";\nimport { cx } from \"@/lib/utils\";\nimport {\n\tDescription,\n\tFieldError,\n\ttype InputSize,\n\tinputGroupVariants,\n\tLabel,\n} from \"./input\";\nimport { DateInput } from \"./input-date\";\n\nexport interface InputTimeProps<T extends TimeValue>\n\textends AriaTimeFieldProps<T> {\n\tlabel?: string;\n\tdescription?: string;\n\tsize?: InputSize;\n\terrorMessage?: string | ((validation: ValidationResult) => string);\n}\n\nexport function InputTime<T extends TimeValue>({\n\tlabel,\n\tdescription,\n\terrorMessage,\n\tsize,\n\t...props\n}: InputTimeProps<T>) {\n\treturn (\n\t\t<AriaTimeField\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (cls) =>\n\t\t\t\tcx(\"flex flex-col gap-1 font-sans\", cls),\n\t\t\t)}\n\t\t>\n\t\t\t<Label>{label}</Label>\n\t\t\t<DateInput\n\t\t\t\tclassName={inputGroupVariants({\n\t\t\t\t\tsize,\n\t\t\t\t})}\n\t\t\t/>\n\t\t\t{description && <Description>{description}</Description>}\n\t\t\t<FieldError>{errorMessage}</FieldError>\n\t\t</AriaTimeField>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input-date",
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,48 @@
+---
+title: Select
+description: Dropdown input for choosing one option.
+keywords: select, dropdown, choice
+group: "Form Inputs"
+order: 70
+---
+
+## Demo
+<ComponentPreview component="examples.select-demo" />
+
+
+## Installation
+<Terminal command="npx shadcn@latest add @jk-board/select" />
+
+## Selection indicator
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `indicator` | `check`, `dot`, `checkbox`, `radio`, `none` | `check` |
+| `indicatorIcon` | any node, replaces the check or the dot | none |
+| `indicatorPosition` | `start`, `end` | `end` |
+
+Set them on `SelectContent` for every item, or on a single item to override. The space for the indicator is reserved on every item whether it is selected or not, so selecting never shifts the labels. The indicator aligns with the first line of the item, even when the item has a description. Avoid `end` when items also show a keyboard shortcut.
+
+<ComponentPreview component="examples.select-indicators" />
+
+## Rich items
+
+Icons and descriptions. Disabled options are skipped by the keyboard.
+
+<ComponentPreview component="examples.select-rich" />
+
+## Multiple selection
+
+`selectionMode="multiple"` with checkboxes at the start. The list stays open while you pick.
+
+<ComponentPreview component="examples.select-multiple" />
+
+## Sections
+
+<ComponentPreview component="examples.select-sections" />
+
+## Searchable
+
+A composition with [Autocomplete](/components/autocomplete): a search field filters the options, and arrow keys move through them while focus stays in the field.
+
+<ComponentPreview component="examples.select-searchable" />

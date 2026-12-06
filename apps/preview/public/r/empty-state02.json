@@ -1,0 +1,21 @@
+{
+  "name": "empty-state02",
+  "type": "registry:block",
+  "title": "Empty State 02",
+  "description": "Compact dashed-border empty state for inline panels",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/empty-state/empty-state02.tsx",
+      "type": "registry:block",
+      "target": "components/empty-state.tsx",
+      "content": "import { Button } from \"@/components/jk/button\";\n\nexport const EmptyState02 = () => {\n\treturn (\n\t\t<div className=\"px-4 py-6 md:px-6 mx-auto max-w-5xl\">\n\t\t\t<div className=\"flex w-full flex-col items-center justify-center text-center rounded-lg border border-dashed border-border-strong/50 px-6 py-10\">\n\t\t\t\t<div className=\"size-11 border border-border bg-muted/60 text-foreground d-flex-place-center rounded-full\">\n\t\t\t\t\t<span aria-hidden=\"true\" className=\"size-5 iconify ph--inbox\" />\n\t\t\t\t</div>\n\t\t\t\t<h2 className=\"text-foreground text-base font-semibold mt-4\">\n\t\t\t\t\tNo messages yet\n\t\t\t\t</h2>\n\t\t\t\t<p className=\"text-muted-foreground text-sm mt-1.5 max-w-sm\">\n\t\t\t\t\tIncoming messages will show up here, grouped by conversation. Try\n\t\t\t\t\tsending the first one.\n\t\t\t\t</p>\n\t\t\t\t<div className=\"flex justify-center mt-6\">\n\t\t\t\t\t<Button size=\"sm\">\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t\tclassName=\"iconify ph--envelope-simple size-3.5 mr-1.5\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\tCompose message\n\t\t\t\t\t</Button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/button"
+  ]
+}

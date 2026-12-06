@@ -1,0 +1,25 @@
+{
+  "name": "profile-form01",
+  "type": "registry:block",
+  "title": "Profile Form 01",
+  "description": "Profile editing form",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/forms/profile-form01.tsx",
+      "type": "registry:block",
+      "target": "components/profile-form01.tsx",
+      "content": "import { FileTrigger, Button as RACButton } from \"react-aria-components\";\nimport { Button, buttonVariants } from \"@/components/jk/button\";\nimport { Card } from \"@/components/jk/card\";\nimport { Input, Label } from \"@/components/jk/input\";\nimport {\n\tSelect,\n\tSelectContent,\n\tSelectItem,\n\tSelectTrigger,\n} from \"@/components/jk/select\";\nimport { Textarea } from \"@/components/jk/textarea\";\n\nexport const ProfileForm01 = () => {\n\treturn (\n\t\t<div className=\"max-w-xl w-full px-4 mx-auto\">\n\t\t\t<Card className=\"p-6 rounded-ui\" size=\"none\">\n\t\t\t\t<h3 className=\"text-lg font-semibold text-title-foreground  mb-6\">\n\t\t\t\t\tUser Profile Form\n\t\t\t\t</h3>\n\t\t\t\t<form className=\"grid grid-cols-2 gap-y-6 gap-x-4\" id=\"profile-form\">\n\t\t\t\t\t<div className=\"flex items-center space-x-6 col-span-full\">\n\t\t\t\t\t\t<img\n\t\t\t\t\t\t\tsrc=\"https://avatars.githubusercontent.com/u/34010260?v=4\"\n\t\t\t\t\t\t\talt=\"John Doe\"\n\t\t\t\t\t\t\twidth=\"200\"\n\t\t\t\t\t\t\theight=\"200\"\n\t\t\t\t\t\t\tclassName=\"size-20 rounded-full border-4 border-border-strong\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<div>\n\t\t\t\t\t\t\t<FileTrigger\n\t\t\t\t\t\t\t\tacceptedFileTypes={[\"image/png\", \"image/jpeg\", \"image/gif\"]}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t<RACButton\n\t\t\t\t\t\t\t\t\tclassName={buttonVariants({\n\t\t\t\t\t\t\t\t\t\tvariant: \"ghost\",\n\t\t\t\t\t\t\t\t\t\tsize: \"sm\",\n\t\t\t\t\t\t\t\t\t\tclassName:\n\t\t\t\t\t\t\t\t\t\t\t\"bg-primary/10 text-primary hover:bg-primary/15 rounded-ui w-max\",\n\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\tChange Photo\n\t\t\t\t\t\t\t\t</RACButton>\n\t\t\t\t\t\t\t</FileTrigger>\n\t\t\t\t\t\t\t<p className=\"text-xs text-muted-foreground mt-1\">\n\t\t\t\t\t\t\t\tJPG, GIF or PNG. 1MB max.\n\t\t\t\t\t\t\t</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<Input id=\"first-name\" label=\"First Name\" placeholder=\"John\" />\n\t\t\t\t\t<Input id=\"last-name\" label=\"Last Name\" placeholder=\"Doe\" />\n\n\t\t\t\t\t<Input\n\t\t\t\t\t\tid=\"email\"\n\t\t\t\t\t\ttype=\"email\"\n\t\t\t\t\t\tlabel=\"Email Address\"\n\t\t\t\t\t\tplaceholder=\"johndoe@gmail.com\"\n\t\t\t\t\t\tgroup-wrapper-class=\"col-span-full\"\n\t\t\t\t\t/>\n\n\t\t\t\t\t<div className=\"flex flex-col space-y-2 \">\n\t\t\t\t\t\t<Label>Role</Label>\n\t\t\t\t\t\t<Select aria-label=\"Role\" placeholder=\"Select…\" className=\"w-full\">\n\t\t\t\t\t\t\t<SelectTrigger />\n\t\t\t\t\t\t\t<SelectContent>\n\t\t\t\t\t\t\t\t<SelectItem id=\"Administrator\" textValue=\"Administrator\">\n\t\t\t\t\t\t\t\t\tAdministrator\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem id=\"Manager\" textValue=\"Manager\">\n\t\t\t\t\t\t\t\t\tManager\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t\t<SelectItem id=\"Employee\" textValue=\"Employee\">\n\t\t\t\t\t\t\t\t\tEmployee\n\t\t\t\t\t\t\t\t</SelectItem>\n\t\t\t\t\t\t\t</SelectContent>\n\t\t\t\t\t\t</Select>\n\t\t\t\t\t</div>\n\n\t\t\t\t\t<Textarea\n\t\t\t\t\t\tid=\"bio\"\n\t\t\t\t\t\tlabel=\"Bio\"\n\t\t\t\t\t\trows={3}\n\t\t\t\t\t\tplaceholder=\"Tell us about yourself...\"\n\t\t\t\t\t\tclassName=\"h-24 pt-3 resize-none\"\n\t\t\t\t\t\tgroup-wrapper-class=\"col-span-full\"\n\t\t\t\t\t/>\n\n\t\t\t\t\t<div className=\"flex items-center justify-end space-x-3 pt-4 border-t border-border col-span-full\">\n\t\t\t\t\t\t<Button type=\"button\" size=\"sm\" className=\"\" variant=\"outline\">\n\t\t\t\t\t\t\tCancel\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Button type=\"submit\" size=\"sm\">\n\t\t\t\t\t\t\tSave Changes\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t</div>\n\t\t\t\t</form>\n\t\t\t</Card>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/button",
+    "@jk-board/card",
+    "@jk-board/input",
+    "@jk-board/select",
+    "@jk-board/textarea"
+  ],
+  "categories": [
+    "forms"
+  ]
+}

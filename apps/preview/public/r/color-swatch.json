@@ -1,0 +1,22 @@
+{
+  "name": "color-swatch",
+  "type": "registry:ui",
+  "title": "Color Swatch",
+  "description": "A preview of a color, with a checkerboard behind transparent colors.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-swatch.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-swatch.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorSwatch as RACColorSwatch,\n\ttype ColorSwatchProps as RACColorSwatchProps,\n} from \"react-aria-components/ColorSwatch\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { tv, type VariantProps } from \"tailwind-variants\";\n\n/** Damier sous la couleur : rend la transparence (canal alpha) visible. */\nexport const checkerboard =\n\t\"repeating-conic-gradient(#d4d4d8 0% 25%, #fff 0% 50%) 50% / 12px 12px\";\n\nconst swatchStyles = tv({\n\tbase: \"box-border shrink-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] forced-color-adjust-none\",\n\tvariants: {\n\t\tsize: {\n\t\t\txs: \"size-4\",\n\t\t\tsm: \"size-6\",\n\t\t\tmd: \"size-8\",\n\t\t\tlg: \"size-10\",\n\t\t\txl: \"size-14\",\n\t\t},\n\t\tshape: {\n\t\t\tsquare: \"rounded-(--radius-ui)\",\n\t\t\tcircle: \"rounded-full\",\n\t\t},\n\t},\n\tdefaultVariants: { size: \"md\", shape: \"square\" },\n});\n\nexport interface ColorSwatchProps\n\textends RACColorSwatchProps,\n\t\tVariantProps<typeof swatchStyles> {}\n\n/** Un apercu de couleur. Son nom accessible decrit la couleur (« rouge vif »). */\nexport function ColorSwatch({\n\tclassName,\n\tstyle,\n\tsize,\n\tshape,\n\t...props\n}: ColorSwatchProps) {\n\treturn (\n\t\t<RACColorSwatch\n\t\t\t{...props}\n\t\t\tdata-slot=\"color-swatch\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tswatchStyles({ size, shape, className }),\n\t\t\t)}\n\t\t\tstyle={composeRenderProps(style, (style, { color }) => ({\n\t\t\t\tbackground: `linear-gradient(${color}, ${color}), ${checkerboard}`,\n\t\t\t\t...style,\n\t\t\t}))}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

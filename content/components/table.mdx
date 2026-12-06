@@ -1,0 +1,71 @@
+---
+title: Table
+description: Rows and columns with sorting, selection, expandable rows, resizing and drag and drop.
+keywords: table, data, grid, sort, selection, datatable
+links:
+    - React aria Table : https://react-aria.adobe.com/Table
+group: "Data Feedback"
+order: 10
+---
+
+## Demo
+<ComponentPreview component="examples.demo-table" />
+
+## Installation
+<Terminal command="npx shadcn@latest add @jk-board/table" />
+
+Arrow keys move between cells, `Home` / `End` jump within a row, and `Page Up` / `Page Down` scroll. Give every table an `aria-label`, and mark one column `isRowHeader`.
+
+## Sorting, selection and row actions
+
+Members management: sort on several columns (`sortDescriptor`), multiple selection with bulk actions, and a menu per row. The owner cannot be selected (`disabledKeys`).
+
+<ComponentPreview component="examples.table-users" />
+
+## Footer and row links
+
+Amounts right-aligned with tabular figures, and a `TableFooter` for totals. With `href`, each row is a link.
+
+<ComponentPreview component="examples.table-invoices" />
+
+## Expandable rows
+
+Set `treeColumn` on the Table and nest rows with `Collection`. The chevron and the indentation come with `TableCell`; right and left arrows expand and collapse.
+
+<ComponentPreview component="examples.table-expandable" />
+
+## Reorder rows
+
+Pass `dragAndDropHooks` from `useDragAndDrop`: a drag handle column appears, and `TableDropIndicator` shows the drop position.
+
+<ComponentPreview component="examples.table-reorder" />
+
+## Column resizing
+
+`allowResize` on the Table and `isResizable` on columns, with `defaultWidth` and `minWidth`. Drag a header edge, or press `Enter` on a header and use the arrow keys.
+
+<ComponentPreview component="examples.table-resizable" />
+
+## Infinite scrolling
+
+A fixed-height container with a sticky header. `renderEmptyState` shows the first load, and `TableLoadMore` as the last row loads the next page when it scrolls into view.
+
+<ComponentPreview component="examples.table-infinite" />
+
+## Inline editing
+
+`keyboardNavigationBehavior="tab"` lets `Tab` move between the fields in the cells, and keeps arrow keys in the field.
+
+<ComponentPreview component="examples.table-editable" />
+
+## Search, filters and empty state
+
+<ComponentPreview component="examples.table-filter" />
+
+## Styles
+
+### Hoverable Striped
+<ComponentPreview component="examples.table-hoverable-striped" />
+
+### Grid
+<ComponentPreview component="examples.table-grid" />

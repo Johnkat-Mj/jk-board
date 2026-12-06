@@ -1,0 +1,23 @@
+{
+  "name": "preview-trigger",
+  "type": "registry:ui",
+  "title": "Preview Trigger",
+  "description": "A non-modal preview that opens on hover, focus or long press.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/preview-trigger.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/preview-trigger.tsx",
+      "content": "\"use client\";\n\nimport {\n\ttype PreviewTriggerProps,\n\tPreviewTrigger as RACPreviewTrigger,\n} from \"react-aria-components/PreviewTrigger\";\nimport { cx } from \"@/lib/utils\";\nimport { PopoverContent, type PopoverContentProps } from \"./popover\";\n\n/**\n * Un apercu qui s'ouvre au survol, au focus ou a l'appui long, apres un court\n * delai. Contrairement a un tooltip, il peut contenir des liens et boutons :\n * Tab y entre, Echap le ferme et rend le focus au declencheur.\n *\n * Le declencheur doit etre focusable : Link, Button, ou `<Focusable>`.\n */\nexport function PreviewTrigger(props: PreviewTriggerProps) {\n\treturn <RACPreviewTrigger {...props} />;\n}\n\n/** Le panneau d'apercu. */\nexport function PreviewContent({\n\tclassName,\n\tplacement = \"bottom\",\n\t...props\n}: PopoverContentProps) {\n\treturn (\n\t\t<PopoverContent\n\t\t\t{...props}\n\t\t\tplacement={placement}\n\t\t\tdata-slot=\"preview-content\"\n\t\t\tclassName={(renderProps) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"w-72 max-w-[calc(100vw-2rem)] p-4\",\n\t\t\t\t\ttypeof className === \"function\" ? className(renderProps) : className,\n\t\t\t\t)\n\t\t\t}\n\t\t/>\n\t);\n}\n\nexport type { PreviewTriggerProps };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/popover",
+    "@jk-board/base"
+  ]
+}

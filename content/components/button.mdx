@@ -1,0 +1,50 @@
+---
+title: Button
+description: Clickable button for actions and triggers.
+keywords: button, action, click
+links:
+    - React aria button : https://react-aria.adobe.com/Button
+    - Flexiwind Button : https://flexiwind.unoforge.com/components/button
+group: "General & Navigation"
+order: 20
+---
+
+## Demo
+
+<ComponentPreview noInTabs component="examples.button-demo" />
+
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/button" />
+
+## Usage
+
+`Button` takes the shadcn props: `variant` (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`, plus `success`, `warning` and `info`) and `size` (`xs`, `sm`, `default`, `lg`, and `icon`, `icon-xs`, `icon-sm`, `icon-lg` for icon-only buttons), plus `radius` (`default`, `none`, `full`) for the corners. See [Button Variants](/docs/theme/buttons) to customize them.
+
+```tsx
+<Button variant="outline" size="sm">Cancel</Button>
+<Button size="icon" aria-label="Add">
+  <span aria-hidden="true" className="iconify ph--plus" />
+</Button>
+```
+
+## Variants
+
+<PreviewUI>
+<DemoButton />
+</PreviewUI>
+
+## Sizes
+
+<ComponentPreview noInTabs component="examples.button-sizes" />
+
+
+## Icons
+<ComponentPreview noInTabs component="examples.button-icons" />
+
+
+## Examples
+
+### With icon
+<ComponentPreview noInTabs component="examples.button-with-icons" />

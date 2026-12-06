@@ -1,0 +1,27 @@
+---
+title: Preview Trigger
+description: A non-modal preview that opens on hover, focus or long press.
+keywords: preview, hovercard, hover card, popover, mention
+links:
+    - React aria PreviewTrigger : https://react-aria.adobe.com/PreviewTrigger
+group: "Overlays & Disclosure"
+order: 55
+---
+
+## Demo
+
+Hover or tab to a mention. Unlike a [Tooltip](/components/tooltip), the preview can hold interactive content: `Tab` moves into it, `Escape` closes it and returns focus.
+
+<ComponentPreview component="examples.preview-trigger-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/preview-trigger" />
+
+## Usage
+
+The first child is the trigger and must be focusable (a Link, a Button, or a custom element in `<Focusable>`); the second is `PreviewContent`. `delay` (600 ms) and `closeDelay` (200 ms) tune the timing. Once a preview is open, the next one opens immediately. On touch devices, previews open on long press.
+
+## Rich preview
+
+<ComponentPreview component="examples.preview-trigger-issue" />

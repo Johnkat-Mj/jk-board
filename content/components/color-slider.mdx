@@ -1,0 +1,33 @@
+---
+title: Color Slider
+description: Adjust one channel of a color, such as hue, alpha or red.
+keywords: color, slider, hue, alpha, channel
+links:
+    - React aria ColorSlider : https://react-aria.adobe.com/ColorSlider
+group: "Color"
+order: 30
+---
+
+## Demo
+
+<ComponentPreview component="examples.color-slider-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/color-slider" />
+
+## Vertical
+
+Set `orientation="vertical"`. The label row is hidden, so pass an `aria-label`.
+
+<ComponentPreview component="examples.color-slider-vertical" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `channel` | `hue`, `saturation`, `lightness`, `brightness`, `red`, `green`, `blue`, `alpha` | required |
+| `colorSpace` | `rgb`, `hsl`, `hsb` | from the value |
+| `label` | `string` | none |
+| `showValue` | `boolean` | `true` |
+| `orientation` | `horizontal`, `vertical` | `horizontal` |

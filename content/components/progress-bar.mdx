@@ -1,0 +1,44 @@
+---
+title: Progress Bar
+description: Linear indicator of task or loading progress.
+keywords: progress, loading, status, upload
+links:
+    - React aria ProgressBar : https://react-aria.adobe.com/ProgressBar
+group: "Data Feedback"
+order: 70
+---
+
+## Demo
+<ComponentPreview component="examples.demo-progress" />
+
+
+## Installation
+<Terminal command="npx shadcn@latest add @jk-board/progress-bar" />
+
+Compose the parts: `ProgressBarHeader` with a `Label` and `ProgressBarValue`, then `ProgressBarTrack`. React Aria links the label to the bar and announces the value.
+
+## Sizes and colors
+
+`size` (`sm`, `md`, `lg`) and `variant` (`primary`, `success`, `warning`, `destructive`) on `ProgressBarTrack`. Without a variant, the fill takes the text color, so `text-*` on the ProgressBar tints it.
+
+<ComponentPreview component="examples.progress-bar-variants" />
+
+## Indeterminate
+
+<ComponentPreview component="examples.progress-bar-indeterminate" />
+
+## Value format
+
+`formatOptions` formats the announced value (units, percent, currency); `valueLabel` replaces it with free text. `minValue` and `maxValue` set the scale.
+
+<ComponentPreview component="examples.progress-bar-format" />
+
+## Upload list
+
+<ComponentPreview component="examples.progress-bar-uploads" />
+
+## Custom rendering
+
+Render props give `percentage` and `valueText`: draw anything, the ProgressBar keeps the accessible value.
+
+<ComponentPreview component="examples.progress-bar-segmented" />

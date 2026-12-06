@@ -1,0 +1,12 @@
+{
+	"extends": "../../packages/tooling/tsconfig.app.json",
+	"compilerOptions": {
+		"paths": {
+			"@/components/jk/*": ["../../packages/ui/src/*"],
+			"@/blocks/*": ["../../packages/blocks/src/*"],
+			"@/lib/*": ["../../packages/core/src/lib/*"],
+			"@/hooks/*": ["../../packages/core/src/hooks/*"]
+		}
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "jk-board Radio Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/radio.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/radio.tsx",
+      "content": "\"use client\";\n\nimport type React from \"react\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport {\n\tRadioGroup as RACRadioGroup,\n\ttype RadioGroupProps as RACRadioGroupProps,\n\tRadioButton,\n\ttype RadioButtonRenderProps,\n\tRadioField,\n\ttype RadioFieldProps,\n} from \"react-aria-components/RadioGroup\";\nimport { cx } from \"@/lib/utils\";\nimport { Description, Label } from \"./input\";\n\nexport function RadioGroup({ className, ...props }: RACRadioGroupProps) {\n\treturn (\n\t\t<RACRadioGroup\n\t\t\t{...props}\n\t\t\tdata-slot=\"control\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\"ui-c_r-group\", className),\n\t\t\t)}\n\t\t/>\n\t);\n}\n\ninterface RadioProps extends Omit<RadioFieldProps, \"children\"> {\n\tchildren?:\n\t\t| React.ReactNode\n\t\t| ((values: RadioButtonRenderProps) => React.ReactNode);\n\tdescription?: string;\n}\n\nexport function Radio({\n\tchildren,\n\tdescription,\n\tclassName,\n\t...props\n}: RadioProps) {\n\treturn (\n\t\t<RadioField {...props} className=\"flex flex-col gap-1 group\">\n\t\t\t<RadioButton\n\t\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\t\tcx(\n\t\t\t\t\t\t// `relative` : le champ natif cache (absolute) reste dans sa ligne ; sans\n\t\t\t\t\t\t// lui, le focus fait defiler toute la page quand on clique en bas.\n\t\t\t\t\t\t\"group relative data-disabled:opacity-50\",\n\t\t\t\t\t\t\"[--radio-size:1.5rem] sm:[--radio-size:1rem]\",\n\t\t\t\t\t\t\"[--radio-indicator-size:0.75rem]\",\n\t\t\t\t\t\t\"[--radio-indicator-size:1rem] sm:[--radio-indicator-size:0.875rem]\",\n\t\t\t\t\t\t\"ui-c_r-wrapper\",\n\t\t\t\t\t\t\"ui-c_r-wrapper-label\",\n\t\t\t\t\t\t\"ui-c_r-wrapper-description\",\n\t\t\t\t\t\t\"ui-c_r-wrapper-indicator\",\n\t\t\t\t\t\t\"grid-cols-[var(--radio-size)_1fr]\",\n\t\t\t\t\t\tclassName,\n\t\t\t\t\t),\n\t\t\t\t)}\n\t\t\t>\n\t\t\t\t{composeRenderProps(\n\t\t\t\t\tchildren,\n\t\t\t\t\t(children, { isSelected, isFocusVisible, isInvalid }) => {\n\t\t\t\t\t\tconst isStringChild = typeof children === \"string\";\n\t\t\t\t\t\tconst content = isStringChild ? (\n\t\t\t\t\t\t\t<Label>{children}</Label>\n\t\t\t\t\t\t) : (\n\t\t\t\t\t\t\tchildren\n\t\t\t\t\t\t);\n\n\t\t\t\t\t\treturn (\n\t\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\t\tdata-slot=\"indicator\"\n\t\t\t\t\t\t\t\t\tdata-checked={isSelected ? \"true\" : \"false\"}\n\t\t\t\t\t\t\t\t\tdata-invalid={isInvalid ? \"true\" : \"false\"}\n\t\t\t\t\t\t\t\t\tdata-focus-visible={isFocusVisible ? \"true\" : \"false\"}\n\t\t\t\t\t\t\t\t\tclassName={cx([\n\t\t\t\t\t\t\t\t\t\t\"ui_c_r\",\n\t\t\t\t\t\t\t\t\t\t\"ui-c_r-ring\",\n\t\t\t\t\t\t\t\t\t\t\"ui-radio-base\",\n\t\t\t\t\t\t\t\t\t\t\"ui_color_color_base\",\n\t\t\t\t\t\t\t\t\t\t\"ui_c_r-selected\",\n\t\t\t\t\t\t\t\t\t\t\"ui-c_r-selected-indeterminate\",\n\t\t\t\t\t\t\t\t\t\t\"ui-radio-indicator\",\n\t\t\t\t\t\t\t\t\t\t\"border border-(--check-border) hover:border-(--check-border-hover)\",\n\t\t\t\t\t\t\t\t\t])}\n\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t{content}\n\t\t\t\t\t\t\t</>\n\t\t\t\t\t\t);\n\t\t\t\t\t},\n\t\t\t\t)}\n\t\t\t</RadioButton>\n\t\t\t{description && (\n\t\t\t\t<Description className=\"ms-6.5\">{description}</Description>\n\t\t\t)}\n\t\t</RadioField>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/input",
+    "@jk-board/base"
+  ]
+}

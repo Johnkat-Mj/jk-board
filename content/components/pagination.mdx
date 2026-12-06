@@ -1,0 +1,43 @@
+---
+title: Pagination
+description: Navigate between pages of results, with ellipses for long ranges.
+keywords: pagination, pages, navigation, paging
+group: "General & Navigation"
+order: 50
+---
+
+## Demo
+
+<ComponentPreview component="examples.pagination-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/pagination" />
+
+## Short ranges
+
+Up to `siblings * 2 + 5` pages are shown in full, with no ellipsis.
+
+<ComponentPreview component="examples.pagination-small" />
+
+## Links instead of buttons
+
+Pass `getHref` to render real links. With the `RouterProvider` from `react-aria-components` mounted at the root, they navigate client-side and stay crawlable and middle-clickable.
+
+```tsx
+<Pagination
+  page={page}
+  pageCount={total}
+  getHref={(target) => `/orders?page=${target}`}
+/>
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `page` | `number`, 1-based | required |
+| `pageCount` | `number` | required |
+| `onPageChange` | `(page: number) => void` | none |
+| `getHref` | `(page: number) => string` | none, renders buttons |
+| `siblings` | `number` | `1` |

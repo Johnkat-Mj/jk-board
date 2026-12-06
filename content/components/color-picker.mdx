@@ -1,0 +1,29 @@
+---
+title: Color Picker
+description: A swatch button that opens a panel to edit a color.
+keywords: color, picker, popover, hex, theme
+links:
+    - React aria ColorPicker : https://react-aria.adobe.com/ColorPicker
+group: "Color"
+order: 70
+---
+
+## Demo
+
+<ComponentPreview component="examples.color-picker-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/color-picker" />
+
+## Custom panel
+
+Any Color component placed inside `ColorPicker` edits the same value, with no props to wire: React Aria passes it through context. This panel adds opacity fields and presets.
+
+<ComponentPreview component="examples.color-picker-custom" />
+
+## Theme builder
+
+A complex composition: presets and a picker drive `--primary` on a preview card, and the jk components inside follow it.
+
+<ComponentPreview component="examples.color-theme-builder" />

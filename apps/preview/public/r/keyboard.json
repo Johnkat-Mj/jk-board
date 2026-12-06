@@ -1,0 +1,22 @@
+{
+  "name": "keyboard",
+  "type": "registry:ui",
+  "title": "Keyboard",
+  "description": "jk-board Keyboard Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/keyboard.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/keyboard.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Keyboard as RAC_Keyboard } from \"react-aria-components\";\nimport { tv } from \"tailwind-variants\";\n\n/**\n * Kbd variant configuration\n */\nconst kbdVariants = tv({\n\tbase: \"inline-flex items-center justify-center gap-1 rounded-ui bg-muted font-mono font-medium text-muted-foreground select-none\",\n\tvariants: {\n\t\tsize: {\n\t\t\tnone: \"\",\n\t\t\tdefault: \"kbd-md\",\n\t\t\txs: \"kbd-xs\",\n\t\t\tsm: \"kbd-sm\",\n\t\t\tlg: \"kbd-lg\",\n\t\t\txl: \"kbd-xl\",\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tsize: \"default\",\n\t},\n});\n\nexport interface KeyboardProps extends ComponentProps<typeof RAC_Keyboard> {\n\tsize?: \"none\" | \"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\";\n\tclassName?: string;\n\tchildren: React.ReactNode;\n}\n\nexport const Keyboard = ({\n\tsize = \"default\",\n\tclassName,\n\t...rest\n}: KeyboardProps) => (\n\t<RAC_Keyboard\n\t\tdata-slot=\"kbd\"\n\t\tclassName={kbdVariants({ size, className })}\n\t\t{...rest}\n\t/>\n);\n\n/** Alias shadcn. */\nexport const Kbd = Keyboard;\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

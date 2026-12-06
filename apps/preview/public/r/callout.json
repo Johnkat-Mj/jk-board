@@ -1,0 +1,21 @@
+{
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "jk-board Callout Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/callout.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/callout.tsx",
+      "content": "\"use client\";\n\nimport { cx } from \"@/lib/utils\";\nimport { Alert, type AlertProps } from \"./alert\";\n\n/** Type de callout -> variante de l'alerte. */\nconst calloutTypeVariants = {\n\tdefault: \"default\",\n\tupdate: \"info\",\n\tnote: \"info\",\n\twarning: \"warning\",\n\timportant: \"destructive\",\n} as const;\n\n/**\n * Callout type to icon mapping\n */\nconst calloutTypeIcons = {\n\tdefault: \"ph--info\",\n\tupdate: \"ph--note\",\n\tnote: \"ph--lightbulb-filament\",\n\twarning: \"ph--warning\",\n\timportant: \"ph--smiley-sad\",\n} as const;\n\ntype CalloutType = keyof typeof calloutTypeVariants;\n\n/**\n * Callout Title Props\n */\ninterface CalloutTitleProps {\n\ttext?: string;\n\tclassName?: string;\n\tchildren?: React.ReactNode;\n}\n\n/**\n * Callout Title Component\n */\nexport const CalloutTitle = ({\n\ttext,\n\tclassName,\n\tchildren,\n}: CalloutTitleProps) => {\n\treturn (\n\t\t<h2\n\t\t\tdata-slot=\"callout-title\"\n\t\t\tclassName={cx(\"text-balance font-medium text-base \", className)}\n\t\t>\n\t\t\t{text || children}\n\t\t</h2>\n\t);\n};\n\n/**\n * Callout Description Props\n */\ninterface CalloutDescriptionProps {\n\tclassName?: string;\n\tchildren: React.ReactNode;\n}\n\n/**\n * Callout Description Component\n */\nexport const CalloutDescription = ({\n\tclassName,\n\tchildren,\n}: CalloutDescriptionProps) => {\n\treturn (\n\t\t<div\n\t\t\tdata-slot=\"callout-description\"\n\t\t\tclassName={cx(\"text-sm flex flex-col text-pretty\", className)}\n\t\t>\n\t\t\t{children}\n\t\t</div>\n\t);\n};\n\n/**\n * Callout Props\n */\ninterface CalloutProps {\n\ttype?: CalloutType;\n\t/** Coins : `default` (rayon du theme) ou `none`. */\n\tradius?: AlertProps[\"radius\"];\n\ttitle?: string;\n\tmessage?: string;\n\tnoIcon?: boolean;\n\ticonWrapper?: string;\n\tclassName?: string;\n\tchildren?: React.ReactNode;\n}\n\n/**\n * Callout Component\n *\n * A versatile callout component built on top of Alert with icon support,\n * title, and description. Based on Laravel blade component structure.\n *\n * @example\n * ```tsx\n * <Callout type=\"note\" title=\"Note\" message=\"This is a note callout\" />\n * <Callout type=\"warning\">\n *   <CalloutTitle>Warning</CalloutTitle>\n *   <CalloutDescription>This is a warning message</CalloutDescription>\n * </Callout>\n * ```\n */\nexport const Callout = ({\n\ttype = \"default\",\n\tradius,\n\ttitle,\n\tmessage,\n\tnoIcon = false,\n\ticonWrapper = \"\",\n\tclassName,\n\tchildren,\n}: CalloutProps) => {\n\t// Get icon for the type\n\tconst icon = calloutTypeIcons[type];\n\n\t// Build alert className\n\tconst alertClassName = `${!noIcon ? \"flex items-start gap-4\" : \"\"} ${className || \"\"}`;\n\n\treturn (\n\t\t<Alert\n\t\t\tvariant={calloutTypeVariants[type]}\n\t\t\tradius={radius}\n\t\t\tclassName={alertClassName}\n\t\t>\n\t\t\t{!noIcon ? (\n\t\t\t\t<span className={cx(\"w-max\", iconWrapper)}>\n\t\t\t\t\t<span aria-hidden=\"true\" className={`iconify size-6 ${icon}`} />\n\t\t\t\t</span>\n\t\t\t) : null}\n\n\t\t\t{title || message ? (\n\t\t\t\t!noIcon ? (\n\t\t\t\t\t<div className=\"flex-1 flex flex-col gap-3\">\n\t\t\t\t\t\t{title ? <CalloutTitle text={title} /> : null}\n\t\t\t\t\t\t{message ? (\n\t\t\t\t\t\t\t<CalloutDescription>{message}</CalloutDescription>\n\t\t\t\t\t\t) : null}\n\t\t\t\t\t</div>\n\t\t\t\t) : (\n\t\t\t\t\tchildren\n\t\t\t\t)\n\t\t\t) : !noIcon ? (\n\t\t\t\t<div className=\"flex-1 flex flex-col gap-3\">{children}</div>\n\t\t\t) : (\n\t\t\t\tchildren\n\t\t\t)}\n\t\t</Alert>\n\t);\n};\n\nexport type {\n\tCalloutProps,\n\tCalloutType,\n\tCalloutTitleProps,\n\tCalloutDescriptionProps,\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/alert"
+  ]
+}

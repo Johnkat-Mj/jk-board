@@ -1,0 +1,32 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Invariants du registry : fichiers presents, references resolues,
+      # aucun item free dependant d'un item pro.
+      - run: bun run registry:validate
+      - run: bun run check
+      - run: bun run typecheck
+      - run: bun --filter @jk-board/preview build
+
+  notify-private:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Previent le depot prive qu'un nouveau commit free est disponible.
+      # Sans ce maillon, le site continuerait de servir l'ancien pointeur de
+      # sous-module et la contribution ne serait visible nulle part.
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          repository: Johnkat-Mj/jk-board-pro
+          event-type: free-updated

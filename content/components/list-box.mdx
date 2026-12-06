@@ -1,0 +1,41 @@
+---
+title: List Box
+description: A list of options with single or multiple selection and full keyboard support.
+keywords: listbox, list, options, selection, keyboard
+links:
+    - React aria ListBox : https://react-aria.adobe.com/ListBox
+group: "Form Inputs"
+order: 80
+---
+
+## Demo
+
+<ComponentPreview component="examples.list-box-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/list-box" />
+
+## Multiple selection and sections
+
+Set `selectionMode="multiple"` and group related options with `ListBoxSection`.
+
+<ComponentPreview component="examples.list-box-multiple" />
+
+## Reorder
+
+Pass `dragAndDropHooks` from `useDragAndDrop` and render `ListBoxDropIndicator` from `renderDropIndicator`. With the keyboard: select an option, `Enter` to pick it up, arrows to choose the place, `Enter` to drop.
+
+<ComponentPreview component="examples.list-box-reorder" />
+
+## Between lists
+
+Move several options at once from one list to another. A custom drag type keeps these lists apart from other drag sources on the page.
+
+<ComponentPreview component="examples.list-box-transfer" />
+
+## Accessibility
+
+Arrow keys move focus, `Home` and `End` jump to the ends, and typing selects the next option that starts with the typed letters. Every `ListBoxItem` needs a text value: it is taken from `children` when they are a string, otherwise pass `textValue`.
+
+Use a [Select](/components/select) or [Combo Box](/components/combo-box) when the list should live in a popover.

@@ -1,0 +1,111 @@
+---
+title: Working with AI
+description: Give your AI assistant accurate jk-board knowledge with the jk-board MCP server.
+keywords: ai, mcp, model context protocol, claude, cursor, codex, copilot, gemini, agent, llm
+group: "Getting Started"
+order: 40
+---
+
+An assistant writes correct jk-board code when it reads the real components instead of guessing them. The jk-board MCP server gives it that: every component, block and theme, their documentation with the examples as code, their source, and the exact install command.
+
+## MCP server
+
+The server runs locally with Node.js 18 or later. Its data is bundled: it works offline and its answers match the jk-board version it ships with.
+
+### Claude Code
+
+```bash
+claude mcp add jk-board -- npx -y @jk-board/mcp
+```
+
+### Cursor
+
+In `.cursor/mcp.json` (this project) or `~/.cursor/mcp.json` (every project):
+
+```json
+{
+  "mcpServers": {
+    "jk-board": {
+      "command": "npx",
+      "args": ["-y", "@jk-board/mcp"]
+    }
+  }
+}
+```
+
+### VS Code
+
+In `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "jk-board": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@jk-board/mcp"]
+    }
+  }
+}
+```
+
+### Codex
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.jk-board]
+command = "npx"
+args = ["-y", "@jk-board/mcp"]
+```
+
+### Gemini CLI
+
+```bash
+gemini mcp add jk-board npx -y @jk-board/mcp
+```
+
+### Other clients
+
+Any MCP client that runs a local (stdio) server: the command is `npx`, the arguments are `-y @jk-board/mcp`.
+
+## Tools
+
+| Tool | Returns |
+| --- | --- |
+| `search` | Components, blocks, themes and docs pages matching a keyword ("date range", "drag and drop", "sidebar"). |
+| `list_components` | Every component with its description, optionally one documentation group ("Form Inputs", "Collections"...). |
+| `list_blocks` | Every block with its categories, optionally one category ("auth", "dashboard", "table"...). |
+| `list_themes` | The color themes and the `base` item, with their install commands. |
+| `get_component` | A component's documentation with its examples as code, its install command, npm packages and the jk-board items it brings. |
+| `get_source` | The exact files the shadcn CLI installs for a component, block or theme. |
+| `get_docs` | A documentation page as Markdown: `installation`, `theme`, `dark-mode`, `migration`... |
+
+The server also tells the assistant the rules: look a component up before using it, never invent a component, prop or block, install with `npx shadcn@latest add @jk-board/<name>`, and import from `@/components/jk/<name>`.
+
+## Install from your assistant
+
+The jk-board MCP server tells the assistant what exists; it does not edit your project. To let the assistant install items too, add the [shadcn MCP server](https://ui.shadcn.com/docs/mcp). It reads the registries in your `components.json`, so once `@jk-board` is configured (see [Installation](/docs/installation)), it can browse and install jk-board components and blocks:
+
+```bash
+npx shadcn@latest mcp init --client claude
+```
+
+`--client` also accepts `cursor`, `vscode` and `codex`.
+
+## React Aria
+
+jk-board components are built on React Aria Components. For questions about the underlying primitives (a hook, a prop of a React Aria component), add the [React Aria MCP server](https://react-aria.adobe.com/ai) as well:
+
+```bash
+claude mcp add react-aria -- npx -y @react-aria/mcp@latest
+```
+
+## Prompting
+
+- **Name what you want.** "Add a jk-board Select with sections and a checkbox indicator" gets better code than "add a dropdown".
+- **Start from a block.** For a whole screen, ask for the closest block first ("start from `login08`"), then adapt it.
+- **Ask it to check.** "Look up the Table component before writing the code" makes the assistant read the real props.
+- **Keep React Aria props.** jk-board components take React Aria props: `onPress`, `isDisabled`, `selectedKeys`, `onSelectionChange`, not `onClick` or `disabled`.
+
+Every documentation page also has a **Copy as Markdown** button, to paste a page into any chat.

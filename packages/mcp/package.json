@@ -1,0 +1,26 @@
+{
+	"name": "@jk-board/mcp",
+	"version": "0.1.0",
+	"description": "MCP server for jk-board: components, blocks, themes, docs and examples for AI assistants.",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"jk-board-mcp": "dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build:data": "bun scripts/build-data.ts",
+		"build": "bun run build:data && bun build src/index.ts --target node --outfile dist/index.js",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"start": "node dist/index.js"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.2",
+		"zod": "^4.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.2"
+	}
+}

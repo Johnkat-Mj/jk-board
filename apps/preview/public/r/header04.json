@@ -1,0 +1,20 @@
+{
+  "name": "header04",
+  "type": "registry:block",
+  "title": "Header 04",
+  "description": "Application header with user avatar",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/header/header04.tsx",
+      "type": "registry:block",
+      "target": "components/header04.tsx",
+      "content": "import { Avatar } from \"@/components/jk/avatar\";\nimport { Button } from \"@/components/jk/button\";\nimport { Icon } from \"@/components/jk/icon\";\n\nexport const Header04 = () => {\n\treturn (\n\t\t<header className=\"sticky top-0 z-50 bg-background  border-b border-border\">\n\t\t\t<div className=\"max-w-7xl mx-auto px-4 sm:px-6\">\n\t\t\t\t<div className=\"flex items-center justify-between h-16\">\n\t\t\t\t\t<div className=\"flex items-center gap-8\">\n\t\t\t\t\t\t<a href=\"/\" className=\"flex items-center gap-2.5\">\n\t\t\t\t\t\t\t<div className=\"size-8 bg-primary text-white rounded-lg d-flex-place-center\">\n\t\t\t\t\t\t\t\t<Icon name=\"ph--cube\" className=\"size-4.5\" />\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<span className=\"font-bold text-lg text-foreground hidden sm:inline\">\n\t\t\t\t\t\t\t\tFlowboard\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</a>\n\t\t\t\t\t\t<nav className=\"hidden md:flex items-center gap-1\">\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\t\tclassName=\"text-foreground font-medium\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tDashboard\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\t\tclassName=\"text-muted-foreground\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tAnalytics\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\t\tclassName=\"text-muted-foreground\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tSettings\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t\t<Button\n\t\t\t\t\t\t\t\tvariant=\"ghost\"\n\t\t\t\t\t\t\t\tsize=\"sm\"\n\t\t\t\t\t\t\t\tclassName=\"text-muted-foreground\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tHelp\n\t\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t</nav>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex items-center gap-3\">\n\t\t\t\t\t\t<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\">\n\t\t\t\t\t\t\t<Icon name=\"ph--bell\" className=\"size-5\" />\n\t\t\t\t\t\t\t<span className=\"absolute top-1.5 right-1.5 size-1.5 bg-destructive rounded-full\"></span>\n\t\t\t\t\t\t</Button>\n\t\t\t\t\t\t<Avatar src=\"/avatar2.webp\" alt=\"User\" size=\"sm\" radius=\"full\" />\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/avatar",
+    "@jk-board/button",
+    "@jk-board/icon"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "range-calendar",
+  "type": "registry:ui",
+  "title": "Range Calendar",
+  "description": "jk-board Range Calendar Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/range-calendar.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/range-calendar.tsx",
+      "content": "\"use client\";\n\nimport {\n\tRangeCalendar as AriaRangeCalendar,\n\ttype RangeCalendarProps as AriaRangeCalendarProps,\n\tCalendarCell,\n\tCalendarGrid,\n\tCalendarGridBody,\n\tcomposeRenderProps,\n\ttype DateValue,\n\tText,\n} from \"react-aria-components\";\nimport { tv } from \"tailwind-variants\";\nimport { cx, focusRing } from \"@/lib/utils\";\nimport { CalendarGridHeader, CalendarHeader } from \"./calendar\";\n\nexport interface RangeCalendarProps<T extends DateValue>\n\textends Omit<AriaRangeCalendarProps<T>, \"visibleDuration\"> {\n\terrorMessage?: string;\n}\n\nconst cell = tv({\n\textend: focusRing,\n\tbase: \"w-full h-full flex items-center justify-center rounded-ui forced-color-adjust-none text-neutral-900 dark:text-neutral-200\",\n\tvariants: {\n\t\tselectionState: {\n\t\t\tnone: \"cell-span-selection-none\",\n\t\t\tmiddle: [\n\t\t\t\t\"cell-span-selection-middle-base\",\n\t\t\t\t\"cell-span-selection-middle-invalid\",\n\t\t\t],\n\t\t\tcap: \"bg-primary group-invalid:bg-destructive forced-colors:bg-[Highlight] forced-colors:group-invalid:bg-[Mark] text-white forced-colors:text-[HighlightText]\",\n\t\t},\n\t\tisDisabled: {\n\t\t\ttrue: \"text-neutral-300 dark:text-neutral-600 forced-colors:text-[GrayText]\",\n\t\t},\n\t},\n});\n\nexport function RangeCalendar<T extends DateValue>({\n\terrorMessage,\n\t...props\n}: RangeCalendarProps<T>) {\n\treturn (\n\t\t<AriaRangeCalendar\n\t\t\t{...props}\n\t\t\tclassName={composeRenderProps(props.className, (cls) =>\n\t\t\t\tcx(\"font-sans w-[calc(9*var(--spacing)*7)] max-w-full @container\", cls),\n\t\t\t)}\n\t\t>\n\t\t\t<CalendarHeader />\n\t\t\t<CalendarGrid className=\"[&_td]:px-0 [&_td]:py-px border-spacing-0 pt-4\">\n\t\t\t\t<CalendarGridHeader />\n\t\t\t\t<CalendarGridBody>\n\t\t\t\t\t{(date) => (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<CalendarCell\n\t\t\t\t\t\t\t\tdate={date}\n\t\t\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\t\t\"cell-selection-selected group w-[calc(100cqw/7)] aspect-square text-sm\",\n\t\t\t\t\t\t\t\t\t\"cell-radius outline-0 cursor-default data-outside-month:text-muted\",\n\t\t\t\t\t\t\t\t\t\"\",\n\t\t\t\t\t\t\t\t\t\"forced-colors:fx-selected:bg-[Highlight] data-invalid:selected:bg-red-100\",\n\t\t\t\t\t\t\t\t\t\"dark:data-invalid:fx-selected:bg-red-700/30 forced-colors:data-invalid:fx-selected:bg-[Mark]\",\n\t\t\t\t\t\t\t\t\t\"[-webkit-tap-highlight-color:transparent]\",\n\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{({\n\t\t\t\t\t\t\t\t\tformattedDate,\n\t\t\t\t\t\t\t\t\tisSelected,\n\t\t\t\t\t\t\t\t\tisSelectionStart,\n\t\t\t\t\t\t\t\t\tisSelectionEnd,\n\t\t\t\t\t\t\t\t\tisFocusVisible,\n\t\t\t\t\t\t\t\t\tisDisabled,\n\t\t\t\t\t\t\t\t}) => (\n\t\t\t\t\t\t\t\t\t<span\n\t\t\t\t\t\t\t\t\t\tclassName={cell({\n\t\t\t\t\t\t\t\t\t\t\tselectionState:\n\t\t\t\t\t\t\t\t\t\t\t\tisSelected && (isSelectionStart || isSelectionEnd)\n\t\t\t\t\t\t\t\t\t\t\t\t\t? \"cap\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t: isSelected\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t? \"middle\"\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t: \"none\",\n\t\t\t\t\t\t\t\t\t\t\tisDisabled,\n\t\t\t\t\t\t\t\t\t\t\tisFocusVisible,\n\t\t\t\t\t\t\t\t\t\t})}\n\t\t\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t\t{formattedDate}\n\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t)}\n\t\t\t\t\t\t\t</CalendarCell>\n\t\t\t\t\t\t</>\n\t\t\t\t\t)}\n\t\t\t\t</CalendarGridBody>\n\t\t\t</CalendarGrid>\n\t\t\t{errorMessage && (\n\t\t\t\t<Text slot=\"errorMessage\" className=\"text-sm text-destructive\">\n\t\t\t\t\t{errorMessage}\n\t\t\t\t</Text>\n\t\t\t)}\n\t\t</AriaRangeCalendar>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/calendar",
+    "@jk-board/base"
+  ],
+  "cssVars": {
+    "light": {
+      "date-segment-focus-bg": "var(--primary)",
+      "date-segment-focus-fg": "var(--primary-foreground)",
+      "range-selected-bg": "color-mix(in oklab, var(--primary) 10%, transparent)",
+      "range-selected-invalid-bg": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+      "range-selected-bg-hover": "color-mix(in oklab, var(--primary) 16%, transparent)",
+      "range-selected-invalid-bg-hover": "color-mix(in oklab, var(--destructive) 16%, transparent)",
+      "range-selected-fg": "var(--primary)",
+      "range-selected-invalid-fg": "var(--destructive)",
+      "range-selected-bg-pressed": "color-mix(in oklab, var(--primary) 22%, transparent)",
+      "range-selected-invalid-bg-pressed": "color-mix(in oklab, var(--destructive) 22%, transparent)"
+    }
+  }
+}

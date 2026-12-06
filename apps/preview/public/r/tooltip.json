@@ -1,0 +1,22 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "jk-board Tooltip Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/tooltip.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/tooltip.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"react-aria-components/Button\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport type { TooltipProps as TooltipPrimitiveProps } from \"react-aria-components/Tooltip\";\nimport {\n\tOverlayArrow,\n\tTooltip as TooltipPrimitive,\n\tTooltipTrigger as TooltipTriggerPrimitive,\n} from \"react-aria-components/Tooltip\";\nimport type { VariantProps } from \"tailwind-variants\";\nimport { tv } from \"tailwind-variants\";\nimport { cx } from \"@/lib/utils\";\n\nconst tooltipStyles = tv({\n\tbase: [\n\t\t\"group origin-(--trigger-anchor-point) rounded-ui border border-(--tooltip-border) px-2.5 py-1 text-sm/6 will-change-transform [--tooltip-border:var(--color-muted-foreground)]/30 dark:shadow-none *:[strong]:font-medium\",\n\t],\n\tvariants: {\n\t\tinverse: {\n\t\t\ttrue: \"border-transparent bg-foreground text-background **:[.text-muted-foreground]:text-background/80\",\n\t\t\tfalse: \"bg-popover text-foreground\",\n\t\t},\n\t\tisEntering: {\n\t\t\ttrue: [\n\t\t\t\t\"fade-in animate-in duration-(--duration-popover-in) ease-(--ease-out)\",\n\t\t\t\t\"placement-left:slide-in-from-right-1 placement-right:slide-in-from-left-1 placement-top:slide-in-from-bottom-1 placement-bottom:slide-in-from-top-1\",\n\t\t\t],\n\t\t},\n\t\tisExiting: {\n\t\t\ttrue: [\n\t\t\t\t\"fade-in direction-reverse animate-in duration-(--duration-popover-out) ease-(--ease-out)\",\n\t\t\t\t\"placement-left:slide-out-to-right-1 placement-right:slide-out-to-left-1 placement-top:slide-out-to-bottom-1 placement-bottom:slide-out-to-top-1\",\n\t\t\t],\n\t\t},\n\t},\n\tdefaultVariants: {\n\t\tinverse: false,\n\t},\n});\n\ntype TooltipProps = React.ComponentProps<typeof TooltipTriggerPrimitive>;\nconst Tooltip = (props: TooltipProps) => <TooltipTriggerPrimitive {...props} />;\n\ninterface TooltipContentProps\n\textends Omit<TooltipPrimitiveProps, \"children\">,\n\t\tVariantProps<typeof tooltipStyles> {\n\tarrow?: boolean;\n\tchildren?: React.ReactNode;\n}\n\nconst TooltipContent = ({\n\toffset = 10,\n\tarrow = true,\n\tinverse,\n\tchildren,\n\t...props\n}: TooltipContentProps) => {\n\treturn (\n\t\t<TooltipPrimitive\n\t\t\t{...props}\n\t\t\toffset={offset}\n\t\t\tclassName={composeRenderProps(props.className, (className, renderProps) =>\n\t\t\t\ttooltipStyles({\n\t\t\t\t\t...renderProps,\n\t\t\t\t\tinverse,\n\t\t\t\t\tclassName,\n\t\t\t\t}),\n\t\t\t)}\n\t\t>\n\t\t\t{arrow && (\n\t\t\t\t<OverlayArrow className=\"group\">\n\t\t\t\t\t<svg\n\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\twidth={12}\n\t\t\t\t\t\theight={12}\n\t\t\t\t\t\tviewBox=\"0 0 12 12\"\n\t\t\t\t\t\t// inverse\n\t\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\t\"block group-placement-bottom:rotate-180 group-placement-left:-rotate-90 group-placement-right:rotate-90 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]\",\n\t\t\t\t\t\t\tinverse\n\t\t\t\t\t\t\t\t? \"fill-foreground stroke-transparent\"\n\t\t\t\t\t\t\t\t: \"fill-overlay stroke-(--tooltip-border)\",\n\t\t\t\t\t\t)}\n\t\t\t\t\t>\n\t\t\t\t\t\t<path d=\"M0 0 L6 6 L12 0\" />\n\t\t\t\t\t</svg>\n\t\t\t\t</OverlayArrow>\n\t\t\t)}\n\t\t\t{children}\n\t\t</TooltipPrimitive>\n\t);\n};\n\nconst TooltipTrigger = Button;\n\nexport type { TooltipProps, TooltipContentProps };\nexport { Tooltip, TooltipTrigger, TooltipContent };\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "payments01",
+  "type": "registry:block",
+  "title": "Payments 01",
+  "description": "Payments received list",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/payments01.tsx",
+      "type": "registry:block",
+      "target": "components/payments01.tsx",
+      "content": "const currency = \"€\";\nconst period = \"this week\";\nconst payments = [\n\t{\n\t\tclient: \"Soylent Co.\",\n\t\tdetail: \"LDG-0427 · card\",\n\t\tamount: 7200,\n\t\twhen: \"Today\",\n\t},\n\t{\n\t\tclient: \"Initech\",\n\t\tdetail: \"LDG-0425 · bank transfer, part\",\n\t\tamount: 2800,\n\t\twhen: \"Yesterday\",\n\t},\n\t{\n\t\tclient: \"Acme Corporation\",\n\t\tdetail: \"LDG-0419 · SEPA\",\n\t\tamount: 1800,\n\t\twhen: \"Oct 9\",\n\t},\n\t{ client: \"Hooli\", detail: \"LDG-0416 · card\", amount: 4300, when: \"Oct 7\" },\n];\n\nconst total = payments.reduce((sum, payment) => sum + payment.amount, 0);\n\nexport const Payments01 = () => {\n\treturn (\n\t\t<section className=\"flex flex-col gap-3 rounded-card bg-background p-5 ring-1 ring-border\">\n\t\t\t<div className=\"flex items-baseline gap-3\">\n\t\t\t\t<h2 className=\"text-sm font-medium text-title-foreground\">\n\t\t\t\t\tPayments received\n\t\t\t\t</h2>\n\t\t\t\t<span className=\"text-xs text-muted-foreground tabular-nums\">\n\t\t\t\t\t{currency}\n\t\t\t\t\t{(total / 1000).toFixed(1)}k {period}\n\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t<ol>\n\t\t\t\t{payments.map((payment) => (\n\t\t\t\t\t<li\n\t\t\t\t\t\tkey={payment.client}\n\t\t\t\t\t\tclassName=\"grid grid-cols-[0.875rem_minmax(0,1fr)_auto] items-start gap-2.5 border-t border-border py-2.5 first:border-t-0\"\n\t\t\t\t\t>\n\t\t\t\t\t\t<span\n\t\t\t\t\t\t\tclassName=\"font-mono text-xs font-medium text-primary\"\n\t\t\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t+\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"flex min-w-0 flex-col\">\n\t\t\t\t\t\t\t<span className=\"truncate text-xs font-medium text-title-foreground\">\n\t\t\t\t\t\t\t\t{payment.client}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span className=\"truncate text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t{payment.detail}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span className=\"flex flex-col items-end\">\n\t\t\t\t\t\t\t<span className=\"text-xs font-medium text-title-foreground tabular-nums\">\n\t\t\t\t\t\t\t\t{currency}\n\t\t\t\t\t\t\t\t{payment.amount.toLocaleString(\"en-US\")}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<span className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t\t{payment.when}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</li>\n\t\t\t\t))}\n\t\t\t</ol>\n\t\t</section>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "categories": [
+    "dashboard"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "kpi10",
+  "type": "registry:block",
+  "title": "KPI 10",
+  "description": "KPI summary strip",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/kpi10.tsx",
+      "type": "registry:block",
+      "target": "components/kpi10.tsx",
+      "content": "import { Badge } from \"@/components/jk/badge\";\nimport { Card } from \"@/components/jk/card\";\nimport { Icon } from \"@/components/jk/icon\";\n\nexport const Kpi10 = () => {\n\treturn (\n\t\t<div className=\"max-w-7xl px-4 w-full mx-auto\">\n\t\t\t<div className=\" grid sm:grid-cols-2 xl:grid-cols-4 gap-4\">\n\t\t\t\t<Card className=\"shadow-sm hover:shadow-md transition-shadow\" size=\"md\">\n\t\t\t\t\t<div className=\"flex items-center gap-2 text-muted-foreground mb-3 text-sm font-normal\">\n\t\t\t\t\t\t<Icon name=\"ph--check-circle\" className=\"size-4.5\" /> Completed task\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex items-end justify-between mb-2\">\n\t\t\t\t\t\t<span className=\"text-3xl font-medium text-title-foreground  tracking-tight\">\n\t\t\t\t\t\t\t5,324\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tvariant=\"success\"\n\t\t\t\t\t\t\tclassName=\"px-1.5 text-[11px] flex items-center\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Icon name=\"ph--trend-up\" className=\"mr-1 size-2\" /> 13%\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</div>\n\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tLast month completed 1,231 task\n\t\t\t\t\t</p>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"shadow-sm hover:shadow-md transition-shadow\" size=\"md\">\n\t\t\t\t\t<div className=\"flex items-center gap-2 text-muted-foreground mb-3 text-sm font-normal\">\n\t\t\t\t\t\t<Icon name=\"ph--warning\" className=\"size-4.5\" /> Incomplete task\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex items-end justify-between mb-2\">\n\t\t\t\t\t\t<span className=\"text-3xl font-medium text-title-foreground  tracking-tight\">\n\t\t\t\t\t\t\t152\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tvariant=\"success\"\n\t\t\t\t\t\t\tclassName=\"px-1.5 text-[11px] flex items-center\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Icon name=\"ph--trend-up\" className=\"mr-1 size-2\" /> 25%\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</div>\n\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tLast month Incomplete 121 task\n\t\t\t\t\t</p>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"shadow-sm hover:shadow-md transition-shadow\" size=\"md\">\n\t\t\t\t\t<div className=\"flex items-center gap-2 text-muted-foreground mb-3 text-sm font-normal\">\n\t\t\t\t\t\t<Icon name=\"ph--timer\" className=\"size-4.5\" /> Overdue task\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex items-end justify-between mb-2\">\n\t\t\t\t\t\t<span className=\"text-3xl font-medium text-title-foreground  tracking-tight\">\n\t\t\t\t\t\t\t117\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tvariant=\"success\"\n\t\t\t\t\t\t\tclassName=\"px-1.5 text-[11px] flex items-center\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Icon name=\"ph--trend-up\" className=\"mr-1 size-2\" /> 16%\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</div>\n\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">\n\t\t\t\t\t\tLast month overdue 31 task\n\t\t\t\t\t</p>\n\t\t\t\t</Card>\n\n\t\t\t\t<Card className=\"shadow-sm hover:shadow-md transition-shadow\" size=\"md\">\n\t\t\t\t\t<div className=\"flex items-center gap-2 text-muted-foreground mb-3 text-sm font-normal\">\n\t\t\t\t\t\t<Icon name=\"ph--timer\" className=\"size-4.5\" /> Overdue task\n\t\t\t\t\t</div>\n\t\t\t\t\t<div className=\"flex items-end justify-between mb-2\">\n\t\t\t\t\t\t<span className=\"text-3xl font-medium text-title-foreground  tracking-tight\">\n\t\t\t\t\t\t\t8h\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\tvariant=\"success\"\n\t\t\t\t\t\t\tclassName=\"px-1.5 text-[11px] flex items-center\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t\t<Icon name=\"ph--trend-up\" className=\"mr-1 size-2\" /> 42%\n\t\t\t\t\t\t</Badge>\n\t\t\t\t\t</div>\n\t\t\t\t\t<p className=\"text-xs text-muted-foreground\">Last month average 7h</p>\n\t\t\t\t</Card>\n\t\t\t</div>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/badge",
+    "@jk-board/card",
+    "@jk-board/icon"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

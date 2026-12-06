@@ -1,0 +1,78 @@
+---
+title: Tabs
+description: Switch between related panels of content.
+keywords: tabs, navigation, tablist, segmented
+links:
+    - React aria Tabs : https://react-aria.adobe.com/Tabs
+group: "General & Navigation"
+order: 65
+---
+
+## Demo
+
+Arrow keys move between tabs, `Tab` moves into the panel. Each `Tab` and its `TabPanel` share an `id`.
+
+<ComponentPreview component="examples.tabs-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/tabs" />
+
+## Variants
+
+`variant` on `TabList`: `underline` (default), `pills` or `segmented`. In all three, the indicator slides from tab to tab. `size="sm"` makes the tabs smaller.
+
+<ComponentPreview component="examples.tabs-variants" />
+
+## Segmented
+
+With `w-full` on a segmented `TabList`, the tabs share the width. A good fit for two or three short choices above a form.
+
+<ComponentPreview component="examples.tabs-segmented" />
+
+## Vertical
+
+With `orientation="vertical"`, up and down arrows move between tabs. `pills` suits a settings menu; `underline` draws the line on the start side.
+
+<ComponentPreview component="examples.tabs-vertical" />
+
+## Icons, counts and disabled tabs
+
+An icon goes before the label. `TabCount` shows a number; it is part of the tab's name, so a screen reader reads "Open 24".
+
+<ComponentPreview component="examples.tabs-icons-badges" />
+
+## Animated panels
+
+Wrap the panels in `TabPanels`: the height follows the active panel and the content fades. Motion is turned off when the user prefers reduced motion.
+
+<ComponentPreview component="examples.tabs-animated" />
+
+## Dynamic tabs
+
+<ComponentPreview component="examples.tabs-dynamic" />
+
+## Manual activation
+
+With `keyboardActivation="manual"`, arrow keys only move focus; `Enter` or `Space` selects. Use it when panels are expensive to render.
+
+<ComponentPreview component="examples.tabs-manual" />
+
+## Responsive
+
+A Select on narrow containers, tabs on wider ones, both bound to the same key.
+
+<ComponentPreview component="examples.tabs-responsive" />
+
+## Props
+
+| Component | Prop | Type | Default |
+| --- | --- | --- | --- |
+| `TabList` | `variant` | `"underline" \| "pills" \| "segmented" \| "plain"` | `"underline"` |
+| `TabList` | `size` | `"sm" \| "md"` | `"md"` |
+| `TabList` | `withBorder` | `boolean` | `true` |
+| `Tab` | `indicatorClass` | `string` | — |
+
+`Tabs`, `TabList`, `Tab` and `TabPanel` also take the React Aria props: `selectedKey`, `onSelectionChange`, `disabledKeys`, `orientation`, `keyboardActivation`... The bar color comes from `--tab-indicator`.
+
+`indicatorStyle` on `Tab` still works but is deprecated: use `variant` on `TabList`. `plain` keeps the old look, without a sliding indicator, for tabs you style yourself.

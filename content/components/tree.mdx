@@ -1,0 +1,27 @@
+---
+title: Tree
+description: A hierarchical list with expandable items, selection and drag and drop.
+keywords: tree, treeview, hierarchy, files, folders, drag and drop
+links:
+    - React aria Tree : https://react-aria.adobe.com/Tree
+group: "Collections"
+order: 20
+---
+
+## Demo
+
+<ComponentPreview component="examples.tree-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/tree" />
+
+## Usage
+
+`TreeItem` takes a `title`, an optional `icon` (a node, or a function of `isExpanded`) and `end` content such as a badge or a menu. Nest `TreeItem`s as children, or render `items` recursively with `Collection`. Up and down arrows move, right and left expand and collapse.
+
+## Drag and drop
+
+`onMove` handles both reordering and dropping on an item. Here pages can be dropped into folders only: `shouldAcceptItemDrop` refuses pages as targets.
+
+<ComponentPreview component="examples.tree-dnd" />

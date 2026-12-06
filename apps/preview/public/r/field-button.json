@@ -1,0 +1,21 @@
+{
+  "name": "field-button",
+  "type": "registry:ui",
+  "title": "Field Button",
+  "description": "jk-board Field Button Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/field-button.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/field-button.tsx",
+      "content": "\"use client\";\n\nimport { Button, type ButtonProps } from \"@/components/jk/button\";\n\nexport type FieldButtonProps = ButtonProps;\n\n/** Bouton d'icone pose dans un champ : `ghost`, taille icone par defaut. */\nexport const FieldButton = ({\n\tvariant = \"ghost\",\n\tsize = \"icon-sm\",\n\t...props\n}: FieldButtonProps) => <Button variant={variant} size={size} {...props} />;\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/button"
+  ]
+}

@@ -1,0 +1,85 @@
+---
+title: Button Variants
+description: Button variants and sizes — the shadcn API, plus the colors jk-board adds
+group: "Design System"
+order: 30
+---
+
+JK-BOARD buttons follow the shadcn API: one `variant` prop for the look, one `size` prop for the size. The classes are plain Tailwind utilities, written in `buttonVariants` inside `button.tsx`, so there is no extra stylesheet to learn.
+
+## Variants
+
+<PreviewUI>
+<DemoButton />
+</PreviewUI>
+
+| Variant | Description |
+|---------|-------------|
+| `default` | Filled with the primary color |
+| `secondary` | Muted background, for secondary actions |
+| `outline` | Raised surface with a fine border |
+| `ghost` | Transparent, tinted on hover |
+| `destructive` | Filled with the destructive color |
+| `link` | Text link with an underline on hover |
+| `success` | Filled with the success color (jk-board) |
+| `warning` | Filled with the warning color (jk-board) |
+| `info` | Filled with the info color (jk-board) |
+
+`success`, `warning` and `info` are the colors jk-board adds on top of shadcn. They read the `--success`, `--warning` and `--info` tokens of your theme.
+
+## Sizes
+
+| Size | Height | Use |
+|------|--------|-----|
+| `xs` | 1.5rem | Dense toolbars |
+| `sm` | 2rem | Tables, cards |
+| `default` | 2.25rem | Forms, dialogs |
+| `lg` | 2.5rem | Page actions |
+| `icon` | 2.25rem square | Icon-only button |
+| `icon-xs`, `icon-sm`, `icon-lg` | Square | Icon-only, other sizes |
+
+```tsx
+<Button size="icon-sm" variant="ghost" aria-label="Settings">
+  <span aria-hidden="true" className="iconify ph--gear" />
+</Button>
+```
+
+## Corners
+
+`radius` sets the corners: `default` follows the theme radius (`--radius-ui`), `none` squares them, `full` makes a pill.
+
+```tsx
+<Button radius="full">Get started</Button>
+<Button size="icon" radius="full" aria-label="Add">
+  <span aria-hidden="true" className="iconify ph--plus" />
+</Button>
+```
+
+## Links styled as buttons
+
+`buttonVariants` returns the classes, so any element can look like a button:
+
+```tsx
+import { buttonVariants } from "@/components/jk/button";
+
+<a href="/pricing" className={buttonVariants({ variant: "outline" })}>
+  Pricing
+</a>
+```
+
+## Customization
+
+The file is yours. Change a variant or add one directly in `buttonVariants`:
+
+```tsx
+variant: {
+  default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+  brand: "bg-brand text-white hover:bg-brand/90",
+}
+```
+
+For a one-off, pass classes: they are merged with `tailwind-merge`, so yours win.
+
+```tsx
+<Button className="rounded-full px-6">Get started</Button>
+```

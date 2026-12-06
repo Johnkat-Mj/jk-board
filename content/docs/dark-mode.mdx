@@ -1,0 +1,67 @@
+---
+title: Dark Mode
+description: Dark mode support in JK-BOARD — theme variants, CSS variable structure, and configuration
+group: "Getting Started"
+order: 50
+---
+
+JK-BOARD has first-class dark mode support through CSS variable switching.
+
+## How It Works
+
+All theme tokens are defined twice — once under `:root` for light mode and once under `.dark` for dark mode:
+
+```css
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(240 5% 26%);
+  --primary: hsl(243 75% 59%);
+  --muted: hsl(240 5% 96%);
+  /* ... */
+}
+
+.dark {
+  --background: hsl(240 10% 4%);
+  --foreground: hsl(240 5% 84%);
+  --primary: hsl(245 86% 67%);
+  --muted: hsl(240 6% 10%);
+  /* ... */
+}
+```
+
+## Toggle Strategy
+
+JK-BOARD does not prescribe a specific dark mode toggle library. You can use:
+
+- **`next-themes`** — Recommended for Next.js projects
+- **Custom `class` toggle** — Add/remove `.dark` from `<html>`
+- **`prefers-color-scheme`** — Auto-detect system preference
+
+## Theme Modes
+
+The base writes both `:root` and `.dark` values into the main CSS file declared in `components.json`. Theme presets are optional replacements for those values.
+
+| Mode | Description |
+|------|-------------|
+| `both` | Full light and dark variable sets. Recommended. |
+| `light` | Light mode only. |
+| `dark` | Dark mode only. |
+
+## Theme Presets
+
+JK-BOARD includes 17 built-in theme presets, each with both light and dark variants:
+
+| Theme | Character |
+|-------|-----------|
+| Default | Balanced, neutral palette |
+| Air | Light, airy tones |
+| Earth | Warm earthy tones |
+| Fire | Bold red/orange |
+| Water | Cool blue tones |
+
+Install the base first with `bunx shadcn add @jk-board/base`, then optionally apply a preset with `bunx shadcn add @jk-board/theme-{name}`. Presets replace semantic values; they do not change the six `@reference` directives.
+
+**Example:**
+```bash
+bunx shadcn add @jk-board/theme-earth  # Install Earth theme preset
+```

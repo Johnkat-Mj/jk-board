@@ -1,0 +1,22 @@
+{
+  "name": "search-field",
+  "type": "registry:ui",
+  "title": "Search Field",
+  "description": "jk-board Search Field Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/search-field.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/search-field.tsx",
+      "content": "\"use client\";\n\nimport { composeRenderProps } from \"react-aria-components\";\n\nimport {\n\tSearchField as AriaSearchField,\n\ttype SearchFieldProps as AriaSearchFieldProps,\n} from \"react-aria-components/SearchField\";\nimport { cx } from \"@/lib/utils\";\nimport { FieldButton } from \"./field-button\";\nimport {\n\tInput,\n\tInputGroup,\n\tInputLeading,\n\ttype InputProps,\n\tInputTrailing,\n} from \"./input\";\nimport { fieldStyles } from \"./text-field\";\n\nexport function SearchField({ className, ...props }: AriaSearchFieldProps) {\n\treturn (\n\t\t<AriaSearchField\n\t\t\tdata-slot=\"control\"\n\t\t\t{...props}\n\t\t\taria-label={props[\"aria-label\"] ?? \"Search\"}\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(fieldStyles({ className: \"group/search-field\" }), className),\n\t\t\t)}\n\t\t/>\n\t);\n}\n\nexport function SearchInput({\n\tsize,\n\tvariant,\n\tgroupClass = \"\",\n\t...props\n}: InputProps & { groupClass?: string }) {\n\treturn (\n\t\t<InputGroup variant={variant} size={size} className={groupClass}>\n\t\t\t<InputLeading className=\"in-disabled:opacity-50\" absolute>\n\t\t\t\t<span\n\t\t\t\t\taria-hidden\n\t\t\t\t\tclassName=\"size-4 iconify ph--magnifying-glass text-muted-foreground/80 forced-colors:text-[ButtonText] group-disabled:text-muted-foreground/50 forced-colors:group-disabled:text-[GrayText]\"\n\t\t\t\t/>\n\t\t\t</InputLeading>\n\t\t\t<Input\n\t\t\t\tvariant=\"unstyled\"\n\t\t\t\tclassName=\"ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden\"\n\t\t\t\t{...props}\n\t\t\t/>\n\t\t\t<InputTrailing\n\t\t\t\tclassName=\"group-fx-empty/search-field:invisible [--right-space:5px]\"\n\t\t\t\tclickable\n\t\t\t\tabsolute\n\t\t\t>\n\t\t\t\t<FieldButton className=\"group-empty/search-field:invisible\">\n\t\t\t\t\t<span aria-hidden className=\"size-4 iconify ph--x\" />\n\t\t\t\t</FieldButton>\n\t\t\t</InputTrailing>\n\t\t</InputGroup>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

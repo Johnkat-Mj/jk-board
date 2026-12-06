@@ -1,0 +1,22 @@
+{
+  "name": "activity04",
+  "type": "registry:block",
+  "title": "Activity 04",
+  "description": "Activity timeline card",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dashboard/activity04.tsx",
+      "type": "registry:block",
+      "target": "components/activity04.tsx",
+      "content": "import { Badge } from \"@/components/jk/badge\";\nimport { Card } from \"@/components/jk/card\";\n\nexport const Activity04 = () => {\n\treturn (\n\t\t<Card className=\"rounded-ui mx-auto max-w-sm\" size=\"none\">\n\t\t\t<div className=\"p-3 sm:p-4 \">\n\t\t\t\t<h4 className=\"text-lg font-semibold\">System Activity Log</h4>\n\t\t\t</div>\n\t\t\t<div className=\"px-3 pb-3 sm:px-4 sm:pb-4\">\n\t\t\t\t<div className=\"space-y-3\">\n\t\t\t\t\t<Card className=\"flex flex-col space-y-1 p-3 rounded-ui\" size=\"none\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-between space-x-3\">\n\t\t\t\t\t\t\t<span className=\"font-medium text-foreground flex-1\">\n\t\t\t\t\t\t\t\tUser Registration\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<Badge variant=\"success\">Success</Badge>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\t\tNew user john.doe@example.com registered\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center space-x-4 text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t<span>2024-01-15 14:32:01</span>\n\t\t\t\t\t\t\t<span>IP: 192.168.1.100</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Card>\n\t\t\t\t\t<Card className=\"flex flex-col space-y-1 p-3 rounded-ui\" size=\"none\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-between space-x-3\">\n\t\t\t\t\t\t\t<span className=\"font-medium text-foreground flex-1\">\n\t\t\t\t\t\t\t\tPayment Processed\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<Badge variant=\"success\">Success</Badge>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\t\tPayment of $99.00 processed for Order #12345\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center space-x-4 text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t<span>2024-01-15 14:28:15</span>\n\t\t\t\t\t\t\t<span>IP: 10.0.0.45</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Card>\n\t\t\t\t\t<Card className=\"flex flex-col space-y-1 p-3 rounded-ui\" size=\"none\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-between space-x-3\">\n\t\t\t\t\t\t\t<span className=\"font-medium text-foreground flex-1\">\n\t\t\t\t\t\t\t\tLogin Attempt\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\t\tclassName=\"border-transparent bg-destructive/10 text-destructive-text\"\n\t\t\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tError\n\t\t\t\t\t\t\t</Badge>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\t\tFailed login attempt for admin@company.com\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center space-x-4 text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t<span>2024-01-15 14:25:33</span>\n\t\t\t\t\t\t\t<span>IP: 203.0.113.42</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Card>\n\t\t\t\t\t<Card className=\"flex flex-col space-y-1 p-3 rounded-ui\" size=\"none\">\n\t\t\t\t\t\t<div className=\"flex items-center justify-between space-x-3\">\n\t\t\t\t\t\t\t<span className=\"font-medium text-foreground flex-1\">\n\t\t\t\t\t\t\t\tData Export\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<Badge\n\t\t\t\t\t\t\t\tclassName=\"border-transparent bg-destructive/10 text-destructive-text\"\n\t\t\t\t\t\t\t\tvariant=\"outline\"\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tWarning\n\t\t\t\t\t\t\t</Badge>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<p className=\"text-sm text-muted-foreground\">\n\t\t\t\t\t\t\tUser exported customer data (CSV format)\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center space-x-4 text-xs text-muted-foreground\">\n\t\t\t\t\t\t\t<span>2024-01-15 14:20:12</span>\n\t\t\t\t\t\t\t<span>IP: 192.168.1.50</span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</Card>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</Card>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "@jk-board/badge",
+    "@jk-board/card"
+  ],
+  "categories": [
+    "dashboard"
+  ]
+}

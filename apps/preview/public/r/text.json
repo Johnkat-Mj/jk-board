@@ -1,0 +1,22 @@
+{
+  "name": "text",
+  "type": "registry:ui",
+  "title": "Text",
+  "description": "jk-board Text Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/text.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/text.tsx",
+      "content": "\"use client\";\n\nimport type { TextProps } from \"react-aria-components/Text\";\nimport { Text as RAC_Text } from \"react-aria-components/Text\";\nimport { cx } from \"@/lib/utils\";\n\ninterface JkTextProps extends TextProps {\n\telementType?: \"p\" | \"span\" | \"div\" | \"label\" | \"small\";\n}\n\nexport function Text({ elementType = \"p\", className, ...props }: JkTextProps) {\n\treturn (\n\t\t<RAC_Text\n\t\t\telementType={elementType}\n\t\t\tdata-slot=\"text\"\n\t\t\tclassName={cx(\"text-muted-foreground\", className)}\n\t\t\t{...props}\n\t\t/>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/base"
+  ]
+}

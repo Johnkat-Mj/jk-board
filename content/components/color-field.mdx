@@ -1,0 +1,23 @@
+---
+title: Color Field
+description: Type a color as hex, or a single channel as a number.
+keywords: color, field, hex, input, rgb
+links:
+    - React aria ColorField : https://react-aria.adobe.com/ColorField
+group: "Color"
+order: 50
+---
+
+## Demo
+
+The hex field and the three channel fields share one value. `prefix` shows a swatch inside the field.
+
+<ComponentPreview component="examples.color-field-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/color-field" />
+
+## Usage
+
+Without `channel`, the field edits the whole color as hex and accepts any CSS color on blur. With `channel` (and optionally `colorSpace`), it edits one channel as a number. Up and down arrows increment the value; `label`, `description` and `errorMessage` work like the other fields.

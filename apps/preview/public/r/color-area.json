@@ -1,0 +1,23 @@
+{
+  "name": "color-area",
+  "type": "registry:ui",
+  "title": "Color Area",
+  "description": "Adjust two channels of a color on a 2D surface.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-area.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-area.tsx",
+      "content": "\"use client\";\n\nimport {\n\tColorArea as RACColorArea,\n\ttype ColorAreaProps as RACColorAreaProps,\n} from \"react-aria-components/ColorArea\";\nimport { composeRenderProps } from \"react-aria-components/composeRenderProps\";\nimport { cx } from \"@/lib/utils\";\nimport { ColorThumb } from \"./color-thumb\";\n\nexport interface ColorAreaProps extends RACColorAreaProps {}\n\n/**\n * Une surface a deux dimensions : deux canaux a la fois (par defaut saturation\n * et luminosite). Au clavier, les fleches deplacent la poignee.\n */\nexport function ColorArea({ className, style, ...props }: ColorAreaProps) {\n\treturn (\n\t\t<RACColorArea\n\t\t\t{...props}\n\t\t\tdata-slot=\"color-area\"\n\t\t\tclassName={composeRenderProps(className, (className) =>\n\t\t\t\tcx(\n\t\t\t\t\t\"aspect-square w-full max-w-56 shrink-0 rounded-(--radius-ui)\",\n\t\t\t\t\t\"shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]\",\n\t\t\t\t\t\"data-disabled:bg-muted forced-colors:data-disabled:bg-[GrayText]\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t)}\n\t\t\tstyle={composeRenderProps(\n\t\t\t\tstyle,\n\t\t\t\t(style, { defaultStyle, isDisabled }) => ({\n\t\t\t\t\t...defaultStyle,\n\t\t\t\t\tbackground: isDisabled ? undefined : defaultStyle.background,\n\t\t\t\t\t...style,\n\t\t\t\t}),\n\t\t\t)}\n\t\t>\n\t\t\t<ColorThumb />\n\t\t</RACColorArea>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/color-thumb",
+    "@jk-board/base"
+  ]
+}

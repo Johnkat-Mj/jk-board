@@ -1,0 +1,21 @@
+{
+  "name": "kpi03",
+  "type": "registry:block",
+  "title": "KPI Card 03",
+  "description": "Key performance indicator card with metric and trend",
+  "files": [
+    {
+      "path": "free/packages/blocks/src/application/dash-card/kpi03.tsx",
+      "type": "registry:block",
+      "target": "components/kpi03.tsx",
+      "content": "import { Card } from \"@/components/jk/card\";\n\nexport const Kpi03 = () => {\n\treturn (\n\t\t<div className=\"max-w-7xl px-4 mx-auto my-4\">\n\t\t\t<div className=\"grid gap-3 md:grid-cols-2 lg:grid-cols-4\">\n\t\t\t\t<Card>\n\t\t\t\t\t<div className=\"space-y-2\">\n\t\t\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground uppercase tracking-wide\">\n\t\t\t\t\t\t\tConversion Rate\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t\t<span className=\"text-xl font-semibold text-foreground\">\n\t\t\t\t\t\t\t\t3.2%\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center space-x-1 text-xs font-medium text-green-600\">\n\t\t\t\t\t\t\t\t<span className=\"text-xs iconify ph--trend-up\" />\n\t\t\t\t\t\t\t\t<span>+0.5%</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Card>\n\t\t\t\t<Card>\n\t\t\t\t\t<div className=\"space-y-2\">\n\t\t\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground uppercase tracking-wide\">\n\t\t\t\t\t\t\tBounce Rate\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t\t<span className=\"text-xl font-semibold text-foreground\">\n\t\t\t\t\t\t\t\t42.3%\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center space-x-1 text-xs font-medium text-destructive\">\n\t\t\t\t\t\t\t\t<span className=\"text-xs iconify ph--trend-up\" />\n\t\t\t\t\t\t\t\t<span>-1.2%</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Card>\n\t\t\t\t<Card>\n\t\t\t\t\t<div className=\"space-y-2\">\n\t\t\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground uppercase tracking-wide\">\n\t\t\t\t\t\t\tSession Duration\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t\t<span className=\"text-xl font-semibold text-foreground\">\n\t\t\t\t\t\t\t\t4m 32s\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center space-x-1 text-xs font-medium text-success\">\n\t\t\t\t\t\t\t\t<span className=\"text-xs iconify ph--trend-up\" />\n\t\t\t\t\t\t\t\t<span>+12%</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Card>\n\t\t\t\t<Card>\n\t\t\t\t\t<div className=\"space-y-2\">\n\t\t\t\t\t\t<p className=\"text-xs font-medium text-muted-foreground uppercase tracking-wide\">\n\t\t\t\t\t\t\tNew Visitors\n\t\t\t\t\t\t</p>\n\t\t\t\t\t\t<div className=\"flex items-center justify-between\">\n\t\t\t\t\t\t\t<span className=\"text-xl font-semibold text-foreground\">\n\t\t\t\t\t\t\t\t1,429{\" \"}\n\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t<div className=\"flex items-center space-x-1 text-xs font-medium text-success\">\n\t\t\t\t\t\t\t\t<span className=\"text-xs iconify ph--trend-up\" />\n\t\t\t\t\t\t\t\t<span>+23%</span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</Card>\n\t\t\t</div>\n\t\t</div>\n\t);\n};\n"
+    }
+  ],
+  "dependencies": [
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/card"
+  ]
+}

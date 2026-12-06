@@ -1,0 +1,71 @@
+---
+title: Tag Group
+description: Short labels to show, remove, or pick as filters.
+keywords: tags, chips, group, filters, labels, removable, selectable
+links:
+    - React aria TagGroup : https://react-aria.adobe.com/TagGroup
+group: "Data Feedback"
+order: 170
+---
+
+## Demo
+
+<ComponentPreview component="examples.demo-tag-group" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/tag-group" />
+
+
+## Removable
+
+With `onRemove`, each tag gets a remove button named after it, and `Backspace` or `Delete` removes the focused tag. `renderEmptyState` on TagList handles the empty case.
+
+<ComponentPreview component="examples.tag-group-removable" />
+
+<ComponentPreview component="examples.tag-group-with-remove" />
+
+## Selectable
+
+`selectionMode="multiple"` turns tags into filters: a check marks the selected ones, whatever the variant. Arrow keys move between tags, `Space` selects. Add a `Label` and a `Description` from Input: React Aria links them to the group.
+
+<ComponentPreview component="examples.tag-group-selectable" />
+
+With `selectionMode="single"`, one tag at a time; `disallowEmptySelection` keeps one selected.
+
+<ComponentPreview component="examples.tag-group-single" />
+
+<ComponentPreview component="examples.tag-group-filters" />
+
+## Parts
+
+A tag takes an icon, a `TagDot` (its color comes from a `text-*` class), a `TagAvatar` (an image with `src`, or initials) or a `TagCount`. Every variant works removable or selectable.
+
+<ComponentPreview component="examples.tag-group-parts" />
+
+## Variants, colors and sizes
+
+`variant` (`soft` by default, `outline`, `solid`) and `size` (`sm`, `md`, `lg`) on the TagGroup apply to every tag; a Tag can override them, and takes a `color` (`neutral`, `info`, `success`, `warning`, `destructive`).
+
+<ComponentPreview component="examples.tag-group-variants" />
+
+## Status
+
+`disabledKeys` disables tags; the keyboard skips them.
+
+<ComponentPreview component="examples.tag-group-status" />
+
+## Links
+
+With `href`, each tag is a link.
+
+<ComponentPreview component="examples.tag-group-links" />
+
+## Radius
+
+Tags follow the theme: their radius is `--radius-ui` minus one spacing unit, the radius of an element set inside a field. Change `--ui-radius` and tags follow.
+
+## Accessibility
+
+- Selectable tags are announced with their selected state; remove buttons are named after their tag.
+- One Tab stop for the group; arrow keys, Home and End move inside.

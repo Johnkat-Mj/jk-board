@@ -1,0 +1,27 @@
+{
+  "name": "color-picker",
+  "type": "registry:ui",
+  "title": "Color Picker",
+  "description": "A swatch button that opens a panel to edit a color.",
+  "files": [
+    {
+      "path": "free/packages/ui/src/color-picker.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/color-picker.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"react-aria-components/Button\";\nimport {\n\tColorPicker as RACColorPicker,\n\ttype ColorPickerProps as RACColorPickerProps,\n} from \"react-aria-components/ColorPicker\";\nimport { Dialog, DialogTrigger } from \"react-aria-components/Dialog\";\nimport { cx } from \"@/lib/utils\";\nimport { ColorArea } from \"./color-area\";\nimport { ColorField } from \"./color-field\";\nimport { ColorSlider } from \"./color-slider\";\nimport { ColorSwatch } from \"./color-swatch\";\nimport { PopoverContent, type PopoverContentProps } from \"./popover\";\n\nexport interface ColorPickerProps\n\textends Omit<RACColorPickerProps, \"children\"> {\n\t/** Libelle du declencheur, aussi nom accessible du panneau. */\n\tlabel?: string;\n\t/** Contenu du panneau. Par defaut : surface, teinte, alpha et champ hex. */\n\tchildren?: React.ReactNode;\n\t/** Classes du bouton declencheur. */\n\tclassName?: string;\n\tplacement?: PopoverContentProps[\"placement\"];\n}\n\n/**\n * Un bouton qui affiche la couleur et ouvre un panneau pour la modifier. Tous\n * les composants Color places dans le panneau partagent la meme valeur, sans\n * cablage : React Aria la leur transmet par contexte.\n */\nexport function ColorPicker({\n\tlabel,\n\tchildren,\n\tclassName,\n\tplacement = \"bottom start\",\n\t...props\n}: ColorPickerProps) {\n\treturn (\n\t\t<RACColorPicker {...props}>\n\t\t\t<DialogTrigger>\n\t\t\t\t<Button\n\t\t\t\t\tdata-slot=\"color-picker-trigger\"\n\t\t\t\t\tclassName={cx(\n\t\t\t\t\t\t\"inline-flex cursor-default items-center gap-2 rounded-(--radius-ui) p-1 pe-2.5 text-sm font-medium text-title-foreground outline-hidden\",\n\t\t\t\t\t\t\"transition-colors data-hovered:bg-(--overlay-light) data-pressed:bg-(--overlay-light)\",\n\t\t\t\t\t\t\"data-focus-visible:ring-3 data-focus-visible:ring-ring/40\",\n\t\t\t\t\t\t!label && \"pe-1\",\n\t\t\t\t\t\tclassName,\n\t\t\t\t\t)}\n\t\t\t\t>\n\t\t\t\t\t<ColorSwatch size=\"sm\" />\n\t\t\t\t\t{label && <span>{label}</span>}\n\t\t\t\t</Button>\n\t\t\t\t<PopoverContent\n\t\t\t\t\tplacement={placement}\n\t\t\t\t\tclassName=\"w-auto max-w-none overflow-y-auto overscroll-contain p-3\"\n\t\t\t\t>\n\t\t\t\t\t<Dialog\n\t\t\t\t\t\taria-label={label ?? \"Color picker\"}\n\t\t\t\t\t\tclassName=\"flex w-56 flex-col gap-3 outline-hidden\"\n\t\t\t\t\t>\n\t\t\t\t\t\t{children ?? (\n\t\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t\t<ColorArea\n\t\t\t\t\t\t\t\t\tcolorSpace=\"hsb\"\n\t\t\t\t\t\t\t\t\txChannel=\"saturation\"\n\t\t\t\t\t\t\t\t\tyChannel=\"brightness\"\n\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t\t<ColorSlider colorSpace=\"hsb\" channel=\"hue\" />\n\t\t\t\t\t\t\t\t<ColorSlider channel=\"alpha\" />\n\t\t\t\t\t\t\t\t<ColorField label=\"Hex\" size=\"sm\" />\n\t\t\t\t\t\t\t</>\n\t\t\t\t\t\t)}\n\t\t\t\t\t</Dialog>\n\t\t\t\t</PopoverContent>\n\t\t\t</DialogTrigger>\n\t\t</RACColorPicker>\n\t);\n}\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/color-area",
+    "@jk-board/color-field",
+    "@jk-board/color-slider",
+    "@jk-board/color-swatch",
+    "@jk-board/popover",
+    "@jk-board/base"
+  ]
+}

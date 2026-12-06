@@ -1,0 +1,162 @@
+---
+title: Installation
+description: Set up JK-BOARD with the same file structure used by the official templates
+keywords: installation, setup, tanstack start, nextjs, shadcn, tailwindcss
+group: "Getting Started"
+order: 30
+---
+
+JK-BOARD follows the shadcn distribution model: components and styles are copied into your project and remain yours to customize.
+
+## 1. Initialize shadcn
+
+Use the React Aria base:
+
+```bash
+bunx --bun shadcn@latest init --base aria
+```
+
+The command is interactive (template, monorepo, preset). To skip every prompt in a new project:
+
+```bash
+bunx --bun shadcn@latest init --base aria -t vite -p nova --no-monorepo -y
+```
+
+Verify that `components.json` points to your real main CSS file and aliases:
+
+```json
+{
+  "tailwind": {
+    "css": "src/styles/globals.css"
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}
+```
+
+## 2. Register JK-BOARD
+
+```bash
+bunx shadcn@latest registry add @jk-board=https://jk-ui.unoforge.com/r/{name}.json
+```
+
+Equivalent manual `components.json` configuration:
+
+```json
+{
+  "registries": {
+    "@jk-board": "https://jk-ui.unoforge.com/r/{name}.json"
+  }
+}
+```
+
+## 3. Install an icon library
+
+JK-BOARD supports any Iconify icon source. `@jk-board/base` already pulls in `@iconify-json/ph` and `@iconify/tailwind4`, so this step is only needed if you want a different set.
+
+**Phosphor (default):**
+```bash
+bun add -D @iconify-json/ph
+```
+
+**Or any Iconify source:**
+```bash
+# Heroicons
+bun add -D @iconify-json/heroicons
+
+# Lucide
+bun add -D @iconify-json/lucide
+
+# HugeIcons
+bun add -D @iconify-json/hugeicons
+
+# Solar
+bun add -D @iconify-json/solar
+```
+
+Update the `iconLibrary` in `components.json`:
+```json
+{
+  "iconLibrary": "ph"  // or "heroicons", "lucide", "hugeicons", "solar"
+}
+```
+
+## 4. Install the foundation
+
+```bash
+bunx shadcn add @jk-board/base
+```
+
+<Callout type="warning" title="Overwrite lib/utils.ts" message="The CLI asks whether to overwrite an existing lib/utils.ts. Answer yes: shadcn's file exports cn, while every JK-BOARD component imports cx from @/lib/utils. Non-interactively, pass --overwrite." />
+
+`shadcn init` already owns the standard variables (`--background`, `--foreground`, `--primary`, `--card`, `--ring`, `--chart-*`, …). It does not know the JK-BOARD tokens. `@jk-board/base` is the step that completes the theme: it adds **only** the variables shadcn init does not write, so nothing is overwritten.
+
+`base` adds:
+
+- the JK-BOARD tokens — `--title-foreground`, `--subtitle-foreground`, `--surface-background`, `--subtle`, `--overlay`, `--border-strong`, `--border-card`, the gray scale, the component tokens (`--ui-*`, `--ring-bg`, `--focus-ring`), the radii (`--ui-radius`, `--card-radius`), and the extended `@theme inline` mappings — written into the main CSS declared in `components.json`. No `--bg` or `--border-input` aliases: `background` and `input` cover them.
+- the shared stylesheets `styles/jk-board/{base,form,ui,utils}.css`
+- the lib file `lib/utils.ts` (with `cx`)
+- Required dependencies (React Aria, tailwind-variants, tw-animate-css, iconify)
+
+## 5. Configure the main CSS
+
+By now the shadcn CLI has written the `@custom-variant dark`, the semantic variables, their `@theme inline` mappings, and the `@layer base` block into the CSS file declared under `tailwind.css` in `components.json`. It does **not** add the JK-BOARD `@reference` lines — append them to that file, and do not replace its contents, or you lose everything the CLI generated.
+
+```css
+@reference "./styles/jk-board/base.css";
+@reference "./styles/jk-board/form.css";
+@reference "./styles/jk-board/ui.css";
+@reference "./styles/jk-board/utils.css";
+
+@plugin "@iconify/tailwind4" {
+  prefixes: ph;
+  scale: 1.0;
+}
+```
+
+Two values depend on your project:
+
+- **The `@reference` paths are relative to your main CSS file.** `base` always installs its stylesheets into `src/styles/jk-board/`. So use `./styles/jk-board/…` when the main CSS is `src/index.css` (the default for a Vite init), and `./jk-board/…` when it is `src/styles/globals.css` (the templates). A wrong path fails the build with a "Can't resolve" error.
+- **`prefixes` must match the icon set you installed** — `ph`, `lucide`, `heroicons`, `hugeicons`, `solar`. List several separated by commas if you use more than one. A mismatch renders no icon at all, silently.
+
+`@reference` exposes the JK-BOARD utilities to Tailwind without duplicating their CSS in the output.
+
+## 6. Install components
+
+```bash
+bunx shadcn add @jk-board/button
+bunx shadcn add @jk-board/card
+bunx shadcn add @jk-board/input
+```
+
+Every UI registry item depends on `@jk-board/base`; installing a component in a fresh project therefore brings the foundation automatically. You only configure the main CSS once.
+
+```tsx
+import { Button } from "@/components/jk/button"
+
+export default function Page() {
+  return <Button>Continue</Button>
+}
+```
+
+## Optional: theme presets
+
+`base` only completes what shadcn init lacks — the branded JK-BOARD look itself comes from a theme preset. Each `@jk-board/theme-*` (25 total) writes the full palette — standard shadcn tokens plus the JK-BOARD extended ones — so it is a complete drop-in for the shadcn init colors. Install one when you want a ready-made, branded palette:
+
+```bash
+npx shadcn add @jk-board/theme-water
+```
+
+## Alternative install methods
+
+| Method | Example |
+|---|---|
+| Namespace | `npx shadcn add @jk-board/button` |
+| Direct URL | `npx shadcn add https://jk-ui.unoforge.com/r/button.json` |
+| GitHub | `npx shadcn add johnkat-mj/jk-board/button` |
+
+Next: [Theming](/docs/theme), [Colors](/docs/theme/colors), [Migration](/docs/migration).

@@ -1,0 +1,29 @@
+---
+title: Wizard
+description: A multi-step process where each step is a panel.
+keywords: wizard, stepper, steps, onboarding, form, multi-step
+links:
+    - React aria Wizard : https://react-aria.adobe.com/Wizard
+group: "General & Navigation"
+order: 75
+---
+
+## Demo
+
+Sequential: a step is completed once its field is valid (`completedKeys`), and the steps after the last completed one stay disabled. Completed steps can be selected to go back.
+
+<ComponentPreview component="examples.wizard-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/wizard" />
+
+## Anatomy
+
+`WizardStepList` holds the `WizardStep`s, `WizardPanels` the matching `WizardPanel`s (same `id`). `WizardButtons` renders Back and Next: they use `slot="previous"` and `slot="next"`, skip disabled steps, and can sit anywhere inside the Wizard. Pass children to replace Next, for example with a submit button on the last step.
+
+## Non-sequential
+
+`allowsSelectingIncompleteSteps` lets users visit any step in any order. Steps are only completed when they are in `completedKeys`, so check that all are before submitting.
+
+<ComponentPreview component="examples.wizard-onboarding" />

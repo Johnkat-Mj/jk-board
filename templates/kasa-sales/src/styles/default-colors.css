@@ -1,0 +1,128 @@
+/* Palette du template Kasa Sales.
+ *
+ * Reprise de la maquette « Plinth — Template · Ventes » : un gris neutre pur
+ * (echelle ink de Radix Gray), un fond de page a peine teinte sous des
+ * surfaces blanches, et des couleurs de graphique franches (bleu, orange,
+ * vert, ambre, violet). Les valeurs vont dans les tokens jk-board existants :
+ *
+ *   --surface-background  fond de page (ground)             #f9f9f9
+ *   --background / --card surfaces : barre du haut, cartes  #ffffff
+ *   --muted               pistes des barres, en-tetes       #f0f0f0
+ *   --muted-foreground    texte secondaire                  #545454
+ *   --border              filets des cartes et tableaux     #d9d9d9
+ *   --border-strong       reperes faibles (axes, pointilles) #8d8d8d
+ *   --primary             le monogramme et le bouton plein  #202020
+ *   --ring                focus : l'orange de la marque     #f76b15
+ *   --success / --warning / --destructive : hausses, relances, baisses
+ *   --chart-1..5          bleu, orange, vert, ambre, violet
+ *
+ * En sombre, les valeurs sont celles du theme sombre de la maquette.
+ */
+:root {
+	--background: #ffffff;
+	--foreground: #202020;
+	--card: #ffffff;
+	--card-foreground: #202020;
+	--popover: #ffffff;
+	--popover-foreground: #202020;
+	--primary: #202020;
+	--primary-foreground: #ffffff;
+	--secondary: #f9f9f9;
+	--secondary-foreground: #202020;
+	--accent: #f9f9f9;
+	--accent-foreground: #202020;
+	--muted: #f0f0f0;
+	--muted-foreground: #545454;
+	--destructive: #d93036;
+	--border: #d9d9d9;
+	--input: #f0f0f0;
+	--ring: #f76b15;
+	--chart-1: #256abf;
+	--chart-2: #eb6834;
+	--chart-3: #1baf7a;
+	--chart-4: #eda100;
+	--chart-5: #8e6bd8;
+
+	/* --- etendus jk-board --- */
+	--destructive-foreground: #ffffff;
+	--success: #30a46c;
+	--warning: #ffc53d;
+	--info: #0090ff;
+
+	--title-foreground: #202020;
+	--subtitle-foreground: #545454;
+
+	--subtle: #f0f0f0;
+	--surface-background: #f9f9f9;
+	--overlay: var(--popover);
+
+	--border-strong: #8d8d8d;
+	--border-card: #d9d9d9;
+
+	/* echelle ink (Radix Gray) */
+	--gray-50: #fcfcfc;
+	--gray-100: #f0f0f0;
+	--gray-200: #e0e0e0;
+	--gray-300: #cecece;
+	--gray-400: #bbbbbb;
+	--gray-500: #8d8d8d;
+	--gray-600: #6b6b6b;
+	--gray-700: #545454;
+	--gray-800: #363636;
+	--gray-900: #202020;
+	--gray-950: #111111;
+}
+
+.dark {
+	--background: #111111;
+	--foreground: #eeeeee;
+	--card: #191919;
+	--card-foreground: #eeeeee;
+	--popover: #191919;
+	--popover-foreground: #eeeeee;
+	--primary: #eeeeee;
+	--primary-foreground: #111111;
+	--secondary: #222222;
+	--secondary-foreground: #eeeeee;
+	--accent: #191919;
+	--accent-foreground: #eeeeee;
+	--muted: #222222;
+	--muted-foreground: #b4b4b4;
+	--destructive: #e5484d;
+	--border: #313131;
+	--input: #222222;
+	--ring: #ff801f;
+	--chart-1: #3987e5;
+	--chart-2: #d95926;
+	--chart-3: #199e70;
+	--chart-4: #c98500;
+	--chart-5: #8a6ad6;
+
+	/* --- etendus jk-board --- */
+	--destructive-foreground: #ffffff;
+	--success: #3dd68c;
+	--warning: #ffca16;
+	--info: #70b8ff;
+
+	--title-foreground: #eeeeee;
+	--subtitle-foreground: #b4b4b4;
+
+	--subtle: #222222;
+	--surface-background: #080808;
+	--overlay: var(--popover);
+
+	--border-strong: #6e6e6e;
+	--border-card: #313131;
+
+	--gray-50: #191919;
+	--gray-100: #222222;
+	--gray-200: #2a2a2a;
+	--gray-300: #3a3a3a;
+	--gray-400: #484848;
+	--gray-500: #6e6e6e;
+	--gray-600: #8b8b8b;
+	--gray-700: #b4b4b4;
+	--gray-800: #dcdcdc;
+	--gray-900: #eeeeee;
+	--gray-950: #fcfcfc;
+}

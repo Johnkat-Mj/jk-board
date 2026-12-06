@@ -1,0 +1,22 @@
+{
+  "name": "navbar",
+  "type": "registry:ui",
+  "title": "Navbar",
+  "description": "jk-board Navbar Component",
+  "files": [
+    {
+      "path": "free/packages/ui/src/navbar.tsx",
+      "type": "registry:ui",
+      "target": "components/jk/navbar.tsx",
+      "content": "\"use client\";\n\nimport { createContext, type ReactNode, useContext, useReducer } from \"react\";\nimport { Button as RAC_Button } from \"react-aria-components/Button\";\nimport { type ButtonProps, buttonVariants } from \"./button\";\n\n/** Bouton de commande : les variantes et tailles du bouton. */\ntype TriggerProps = ButtonProps;\n\nconst triggerClass = (\n\tvariant: ButtonProps[\"variant\"],\n\tsize: ButtonProps[\"size\"],\n\tclassName: string,\n) => buttonVariants({ variant, size, className });\n\ntype NavbarContextProps = {\n\tisOpenNavbar: boolean;\n\topenNavbar?: () => void;\n\tcloseNavbar?: () => void;\n\ttoggleNavbar?: () => void;\n};\n\nconst INITIAL_STATE: NavbarContextProps = {\n\tisOpenNavbar: false,\n};\n\ntype NavbarAction = { type: \"TOGGLE\" } | { type: \"OPEN\" } | { type: \"CLOSE\" };\n\nconst navbarReducer = (\n\tstate: NavbarContextProps,\n\taction: NavbarAction,\n): NavbarContextProps => {\n\tswitch (action.type) {\n\t\tcase \"TOGGLE\":\n\t\t\treturn { ...state, isOpenNavbar: !state.isOpenNavbar };\n\t\tcase \"OPEN\":\n\t\t\treturn { ...state, isOpenNavbar: true };\n\t\tcase \"CLOSE\":\n\t\t\treturn { ...state, isOpenNavbar: false };\n\t\tdefault:\n\t\t\treturn state;\n\t}\n};\n\nconst NavbarContext = createContext<NavbarContextProps>(INITIAL_STATE);\n\nconst useNavbarContext = () => {\n\tconst navbarCntxt = useContext(NavbarContext);\n\n\tif (navbarCntxt === null) {\n\t\tthrow Error(\"Error on context\");\n\t}\n\n\treturn navbarCntxt;\n};\n\nconst NavbarProvider = ({ children }: { children: ReactNode }) => {\n\tconst [state, dispatch] = useReducer(navbarReducer, INITIAL_STATE);\n\n\tconst openNavbar = () => {\n\t\tdispatch({\n\t\t\ttype: \"OPEN\",\n\t\t});\n\t};\n\tconst closeNavbar = () => {\n\t\tdispatch({\n\t\t\ttype: \"CLOSE\",\n\t\t});\n\t};\n\tconst toggleNavbar = () => {\n\t\tdispatch({\n\t\t\ttype: \"TOGGLE\",\n\t\t});\n\t};\n\n\treturn (\n\t\t<NavbarContext.Provider\n\t\t\tvalue={{\n\t\t\t\tisOpenNavbar: state.isOpenNavbar,\n\t\t\t\topenNavbar,\n\t\t\t\tcloseNavbar,\n\t\t\t\ttoggleNavbar,\n\t\t\t}}\n\t\t>\n\t\t\t{children}\n\t\t</NavbarContext.Provider>\n\t);\n};\n\nconst NavbarOverlayElement = ({\n\tisBlured,\n\tisStatic,\n\t...props\n}: React.ComponentProps<\"div\"> & {\n\tisBlured?: boolean;\n\tisStatic?: boolean;\n}) => {\n\tconst { isOpenNavbar, closeNavbar } = useNavbarContext();\n\n\tconst closeNavbar_ = () => {\n\t\tif (!isStatic) closeNavbar?.();\n\t};\n\treturn (\n\t\t<div data-state={isOpenNavbar ? \"open\" : \"close\"} {...props}>\n\t\t\t{!isStatic ? (\n\t\t\t\t<button\n\t\t\t\t\ttype=\"button\"\n\t\t\t\t\tclassName=\"absolute appearance-none bg-transparent outline-0 inset-0\"\n\t\t\t\t\tonClick={closeNavbar_}\n\t\t\t\t\taria-label=\"overlay button\"\n\t\t\t\t/>\n\t\t\t) : null}\n\t\t</div>\n\t);\n};\n\nconst NavbarToggler = ({\n\tvariant = \"ghost\",\n\tclassName,\n\tsize = \"icon-sm\",\n\t...props\n}: TriggerProps) => {\n\tconst { toggleNavbar, isOpenNavbar } = useNavbarContext();\n\treturn (\n\t\t<RAC_Button\n\t\t\taria-expanded={isOpenNavbar}\n\t\t\tonPress={() => toggleNavbar?.()}\n\t\t\tclassName={triggerClass(variant, size, className ?? \"\")}\n\t\t\t{...props}\n\t\t/>\n\t);\n};\n\nconst NavbarClose = ({\n\tvariant,\n\tclassName,\n\tsize = \"icon-sm\",\n\t...props\n}: TriggerProps) => {\n\tconst { closeNavbar } = useNavbarContext();\n\treturn (\n\t\t<RAC_Button\n\t\t\tonPress={closeNavbar}\n\t\t\tclassName={triggerClass(variant, size, className ?? \"\")}\n\t\t\t{...props}\n\t\t/>\n\t);\n};\n\nconst NavbarBase = ({\n\tchildren,\n\t...props\n}: React.ComponentProps<\"div\"> & { children: ReactNode }) => {\n\tconst { isOpenNavbar } = useNavbarContext();\n\treturn (\n\t\t<div data-state={isOpenNavbar ? \"open\" : \"close\"} {...props}>\n\t\t\t{children}\n\t\t</div>\n\t);\n};\n\nexport {\n\tNavbarProvider,\n\tuseNavbarContext,\n\tNavbarOverlayElement,\n\tNavbarBase,\n\tNavbarClose,\n\tNavbarToggler,\n};\n"
+    }
+  ],
+  "dependencies": [
+    "react-aria-components@^1.23.0",
+    "cn",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@jk-board/button"
+  ]
+}

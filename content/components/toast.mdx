@@ -1,0 +1,43 @@
+---
+title: Toast
+description: Short messages that appear over the page and disappear on their own.
+keywords: toast, notification, snackbar, message, feedback
+links:
+    - React aria Toast : https://react-aria.adobe.com/Toast
+group: "Data Feedback"
+order: 110
+---
+
+## Demo
+
+<ComponentPreview component="examples.toast-demo" />
+
+## Installation
+
+<Terminal command="npx shadcn@latest add @jk-board/toast" />
+
+Mount `<Toaster />` once near the root of your app, then call `toast()` from anywhere:
+
+```tsx
+import { Toaster, toast } from "@/components/jk/toast";
+
+export function Root({ children }) {
+  return (
+    <>
+      {children}
+      <Toaster />
+    </>
+  );
+}
+
+toast({ title: "Changes saved", variant: "success" });
+```
+
+## Behaviour
+
+- Toasts stay for 5 seconds by default. Pass `{ timeout }` as the second argument to change it.
+- Hovering or focusing the region pauses every timer, so a toast is never taken away while it is being read.
+- At most five toasts are visible, newest first. The others wait in the queue.
+- `F6` moves focus into the region for keyboard users.
+
+<Callout type="warning" title="UNSTABLE_ prefix" message="react-aria ships its toast under an UNSTABLE_ prefix, which means the API can change in a minor release. All of it is contained in toast.tsx, so upgrading is a one-file change." />
