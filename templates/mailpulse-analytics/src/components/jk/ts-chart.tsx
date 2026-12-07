@@ -135,6 +135,8 @@ export const annotationMarks = (
 	if (annotations.length === 0) return [];
 	const anchors = annotations.map((note) => ({
 		...note,
+		// la cle : deux reperes peuvent tomber sur la meme categorie
+		id: `${note.x}:${note.label}`,
 		value:
 			rows.find((row) => row.x === note.x && row.series === lead)?.value ?? 0,
 		top,

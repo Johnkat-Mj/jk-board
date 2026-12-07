@@ -1,5 +1,6 @@
 "use client";
 
+import type { ChartFocusStrategy } from "@tanstack/charts";
 import { defineChart } from "@tanstack/charts";
 import { pie, polar, radialArc } from "@tanstack/charts/polar";
 import { useMemo } from "react";
@@ -13,6 +14,46 @@ import {
 	TsLegend,
 } from "@/components/jk/ts-chart";
 import { cx } from "@/lib/utils";
+
+const TURN = Math.PI * 2;
+
+/**
+ * La part visee d'apres l'angle du pointeur, et non son trace exact : l'espace
+ * entre deux parts revient a la plus proche. Sans cela, le traverser perdait la
+ * cible, et l'infobulle disparaissait avant de se reconstruire plus loin.
+ */
+const sliceFocus = <T extends { startAngle: number; endAngle: number }>(
+	hole: number,
+): ChartFocusStrategy<T, number, number> => ({
+	resolve(points, { x, y }) {
+		const [first] = points;
+		if (!first) return [];
+		// un point porte l'angle (xValue) et le rayon (yValue) du milieu de sa part
+		const angle = first.xValue;
+		const middle = first.yValue;
+		const dx = x - (first.x - middle * Math.sin(angle));
+		const dy = y - (first.y + middle * Math.cos(angle));
+		const distance = Math.hypot(dx, dy);
+		const outer = (2 * middle) / (1 + hole);
+		if (distance > outer + 4 || distance < outer * hole - 4) return [];
+
+		const pointer = (Math.atan2(dx, -dy) + TURN) % TURN;
+		let nearest = first;
+		let shortest = Number.POSITIVE_INFINITY;
+		for (const point of points) {
+			const size = point.datum.endAngle - point.datum.startAngle;
+			const offset = Math.abs(pointer - point.xValue);
+			const gap = Math.min(offset, TURN - offset) - size / 2;
+			if (size > 0 && gap < shortest) {
+				nearest = point;
+				shortest = gap;
+			}
+		}
+		return [nearest];
+	},
+	group: (_points, { point }) => [point],
+	navigation: (points) => points,
+});
 
 interface TsPieChartProps<T extends Record<string, unknown>> {
 	data: readonly T[];
@@ -91,8 +132,8 @@ const TsPieChart = <T extends Record<string, unknown>>({
 							states: [
 								{
 									when: { focus: "unmatched" },
+									// le fondu est en CSS, voir `className` du cadre
 									style: { opacity: 0.35 },
-									transition: { type: "tween", duration: 140 },
 								},
 							],
 						}),
@@ -103,6 +144,7 @@ const TsPieChart = <T extends Record<string, unknown>>({
 			scales: { x: null, y: null },
 			theme: { focusRing: false },
 			color: { domain: labels },
+			focus: sliceFocus<(typeof slices)[number]>(hole),
 			tooltip: chartTooltip,
 		});
 	}, [data, name, value, config, hole]);
@@ -120,7 +162,7 @@ const TsPieChart = <T extends Record<string, unknown>>({
 				ariaLabel={ariaLabel}
 				height={height}
 				valueFormat={valueFormat}
-				className="w-full"
+				className="w-full [&_path]:transition-opacity [&_path]:duration-250 [&_path]:ease-out motion-reduce:[&_path]:transition-none"
 			/>
 			{centerLabel && hole > 0 && (
 				<div

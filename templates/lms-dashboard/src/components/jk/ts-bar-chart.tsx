@@ -165,6 +165,7 @@ const TsBarChart = <T extends Record<string, unknown>>({
 					...(valueLabels
 						? [
 								text(rows, {
+									key: (row: TsChartRow) => `${row.series}:${row.x}`,
 									y: "x",
 									x: "value",
 									text: (row: TsChartRow) => yFormat(row.value),
