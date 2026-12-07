@@ -4,6 +4,8 @@ Instructor home for an online school: key figures, daily revenue, live sessions,
 
 ![Lumen LMS](./screenshot.webp)
 
+[Live demo](https://jk-lms-dashboard.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

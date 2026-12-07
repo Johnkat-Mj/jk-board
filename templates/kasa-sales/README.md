@@ -4,6 +4,8 @@ Sales dashboard with four views under a top navigation bar: the quarter at a gla
 
 ![Kasa Sales](./screenshot.webp)
 
+[Live demo](https://jk-kasa-sales.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:
