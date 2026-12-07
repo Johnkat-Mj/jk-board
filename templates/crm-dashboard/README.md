@@ -4,6 +4,8 @@ One-page sales overview: key figures, revenue against last year, lead sources an
 
 ![Meridian CRM](./screenshot.webp)
 
+[Live demo](https://jk-crm-dashboard.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

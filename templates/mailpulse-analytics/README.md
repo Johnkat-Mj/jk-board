@@ -4,6 +4,8 @@ One-page newsletter analytics: key figures, a dot matrix of subscribers, a cohor
 
 ![MailPulse Analytics](./screenshot.webp)
 
+[Live demo](https://jk-mailpulse-analytics.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

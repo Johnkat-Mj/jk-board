@@ -4,6 +4,8 @@ One-page analytics for an automation product: key figures, run volume, time save
 
 ![Axon Analytics](./screenshot.webp)
 
+[Live demo](https://jk-axon.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

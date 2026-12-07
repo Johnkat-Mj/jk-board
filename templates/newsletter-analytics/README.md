@@ -4,6 +4,8 @@ One-page newsletter analytics: key figures, subscribers against the previous per
 
 ![Dispatch Newsletter](./screenshot.webp)
 
+[Live demo](https://jk-newsletter-analytics.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

@@ -4,6 +4,8 @@ One-page e-commerce overview: KPI sparklines, a revenue chart, sales channels, t
 
 ![ShopFlow Commerce](./screenshot.webp)
 
+[Live demo](https://jk-shopflow.vercel.app)
+
 ## Get started
 
 Download this template only, without cloning the whole repository:

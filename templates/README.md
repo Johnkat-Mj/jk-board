@@ -2,15 +2,15 @@
 
 Dashboards built with [jk-board](https://jk-ui.unoforge.com), React 19 and TanStack Start. Each folder is a standalone project with its own dependencies. See them all at [jk-ui.unoforge.com/templates](https://jk-ui.unoforge.com/templates).
 
-| Template | Category | Charts |
-| --- | --- | --- |
-| [Axon Analytics](./axon-analytics) | Analytics | Recharts |
-| [ShopFlow Commerce](./commerce-dashboard) | E-commerce | TanStack Charts |
-| [Meridian CRM](./crm-dashboard) | Sales | TanStack Charts |
-| [Kasa Sales](./kasa-sales) | Sales | TanStack Charts |
-| [Lumen LMS](./lms-dashboard) | Education | TanStack Charts |
-| [MailPulse Analytics](./mailpulse-analytics) | Marketing | TanStack Charts |
-| [Dispatch Newsletter](./newsletter-analytics) | Marketing | TanStack Charts |
+| Template | Category | Charts | Live demo |
+| --- | --- | --- | --- |
+| [Axon Analytics](./axon-analytics) | Analytics | Recharts | [jk-axon.vercel.app](https://jk-axon.vercel.app) |
+| [ShopFlow Commerce](./commerce-dashboard) | E-commerce | TanStack Charts | [jk-shopflow.vercel.app](https://jk-shopflow.vercel.app) |
+| [Meridian CRM](./crm-dashboard) | Sales | TanStack Charts | [jk-crm-dashboard.vercel.app](https://jk-crm-dashboard.vercel.app) |
+| [Kasa Sales](./kasa-sales) | Sales | TanStack Charts | [jk-kasa-sales.vercel.app](https://jk-kasa-sales.vercel.app) |
+| [Lumen LMS](./lms-dashboard) | Education | TanStack Charts | [jk-lms-dashboard.vercel.app](https://jk-lms-dashboard.vercel.app) |
+| [MailPulse Analytics](./mailpulse-analytics) | Marketing | TanStack Charts | [jk-mailpulse-analytics.vercel.app](https://jk-mailpulse-analytics.vercel.app) |
+| [Dispatch Newsletter](./newsletter-analytics) | Marketing | TanStack Charts | [jk-newsletter-analytics.vercel.app](https://jk-newsletter-analytics.vercel.app) |
 
 ## Get one template
 

@@ -48,19 +48,19 @@ bun run dev
 
 <table>
 <tr>
-<td width="50%"><a href="./templates/commerce-dashboard"><img src="./templates/commerce-dashboard/screenshot.webp" alt="ShopFlow Commerce"></a><br><a href="./templates/commerce-dashboard"><b>ShopFlow Commerce</b></a> · E-commerce</td>
-<td width="50%"><a href="./templates/kasa-sales"><img src="./templates/kasa-sales/screenshot.webp" alt="Kasa Sales"></a><br><a href="./templates/kasa-sales"><b>Kasa Sales</b></a> · Sales</td>
+<td width="50%"><a href="./templates/commerce-dashboard"><img src="./templates/commerce-dashboard/screenshot.webp" alt="ShopFlow Commerce"></a><br><a href="./templates/commerce-dashboard"><b>ShopFlow Commerce</b></a> · E-commerce · <a href="https://jk-shopflow.vercel.app">Live demo</a></td>
+<td width="50%"><a href="./templates/kasa-sales"><img src="./templates/kasa-sales/screenshot.webp" alt="Kasa Sales"></a><br><a href="./templates/kasa-sales"><b>Kasa Sales</b></a> · Sales · <a href="https://jk-kasa-sales.vercel.app">Live demo</a></td>
 </tr>
 <tr>
-<td width="50%"><a href="./templates/crm-dashboard"><img src="./templates/crm-dashboard/screenshot.webp" alt="Meridian CRM"></a><br><a href="./templates/crm-dashboard"><b>Meridian CRM</b></a> · Sales</td>
-<td width="50%"><a href="./templates/lms-dashboard"><img src="./templates/lms-dashboard/screenshot.webp" alt="Lumen LMS"></a><br><a href="./templates/lms-dashboard"><b>Lumen LMS</b></a> · Education</td>
+<td width="50%"><a href="./templates/crm-dashboard"><img src="./templates/crm-dashboard/screenshot.webp" alt="Meridian CRM"></a><br><a href="./templates/crm-dashboard"><b>Meridian CRM</b></a> · Sales · <a href="https://jk-crm-dashboard.vercel.app">Live demo</a></td>
+<td width="50%"><a href="./templates/lms-dashboard"><img src="./templates/lms-dashboard/screenshot.webp" alt="Lumen LMS"></a><br><a href="./templates/lms-dashboard"><b>Lumen LMS</b></a> · Education · <a href="https://jk-lms-dashboard.vercel.app">Live demo</a></td>
 </tr>
 <tr>
-<td width="50%"><a href="./templates/axon-analytics"><img src="./templates/axon-analytics/screenshot.webp" alt="Axon Analytics"></a><br><a href="./templates/axon-analytics"><b>Axon Analytics</b></a> · Analytics</td>
-<td width="50%"><a href="./templates/mailpulse-analytics"><img src="./templates/mailpulse-analytics/screenshot.webp" alt="MailPulse Analytics"></a><br><a href="./templates/mailpulse-analytics"><b>MailPulse Analytics</b></a> · Marketing</td>
+<td width="50%"><a href="./templates/axon-analytics"><img src="./templates/axon-analytics/screenshot.webp" alt="Axon Analytics"></a><br><a href="./templates/axon-analytics"><b>Axon Analytics</b></a> · Analytics · <a href="https://jk-axon.vercel.app">Live demo</a></td>
+<td width="50%"><a href="./templates/mailpulse-analytics"><img src="./templates/mailpulse-analytics/screenshot.webp" alt="MailPulse Analytics"></a><br><a href="./templates/mailpulse-analytics"><b>MailPulse Analytics</b></a> · Marketing · <a href="https://jk-mailpulse-analytics.vercel.app">Live demo</a></td>
 </tr>
 <tr>
-<td width="50%"><a href="./templates/newsletter-analytics"><img src="./templates/newsletter-analytics/screenshot.webp" alt="Dispatch Newsletter"></a><br><a href="./templates/newsletter-analytics"><b>Dispatch Newsletter</b></a> · Marketing</td>
+<td width="50%"><a href="./templates/newsletter-analytics"><img src="./templates/newsletter-analytics/screenshot.webp" alt="Dispatch Newsletter"></a><br><a href="./templates/newsletter-analytics"><b>Dispatch Newsletter</b></a> · Marketing · <a href="https://jk-newsletter-analytics.vercel.app">Live demo</a></td>
 </tr>
 </table>
 
