@@ -1,39 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
-import {
-	CourseHealth,
-	KpiStrip,
-	PayoutCard,
-	RecentEnrollments,
-	RevenueCard,
-} from "#/components/dashboard/sections";
+import { useMemo, useState } from "react";
+import { CourseHealth } from "#/components/dashboard/course-health";
+import { DailyRevenue } from "#/components/dashboard/daily-revenue";
+import { KpiCards } from "#/components/dashboard/kpi-cards";
+import { NextPayout } from "#/components/dashboard/next-payout";
+import { RecentEnrolments } from "#/components/dashboard/recent-enrolments";
+import { ThisWeek } from "#/components/dashboard/this-week";
+import { PageHeader } from "#/components/layout/page-header";
+import { getKpis, getRevenue } from "#/data/lms";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({ component: Overview });
 
-/** Rang d'entree d'un bloc : decale l'animation `enter` de 40ms par rang. */
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
+const split =
+	"grid gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_21rem] *:min-w-0";
 
-function Home() {
+function Overview() {
+	const [range, setRange] = useState("14");
+	const days = Number(range);
+	const kpis = useMemo(() => getKpis(days), [days]);
+	const revenue = useMemo(() => getRevenue(days), [days]);
+
 	return (
-		<div className="mx-auto flex max-w-[88rem] flex-col gap-5">
-			<section aria-label="Key metrics" className="enter">
-				<KpiStrip />
-			</section>
-
-			<div
-				className="enter grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]"
-				style={order(1)}
-			>
-				<RevenueCard />
-				<CourseHealth />
+		<div className="mx-auto flex max-w-360 flex-col gap-4 sm:gap-5">
+			<PageHeader range={range} onRangeChange={setRange} />
+			<KpiCards kpis={kpis} />
+			<div className={split}>
+				<DailyRevenue revenue={revenue} />
+				<ThisWeek />
 			</div>
-
-			<div
-				className="enter grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]"
-				style={order(2)}
-			>
-				<RecentEnrollments />
-				<PayoutCard />
+			<CourseHealth />
+			<div className={split}>
+				<RecentEnrolments />
+				<NextPayout />
 			</div>
 		</div>
 	);
