@@ -187,6 +187,14 @@ export const chartTooltip = {
 };
 
 /**
+ * Une ligne par categorie : avec plusieurs series, `rows` repete chaque `x`, et
+ * le curseur se dessinerait une fois par serie, avec des cles en double.
+ */
+const onePerCategory = (rows: readonly TsChartRow[]) => [
+	...new Map(rows.map((row) => [row.x, row])).values(),
+];
+
+/**
  * Le curseur des barres, comme Recharts : une bande pale derriere la categorie
  * survolee. A placer avant les barres, pour qu'elle passe dessous.
  */
@@ -196,7 +204,7 @@ export const focusBand = (
 ) =>
 	orientation === "vertical"
 		? whenFocused(
-				bandX(rows, {
+				bandX(onePerCategory(rows), {
 					x: "x",
 					fill: "var(--muted)",
 					fillOpacity: 0.7,
@@ -205,7 +213,7 @@ export const focusBand = (
 				{ match: "x" },
 			)
 		: whenFocused(
-				bandY(rows, {
+				bandY(onePerCategory(rows), {
 					y: "x",
 					fill: "var(--muted)",
 					fillOpacity: 0.7,
@@ -216,9 +224,16 @@ export const focusBand = (
 
 /** Le curseur des courbes : un trait vertical d'un pixel sur le point survole. */
 export const focusRule = (rows: readonly TsChartRow[]) =>
-	whenFocused(bandX(rows, { x: "x", width: 1, fill: "var(--border-strong)" }), {
-		match: "x",
-	});
+	whenFocused(
+		bandX(onePerCategory(rows), {
+			x: "x",
+			width: 1,
+			fill: "var(--border-strong)",
+		}),
+		{
+			match: "x",
+		},
+	);
 
 /** Identifiants de ressources SVG propres a une instance de graphique. */
 export const useChartId = () => useId().replace(/[^a-zA-Z0-9]/g, "");
