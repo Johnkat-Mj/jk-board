@@ -37,7 +37,7 @@ export function Example() {
 
 ## Templates
 
-Complete dashboards, free. Download only the one you want with [degit](https://github.com/Rich-Harris/degit), without cloning this repository:
+Free dashboards. Download only the one you want with [degit](https://github.com/Rich-Harris/degit), without cloning this repository:
 
 ```bash
 npx degit Johnkat-Mj/jk-board/templates/kasa-sales my-app

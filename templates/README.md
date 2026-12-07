@@ -1,6 +1,6 @@
 # Free templates
 
-Complete dashboards built with [jk-board](https://jk-ui.unoforge.com), React 19 and TanStack Start. Each folder is a standalone project with its own dependencies. See them all at [jk-ui.unoforge.com/templates](https://jk-ui.unoforge.com/templates).
+Dashboards built with [jk-board](https://jk-ui.unoforge.com), React 19 and TanStack Start. Each folder is a standalone project with its own dependencies. See them all at [jk-ui.unoforge.com/templates](https://jk-ui.unoforge.com/templates).
 
 | Template | Category | Charts |
 | --- | --- | --- |

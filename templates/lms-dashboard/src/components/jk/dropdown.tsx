@@ -100,7 +100,9 @@ const ItemIndicator = ({
 			data-position={indicatorPosition}
 			data-selected={isSelected || undefined}
 			className={cx(
-				"pointer-events-none absolute top-(--item-py) flex h-lh w-4 items-center justify-center",
+				// text-sm : meme hauteur de ligne que DropdownLabel, la case est donc
+				// centree sur la premiere ligne du libelle et non sur celle de l'item.
+				"pointer-events-none absolute top-(--item-py) flex h-lh w-4 items-center justify-center text-sm",
 				indicatorPosition === "start" ? "start-(--item-px)" : "end-(--item-px)",
 			)}
 		>

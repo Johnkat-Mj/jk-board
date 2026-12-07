@@ -1,0 +1,320 @@
+import type { ReactNode } from "react";
+import type { CourseCoverName } from "#/data/lms";
+
+/** Course artwork, drawn from the `--cover-*` tokens. Replace it with your own images. */
+const covers: Record<CourseCoverName, { ground: string; art: ReactNode }> = {
+	prototype: {
+		ground: "var(--cover-dark)",
+		art: (
+			<>
+				<rect
+					x="44"
+					y="30"
+					width="60"
+					height="116"
+					rx="10"
+					fill="var(--cover-ink-soft)"
+				/>
+				<rect
+					x="54"
+					y="42"
+					width="40"
+					height="32"
+					rx="6"
+					fill="var(--cover-accent)"
+				/>
+				<rect
+					x="54"
+					y="84"
+					width="40"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-accent-soft)"
+				/>
+				<rect
+					x="54"
+					y="95"
+					width="26"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-accent-soft)"
+				/>
+				<rect
+					x="156"
+					y="30"
+					width="60"
+					height="116"
+					rx="10"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="166"
+					y="42"
+					width="40"
+					height="32"
+					rx="6"
+					fill="var(--cover-line)"
+				/>
+				<rect
+					x="166"
+					y="84"
+					width="40"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-tint)"
+				/>
+				<rect
+					x="166"
+					y="97"
+					width="40"
+					height="16"
+					rx="8"
+					fill="var(--cover-accent)"
+				/>
+				<path
+					d="M94 58h10c26 0 26 47 52 47h6"
+					fill="none"
+					stroke="var(--cover-line)"
+					strokeWidth="2"
+				/>
+				<circle cx="94" cy="58" r="4" fill="var(--cover-line)" />
+				<circle cx="163" cy="105" r="4" fill="var(--cover-line)" />
+			</>
+		),
+	},
+	page: {
+		ground: "var(--cover-accent)",
+		art: (
+			<>
+				<rect
+					x="46"
+					y="32"
+					width="168"
+					height="114"
+					rx="10"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="62"
+					y="50"
+					width="64"
+					height="10"
+					rx="5"
+					fill="var(--cover-dark)"
+				/>
+				<rect
+					x="62"
+					y="67"
+					width="52"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-line)"
+				/>
+				<rect
+					x="62"
+					y="78"
+					width="40"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-line)"
+				/>
+				<rect
+					x="62"
+					y="96"
+					width="44"
+					height="16"
+					rx="8"
+					fill="var(--cover-accent)"
+				/>
+				<rect
+					x="140"
+					y="48"
+					width="58"
+					height="66"
+					rx="8"
+					fill="var(--cover-tint)"
+				/>
+				<path
+					d="M140 104l20-24 15 16 9-9 14 15v4a8 8 0 0 1-8 8h-42a8 8 0 0 1-8-8z"
+					fill="var(--cover-accent-soft)"
+				/>
+				<circle cx="182" cy="64" r="6" fill="var(--cover-accent-soft)" />
+			</>
+		),
+	},
+	flow: {
+		ground: "var(--cover-tint)",
+		art: (
+			<>
+				<rect
+					x="36"
+					y="32"
+					width="80"
+					height="50"
+					rx="8"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="48"
+					y="46"
+					width="48"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-line)"
+				/>
+				<rect
+					x="48"
+					y="58"
+					width="34"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-tint)"
+				/>
+				<rect
+					x="144"
+					y="32"
+					width="80"
+					height="50"
+					rx="8"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="156"
+					y="46"
+					width="48"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-line)"
+				/>
+				<rect
+					x="156"
+					y="58"
+					width="34"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-tint)"
+				/>
+				<path
+					d="M76 82v12a6 6 0 0 0 6 6h96a6 6 0 0 0 6-6V82M130 100v10"
+					fill="none"
+					stroke="var(--cover-line)"
+					strokeWidth="2"
+				/>
+				<rect
+					x="84"
+					y="108"
+					width="92"
+					height="38"
+					rx="8"
+					fill="var(--cover-accent)"
+				/>
+				<rect
+					x="98"
+					y="122"
+					width="54"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-paper)"
+				/>
+			</>
+		),
+	},
+	components: {
+		ground: "var(--cover-gray)",
+		art: (
+			<>
+				<rect
+					x="40"
+					y="34"
+					width="84"
+					height="34"
+					rx="10"
+					fill="var(--cover-accent)"
+				/>
+				<rect
+					x="62"
+					y="48.5"
+					width="40"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="136"
+					y="34"
+					width="84"
+					height="34"
+					rx="10"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="158"
+					y="48.5"
+					width="40"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-gray-strong)"
+				/>
+				<rect
+					x="40"
+					y="80"
+					width="34"
+					height="34"
+					rx="10"
+					fill="var(--cover-dark)"
+				/>
+				<path
+					d="M50 97l5 5 9-10"
+					fill="none"
+					stroke="var(--cover-paper)"
+					strokeWidth="2.5"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+				/>
+				<rect
+					x="86"
+					y="84"
+					width="52"
+					height="26"
+					rx="13"
+					fill="var(--cover-accent)"
+				/>
+				<circle cx="125" cy="97" r="9" fill="var(--cover-paper)" />
+				<rect
+					x="150"
+					y="80"
+					width="70"
+					height="34"
+					rx="10"
+					fill="var(--cover-paper)"
+				/>
+				<rect
+					x="162"
+					y="94.5"
+					width="46"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-gray)"
+				/>
+				<rect
+					x="162"
+					y="94.5"
+					width="28"
+					height="5"
+					rx="2.5"
+					fill="var(--cover-accent)"
+				/>
+			</>
+		),
+	},
+};
+
+export function CourseCover({ name }: { name: CourseCoverName }) {
+	const { ground, art } = covers[name];
+	return (
+		<svg aria-hidden="true" viewBox="0 0 260 146" className="w-full rounded-ui">
+			<rect width="260" height="146" fill={ground} />
+			{art}
+		</svg>
+	);
+}

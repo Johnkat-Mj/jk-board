@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-/** `system` suit la preference du systeme ; c'est l'absence de choix enregistre. */
+/** `system` follows the system preference; it is the absence of a saved choice. */
 export type ThemeMode = "light" | "dark" | "system";
 
 const STORAGE_KEY = "theme";
@@ -15,7 +15,7 @@ function readMode(): ThemeMode {
 	}
 }
 
-/** Pose la classe `light` / `dark` sur <html>, comme le script de `__root`. */
+/** Sets the `light` or `dark` class on <html>, like the script in `__root`. */
 function apply(mode: ThemeMode) {
 	const resolved =
 		mode === "system" ? (darkQuery().matches ? "dark" : "light") : mode;
@@ -26,9 +26,9 @@ function apply(mode: ThemeMode) {
 }
 
 /**
- * Le theme choisi et son setter. Le theme initial est deja pose par le script
- * de `__root` avant l'hydratation ; ce hook le relit et suit ensuite le systeme
- * tant que le choix est `system`.
+ * The chosen theme and its setter. The script in `__root` has already set the
+ * initial theme before hydration; this hook reads it back, then follows the
+ * system for as long as the choice is `system`.
  */
 export function useTheme() {
 	const [mode, setModeState] = useState<ThemeMode>("system");
@@ -50,7 +50,7 @@ export function useTheme() {
 			if (next === "system") window.localStorage.removeItem(STORAGE_KEY);
 			else window.localStorage.setItem(STORAGE_KEY, next);
 		} catch {
-			// Stockage indisponible : le theme s'applique pour la session.
+			// Storage is unavailable: the theme applies to this session only.
 		}
 		apply(next);
 		setModeState(next);

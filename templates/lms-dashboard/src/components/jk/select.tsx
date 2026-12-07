@@ -73,7 +73,7 @@ const SelectContent = <T extends object>({
 				placement={popover?.placement ?? "bottom"}
 				className={composeRenderProps(popover?.className, (cls) =>
 					cx(
-						"min-w-(--trigger-width) scroll-py-1 overflow-y-auto overscroll-contain menu-surface",
+						"min-w-[max(var(--trigger-width),--spacing(48))] scroll-py-1 overflow-y-auto overscroll-contain menu-surface",
 						cls,
 					),
 				)}
@@ -193,7 +193,7 @@ const SelectTrigger = ({
 								<SelectValue
 									data-slot="select-value"
 									className={cx([
-										"truncate text-start data-placeholder:text-muted-foreground sm:text-sm/6 **:[[slot=description]]:hidden",
+										"truncate text-start data-placeholder:text-muted-foreground sm:text-sm/6 **:[[slot=description]]:hidden **:data-[slot=selection-indicator]:hidden",
 										"has-data-[slot=avatar]:grid has-data-[slot=avatar]:grid-cols-[1fr_auto] has-data-[slot=avatar]:items-center has-data-[slot=avatar]:gap-x-2",
 										"has-data-[slot=icon]:grid has-data-[slot=icon]:grid-cols-[1fr_auto] has-data-[slot=icon]:items-center has-data-[slot=icon]:gap-x-2",
 										"*:data-[slot=icon]:size-5 sm:*:data-[slot=icon]:size-4",
