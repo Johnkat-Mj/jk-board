@@ -2545,12 +2545,35 @@
       "name": "sidebar03",
       "type": "registry:block",
       "title": "Sidebar 03",
-      "description": "Mail sidebar with compose, mailboxes, labels and account menus",
+      "description": "Quiet grouped sidebar beside a rounded content panel, with help pinned at the bottom",
       "files": [
         {
           "path": "free/packages/blocks/src/application/sidebar/sidebar03.tsx",
           "type": "registry:block",
           "target": "components/sidebar03.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/base",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/sidebar"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar04",
+      "type": "registry:block",
+      "title": "Sidebar 04",
+      "description": "Mail sidebar with compose, mailboxes, labels and account menus",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar04.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar04.tsx"
         }
       ],
       "dependencies": [],
@@ -2571,28 +2594,188 @@
       ]
     },
     {
+      "name": "sidebar05",
+      "type": "registry:block",
+      "title": "Sidebar 05",
+      "description": "Dense sidebar with divided sections and counters, for apps with many pages",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar05.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar05.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/base",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/sidebar"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar06",
+      "type": "registry:block",
+      "title": "Sidebar 06",
+      "description": "Bordered sidebar with collapsible sections and quick-add actions",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar06.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar06.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/disclosure",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/search-field",
+        "@jk-board/sidebar",
+        "@jk-board/tooltip"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar07",
+      "type": "registry:block",
+      "title": "Sidebar 07",
+      "description": "Floating card sidebar with topics, a changelog card and profile menu",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar07.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar07.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/sidebar",
+        "@jk-board/tooltip"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
       "name": "sidebar08",
       "type": "registry:block",
       "title": "Sidebar 08",
+      "description": "Sidebar with a workspace switcher, colored spaces and a target card",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar08.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar08.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "@jk-board/base",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/sidebar"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar09",
+      "type": "registry:block",
+      "title": "Sidebar 09",
+      "description": "Collapsible sidebar with team switcher, projects, dismissible card and account menu",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar09.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar09.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/badge",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/progress-bar",
+        "@jk-board/sidebar",
+        "@jk-board/tooltip"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar10",
+      "type": "registry:block",
+      "title": "Sidebar 10",
+      "description": "Compact icon rail with section navigation, search and notifications",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar10.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar10.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/keyboard",
+        "@jk-board/menu",
+        "@jk-board/sidebar"
+      ],
+      "categories": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "sidebar11",
+      "type": "registry:block",
+      "title": "Sidebar 11",
       "description": "Multi-level sidebar with nested navigation groups",
       "files": [
         {
-          "path": "free/packages/blocks/src/application/sidebar/08/sidebar08.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/11/sidebar11.tsx",
           "type": "registry:block",
           "target": "page.tsx"
         },
         {
-          "path": "free/packages/blocks/src/application/sidebar/08/sidebar.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/11/sidebar.tsx",
           "type": "registry:block",
           "target": "components/sidebar.tsx"
         },
         {
-          "path": "free/packages/blocks/src/application/sidebar/08/sidebar-nav-group.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/11/sidebar-nav-group.tsx",
           "type": "registry:block",
           "target": "components/sidebar-nav-group.tsx"
         },
         {
-          "path": "free/packages/blocks/src/application/sidebar/08/sidebar-item.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/11/sidebar-item.tsx",
           "type": "registry:block",
           "target": "components/sidebar-item.tsx"
         }
@@ -2612,23 +2795,23 @@
       ]
     },
     {
-      "name": "sidebar09",
+      "name": "sidebar12",
       "type": "registry:block",
-      "title": "Sidebar 09",
+      "title": "Sidebar 12",
       "description": "Multi-level sidebar with nested navigation groups",
       "files": [
         {
-          "path": "free/packages/blocks/src/application/sidebar/09/sidebar09.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/12/sidebar12.tsx",
           "type": "registry:block",
           "target": "page.tsx"
         },
         {
-          "path": "free/packages/blocks/src/application/sidebar/09/sidebar.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/12/sidebar.tsx",
           "type": "registry:block",
           "target": "components/sidebar.tsx"
         },
         {
-          "path": "free/packages/blocks/src/application/sidebar/09/sidebar-item.tsx",
+          "path": "free/packages/blocks/src/application/sidebar/12/sidebar-item.tsx",
           "type": "registry:block",
           "target": "components/sidebar-item.tsx"
         }
@@ -2644,6 +2827,35 @@
         "@jk-board/menu",
         "@jk-board/search-field",
         "@jk-board/sidebar"
+      ]
+    },
+    {
+      "name": "sidebar13",
+      "type": "registry:block",
+      "title": "Sidebar 13",
+      "description": "App shell with workspace sidebar, collapsible groups, upgrade card and user menu",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/sidebar/sidebar13.tsx",
+          "type": "registry:block",
+          "target": "components/sidebar13.tsx"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/breadcrumbs",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/input",
+        "@jk-board/keyboard",
+        "@jk-board/menu",
+        "@jk-board/progress-bar",
+        "@jk-board/sidebar"
+      ],
+      "categories": [
+        "sidebar"
       ]
     },
     {
@@ -2724,6 +2936,57 @@
         "@jk-board/search-field",
         "@jk-board/sidebar",
         "@jk-board/tooltip"
+      ]
+    },
+    {
+      "name": "shell04",
+      "type": "registry:block",
+      "title": "App Shell 04",
+      "description": "App shell whose header shows the day as a timeline, above a rounded content panel",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/app-shell/shell04.tsx",
+          "type": "registry:block",
+          "target": "components/shell04.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/sidebar"
+      ]
+    },
+    {
+      "name": "shell05",
+      "type": "registry:block",
+      "title": "App Shell 05",
+      "description": "App shell with a workspace switcher, a search header and a highlights column",
+      "files": [
+        {
+          "path": "free/packages/blocks/src/application/app-shell/shell05.tsx",
+          "type": "registry:block",
+          "target": "components/shell05.tsx"
+        }
+      ],
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "@jk-board/avatar",
+        "@jk-board/base",
+        "@jk-board/button",
+        "@jk-board/icon",
+        "@jk-board/input",
+        "@jk-board/link",
+        "@jk-board/menu",
+        "@jk-board/sidebar"
       ]
     },
     {
@@ -3866,64 +4129,6 @@
       ]
     },
     {
-      "name": "sidebar10",
-      "type": "registry:block",
-      "title": "Sidebar 10",
-      "description": "App shell with workspace sidebar, collapsible groups, upgrade card and user menu",
-      "files": [
-        {
-          "path": "free/packages/blocks/src/application/sidebar/sidebar10.tsx",
-          "type": "registry:block",
-          "target": "components/sidebar10.tsx"
-        }
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "@jk-board/avatar",
-        "@jk-board/base",
-        "@jk-board/breadcrumbs",
-        "@jk-board/button",
-        "@jk-board/icon",
-        "@jk-board/input",
-        "@jk-board/keyboard",
-        "@jk-board/menu",
-        "@jk-board/progress-bar",
-        "@jk-board/sidebar"
-      ],
-      "categories": [
-        "sidebar"
-      ]
-    },
-    {
-      "name": "sidebar04",
-      "type": "registry:block",
-      "title": "Sidebar 04",
-      "description": "Bordered sidebar with collapsible sections and quick-add actions",
-      "files": [
-        {
-          "path": "free/packages/blocks/src/application/sidebar/sidebar04.tsx",
-          "type": "registry:block",
-          "target": "components/sidebar04.tsx"
-        }
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "@jk-board/avatar",
-        "@jk-board/base",
-        "@jk-board/button",
-        "@jk-board/disclosure",
-        "@jk-board/icon",
-        "@jk-board/link",
-        "@jk-board/menu",
-        "@jk-board/search-field",
-        "@jk-board/sidebar",
-        "@jk-board/tooltip"
-      ],
-      "categories": [
-        "sidebar"
-      ]
-    },
-    {
       "name": "invoice01",
       "type": "registry:block",
       "title": "Invoice 01",
@@ -3944,88 +4149,6 @@
       ],
       "categories": [
         "dashboard"
-      ]
-    },
-    {
-      "name": "sidebar05",
-      "type": "registry:block",
-      "title": "Sidebar 05",
-      "description": "Floating card sidebar with topics, a changelog card and profile menu",
-      "files": [
-        {
-          "path": "free/packages/blocks/src/application/sidebar/sidebar05.tsx",
-          "type": "registry:block",
-          "target": "components/sidebar05.tsx"
-        }
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "@jk-board/avatar",
-        "@jk-board/base",
-        "@jk-board/button",
-        "@jk-board/icon",
-        "@jk-board/link",
-        "@jk-board/menu",
-        "@jk-board/sidebar",
-        "@jk-board/tooltip"
-      ],
-      "categories": [
-        "sidebar"
-      ]
-    },
-    {
-      "name": "sidebar06",
-      "type": "registry:block",
-      "title": "Sidebar 06",
-      "description": "Collapsible sidebar with team switcher, projects, dismissible card and account menu",
-      "files": [
-        {
-          "path": "free/packages/blocks/src/application/sidebar/sidebar06.tsx",
-          "type": "registry:block",
-          "target": "components/sidebar06.tsx"
-        }
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "@jk-board/avatar",
-        "@jk-board/badge",
-        "@jk-board/base",
-        "@jk-board/button",
-        "@jk-board/icon",
-        "@jk-board/link",
-        "@jk-board/menu",
-        "@jk-board/progress-bar",
-        "@jk-board/sidebar",
-        "@jk-board/tooltip"
-      ],
-      "categories": [
-        "sidebar"
-      ]
-    },
-    {
-      "name": "sidebar07",
-      "type": "registry:block",
-      "title": "Sidebar 07",
-      "description": "Compact icon rail with section navigation, search and notifications",
-      "files": [
-        {
-          "path": "free/packages/blocks/src/application/sidebar/sidebar07.tsx",
-          "type": "registry:block",
-          "target": "components/sidebar07.tsx"
-        }
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "@jk-board/avatar",
-        "@jk-board/base",
-        "@jk-board/button",
-        "@jk-board/icon",
-        "@jk-board/keyboard",
-        "@jk-board/menu",
-        "@jk-board/sidebar"
-      ],
-      "categories": [
-        "sidebar"
       ]
     },
     {

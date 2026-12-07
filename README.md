@@ -9,7 +9,7 @@
 
 React components, blocks, themes and dashboard templates, built on [React Aria](https://react-aria.adobe.com/) and [Tailwind CSS v4](https://tailwindcss.com/). You install them with the [shadcn](https://ui.shadcn.com/) CLI: the source is copied into your project, and you own it.
 
-[Documentation](https://jk-ui.unoforge.com/docs/introduction) · [Components](https://jk-ui.unoforge.com/components/button) · [Blocks](https://jk-ui.unoforge.com/blocks) · [Themes](https://jk-ui.unoforge.com/themes) · [Templates](https://jk-ui.unoforge.com/templates)
+[Documentation](https://jk-ui.unoforge.com/docs/introduction) · [Components](https://jk-ui.unoforge.com/components/button) · [Blocks](https://jk-ui.unoforge.com/blocks) · [Themes](https://jk-ui.unoforge.com/themes) · [Templates](https://jk-ui.unoforge.com/templates) · [Support](#support)
 
 ## Quick start
 
@@ -87,6 +87,19 @@ bun run dev
 ```
 
 The preview runs on <http://localhost:3100>. To add a component, a block or a documentation page, read [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Support
+
+jk-board is free, MIT licensed and built in public by [Johnkat MJ](https://github.com/Johnkat-Mj). If it saves you time, you can support the work:
+
+<a href="https://johnkat-mj.mychariow.shop/buy-me-a-coffee">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/support-dark.svg">
+    <img src="./.github/assets/support-light.svg" alt="Buy me a coffee" height="40">
+  </picture>
+</a>
+
+No budget? Star the repository, [report a bug](https://github.com/Johnkat-Mj/jk-board/issues/new) or [contribute](./CONTRIBUTING.md): it helps as much.
 
 ## License
 

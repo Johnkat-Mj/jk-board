@@ -16,7 +16,7 @@ import { SearchField, SearchInput } from "@/components/jk/search-field";
 import { SidebarProvider, SidebarToggler } from "@/components/jk/sidebar";
 import { Sidebar } from "./sidebar";
 
-export const Sidebar09 = () => {
+export const Sidebar12 = () => {
 	return (
 		<SidebarProvider>
 			<Sidebar />

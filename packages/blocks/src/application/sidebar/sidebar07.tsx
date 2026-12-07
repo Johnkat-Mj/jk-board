@@ -1,12 +1,10 @@
-import { useEffect, useRef } from "react";
-import {
-	Input as RACInput,
-	SearchField,
-} from "react-aria-components/SearchField";
+"use client";
+
+import { useState } from "react";
 import { Avatar } from "@/components/jk/avatar";
-import { Button, buttonVariants } from "@/components/jk/button";
+import { Button } from "@/components/jk/button";
 import { Icon } from "@/components/jk/icon";
-import { Keyboard } from "@/components/jk/keyboard";
+import { Link } from "@/components/jk/link";
 import {
 	Menu,
 	MenuContent,
@@ -23,285 +21,244 @@ import {
 	SidebarProvider,
 	SidebarToggler,
 } from "@/components/jk/sidebar";
+import { Tooltip, TooltipContent } from "@/components/jk/tooltip";
 import { cx } from "@/lib/utils";
 
-const brand = { name: "Ledger", icon: "ph--receipt" };
-const nav = [
-	{ icon: "ph--squares-four", label: "Overview", active: true },
-	{ icon: "ph--receipt", label: "Invoices" },
-	{ icon: "ph--arrows-clockwise", label: "Recurring" },
-	{ icon: "ph--users", label: "Clients", dot: true },
-	{ icon: "ph--credit-card", label: "Expenses" },
-];
-const user = {
-	name: "Ines Laurent",
-	email: "ines@northlight.test",
-	initials: "IL",
-};
-const tabs = [
-	{ label: "Overview", active: true },
-	{ label: "Invoices" },
-	{ label: "Expenses" },
-];
-const notifications = [
-	{ title: "Soylent Co.", text: "LDG-0427 · Today", amount: "+€7,200" },
-	{ title: "Initech", text: "LDG-0425 · Yesterday", amount: "+€2,800" },
-	{ title: "Acme Corporation", text: "LDG-0419 · Oct 9", amount: "+€1,800" },
+const mainMenu = [
+	{ label: "Dashboard", icon: "ph--squares-four", current: true },
+	{ label: "Leads", icon: "ph--funnel", count: 32 },
+	{ label: "Contacts", icon: "ph--address-book" },
+	{ label: "Projects", icon: "ph--kanban" },
+	{ label: "Analytics", icon: "ph--chart-line-up" },
 ];
 
-const railLink =
-	"relative flex size-9 items-center justify-center rounded-[calc(var(--radius-ui)-1px)] text-muted-foreground transition-colors hover:bg-muted hover:text-title-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground";
+const topics = [
+	{ label: "Sky Agency Website", tone: "bg-info", unread: 4 },
+	{ label: "Invoice Gen", tone: "bg-warning" },
+	{ label: "Sky Show", tone: "bg-success", unread: 1 },
+	{ label: "Leap Vibe", tone: "bg-destructive" },
+];
 
-const Rail = () => (
-	<>
-		<SidebarOverlayElement className="md:hidden invisible opacity-0 fx-open:visible fx-open:opacity-100 ease-linear transition-[opacity,visibility] duration-200 z-40" />
-		<SidebarBase className="fixed inset-y-0 left-0 z-50 flex h-dvh w-16 -translate-x-full flex-col items-center gap-4 bg-subtle py-3 transition-[translate] duration-200 ease-linear fx-open:translate-x-0 md:w-14 md:translate-x-0">
-			<a
-				href="/"
-				aria-label={brand.name}
-				className="flex size-8 shrink-0 items-center justify-center rounded-[calc(var(--radius-ui)-1px)] bg-primary text-primary-foreground"
-			>
-				<Icon name={brand.icon} size="sm" />
-			</a>
-
-			<nav aria-label="Main" className="flex flex-col items-center gap-1">
-				{nav.map((item) => (
-					<a
-						key={item.label}
-						href="/"
-						title={item.label}
-						aria-label={item.label}
-						aria-current={item.active ? "page" : undefined}
-						className={railLink}
-					>
-						<Icon name={item.icon} />
-						{item.dot && (
-							<span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-primary ring-2 ring-subtle" />
-						)}
-					</a>
-				))}
-			</nav>
-
-			<span className="flex-1" />
-
-			<a href="/" title="Settings" aria-label="Settings" className={railLink}>
-				<Icon name="ph--gear-six" />
-			</a>
-			<Menu>
-				<MenuTrigger aria-label="Account" className="rounded-full">
-					<Avatar
-						size="xs"
-						text={user.initials}
-						className="font-mono ring-1 ring-border"
-					/>
-				</MenuTrigger>
-				<MenuContent popover={{ placement: "right bottom" }} className="w-60">
-					<MenuHeader separator>
-						<span className="flex flex-col px-2 pt-1.5 pb-1">
-							<span className="font-medium text-title-foreground">
-								{user.name}
-							</span>
-							<span className="text-xs font-normal text-muted-foreground">
-								{user.email}
-							</span>
-						</span>
-					</MenuHeader>
-					{(
-						[
-							["ph--user", "Profile"],
-							["ph--buildings", "Business settings"],
-							["ph--credit-card", "Billing"],
-						] as const
-					).map(([icon, label]) => (
-						<MenuItem key={label}>
-							<MenuIcon aria-hidden="true">
-								<Icon name={icon} />
-							</MenuIcon>
-							<MenuLabel>{label}</MenuLabel>
-						</MenuItem>
-					))}
-					<MenuSeparator />
-					<MenuItem variant="destructive">
-						<MenuIcon aria-hidden="true">
-							<Icon name="ph--sign-out" className="text-current" />
-						</MenuIcon>
-						<MenuLabel>Sign out</MenuLabel>
-					</MenuItem>
-				</MenuContent>
-			</Menu>
-		</SidebarBase>
-	</>
+/** L'élément actif porte une barre d'accent contre le bord intérieur de la carte. */
+const itemClass = cx(
+	"relative flex h-9 items-center gap-3 rounded-lg px-3 text-subtitle-foreground no-underline outline-none transition-colors",
+	"hover:bg-foreground/5 hover:text-title-foreground focus-visible:ring-2 focus-visible:ring-ring",
+	"aria-[current=page]:bg-primary/8 aria-[current=page]:font-medium aria-[current=page]:text-title-foreground",
+	"before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-primary before:opacity-0 aria-[current=page]:before:opacity-100",
 );
 
-const Shell = ({ children }: { children?: React.ReactNode }) => {
-	const search = useRef<HTMLInputElement>(null);
+const ProfileMenu = () => (
+	<Menu>
+		<MenuTrigger
+			aria-label="Account menu"
+			className="flex w-full items-center gap-2.5 rounded-xl border border-border bg-background p-2 text-left shadow-xs hover:bg-foreground/3 dark:bg-card"
+		>
+			<span className="relative shrink-0">
+				<Avatar size="sm" text="JM" className="text-xs" />
+				<span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-success ring-2 ring-background" />
+			</span>
+			<span className="grid min-w-0 leading-snug">
+				<span className="truncate font-medium text-title-foreground">
+					Johnkat MJ
+				</span>
+				<span className="truncate text-xs text-muted-foreground">
+					Sales lead
+				</span>
+			</span>
+			<Icon
+				name="ph--caret-up-down"
+				className="ml-auto text-muted-foreground"
+			/>
+		</MenuTrigger>
+		<MenuContent popover={{ placement: "top start" }} className="w-60">
+			<MenuHeader separator>
+				<span className="grid leading-snug">
+					<span className="font-medium text-title-foreground">Johnkat MJ</span>
+					<span className="text-xs font-normal text-muted-foreground">
+						john@unolead.test
+					</span>
+				</span>
+			</MenuHeader>
+			<MenuItem>
+				<MenuIcon>
+					<Icon name="ph--pencil-simple" />
+				</MenuIcon>
+				<MenuLabel>Edit profile</MenuLabel>
+			</MenuItem>
+			<MenuItem>
+				<MenuIcon>
+					<Icon name="ph--password" />
+				</MenuIcon>
+				<MenuLabel>Password</MenuLabel>
+			</MenuItem>
+			<MenuItem>
+				<MenuIcon>
+					<Icon name="ph--wallet" />
+				</MenuIcon>
+				<MenuLabel>Billing</MenuLabel>
+			</MenuItem>
+			<MenuSeparator />
+			<MenuItem variant="destructive">
+				<MenuIcon>
+					<Icon name="ph--sign-out" className="text-current" />
+				</MenuIcon>
+				<MenuLabel>Log out</MenuLabel>
+			</MenuItem>
+		</MenuContent>
+	</Menu>
+);
 
-	// ⌘K / Ctrl+K met la recherche au point.
-	useEffect(() => {
-		const onKeyDown = (event: KeyboardEvent) => {
-			if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
-				event.preventDefault();
-				search.current?.focus();
-			}
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, []);
-
-	const toggleDark = () => {
-		const dark = document.documentElement.classList.toggle("dark");
-		try {
-			localStorage.setItem("theme", dark ? "dark" : "light");
-		} catch {}
-	};
-
+const WhatsNew = () => {
+	const [open, setOpen] = useState(true);
+	if (!open) return null;
 	return (
-		<div className="min-h-dvh bg-subtle text-[13px] text-foreground">
-			<Rail />
-			<div className="flex h-dvh flex-col overflow-hidden md:py-2 md:pe-2 md:ps-14">
-				<div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background md:rounded-card md:ring-1 md:ring-border">
-					<header className="flex h-11 shrink-0 items-center gap-3 border-b border-border px-3 sm:gap-4 sm:px-4">
-						<SidebarToggler aria-label="Open navigation" className="md:hidden">
-							<Icon name="ph--list" />
-						</SidebarToggler>
-
-						<nav
-							aria-label="Breadcrumb"
-							className="flex min-w-0 items-center gap-1.5"
-						>
-							<span className="font-medium whitespace-nowrap text-title-foreground">
-								Northlight Studio
-							</span>
-							<span className="text-border-strong" aria-hidden="true">
-								/
-							</span>
-							<span className="hidden sm:inline">Billing</span>
-							<span
-								className="hidden text-border-strong sm:inline"
-								aria-hidden="true"
-							>
-								/
-							</span>
-							<span className="truncate text-muted-foreground">Overview</span>
-						</nav>
-
-						<nav
-							aria-label="Section"
-							className="hidden items-center gap-0.5 lg:flex"
-						>
-							{tabs.map((tab) => (
-								<a
-									key={tab.label}
-									href="/"
-									aria-current={tab.active ? "page" : undefined}
-									className="rounded-md px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:text-title-foreground aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-title-foreground"
-								>
-									{tab.label}
-								</a>
-							))}
-						</nav>
-
-						<span className="flex-1" />
-
-						<search className="hidden md:block">
-							<SearchField
-								aria-label="Search"
-								className="flex h-7.5 w-64 items-center gap-2 rounded-[calc(var(--radius-ui)-2px)] px-2.5 text-muted-foreground ring-1 ring-border-strong ring-inset focus-within:ring-title-foreground"
-							>
-								<Icon name="ph--magnifying-glass" size="xs" />
-								<RACInput
-									ref={search}
-									placeholder="Find an invoice or client…"
-									className="min-w-0 flex-1 bg-transparent text-xs text-title-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-								/>
-								<Keyboard size="xs">⌘K</Keyboard>
-							</SearchField>
-						</search>
-
-						<Button size="sm" className="gap-1.5">
-							<Icon name="ph--plus" size="xs" />
-							<span className="hidden sm:inline">New invoice</span>
-						</Button>
-
-						<Button
-							variant="ghost"
-							size="icon-sm"
-							aria-label="Toggle dark mode"
-							onPress={toggleDark}
-						>
-							<Icon name="ph--moon" className="dark:hidden" />
-							<Icon name="ph--sun" className="hidden dark:flex" />
-						</Button>
-
-						<Menu>
-							<MenuTrigger
-								aria-label="Notifications"
-								className={cx(
-									buttonVariants({ variant: "ghost", size: "icon-sm" }),
-									"relative",
-								)}
-							>
-								<Icon name="ph--bell" />
-								<span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-primary ring-2 ring-background" />
-							</MenuTrigger>
-							<MenuContent
-								popover={{ placement: "bottom end" }}
-								className="w-80"
-							>
-								<MenuHeader separator>
-									<span className="flex items-center justify-between px-2 pt-1.5 pb-1">
-										<span className="font-medium text-title-foreground">
-											Payments received
-										</span>
-										<span className="font-mono text-[11px] font-normal text-muted-foreground uppercase">
-											{notifications.length} new
-										</span>
-									</span>
-								</MenuHeader>
-								{notifications.map((notification) => (
-									<MenuItem
-										key={notification.title}
-										textValue={notification.title}
-									>
-										<MenuLabel className="flex w-full items-start justify-between gap-3">
-											<span className="flex flex-col">
-												<span className="text-title-foreground">
-													{notification.title}
-												</span>
-												<span className="text-xs text-muted-foreground">
-													{notification.text}
-												</span>
-											</span>
-											<span className="font-medium text-title-foreground tabular-nums">
-												{notification.amount}
-											</span>
-										</MenuLabel>
-									</MenuItem>
-								))}
-							</MenuContent>
-						</Menu>
-					</header>
-
-					<main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-						{children}
-					</main>
-				</div>
-			</div>
+		<div className="relative grid gap-1 rounded-xl bg-muted/70 p-3 pr-8">
+			<Button
+				variant="ghost"
+				size="icon-xs"
+				aria-label="Dismiss"
+				className="absolute top-1.5 right-1.5 size-6"
+				onPress={() => setOpen(false)}
+			>
+				<Icon name="ph--x" size="xs" />
+			</Button>
+			<span className="flex items-center gap-1.5 font-medium text-title-foreground">
+				<Icon name="ph--sparkle" size="xs" className="text-primary" />
+				What's new in 2.4
+			</span>
+			<span className="text-xs text-muted-foreground">
+				Lead scoring and a faster pipeline view.
+			</span>
+			<Link
+				href="#"
+				className="mt-1 w-fit text-xs font-medium text-primary no-underline hover:underline"
+			>
+				Read the changelog
+			</Link>
 		</div>
 	);
 };
 
-/** The shell with a slot for the page; `Sidebar07` below is the empty demo. */
-export const Sidebar07Layout = ({
-	children,
-}: {
-	children?: React.ReactNode;
-}) => {
+export const Sidebar07 = () => {
 	return (
 		<SidebarProvider>
-			<Shell>{children}</Shell>
+			<div className="flex h-dvh bg-muted text-sm text-foreground dark:bg-background">
+				<SidebarOverlayElement className="invisible opacity-0 transition-[opacity,visibility] duration-200 data-[state=open]:visible data-[state=open]:opacity-100 lg:hidden" />
+				<SidebarBase
+					aria-label="UnoLead"
+					className="fixed inset-y-2 left-2 z-50 flex w-72 -translate-x-[calc(100%+1rem)] flex-col gap-1 overflow-hidden rounded-2xl border border-border bg-background p-3 shadow-lg transition-transform duration-200 ease-out data-[state=open]:translate-x-0 lg:static lg:m-3 lg:mr-0 lg:w-64 lg:translate-x-0 lg:shadow-xs dark:bg-card"
+				>
+					<div className="flex shrink-0 items-center gap-2.5 px-1 pb-3">
+						<span className="grid size-9 shrink-0 place-items-center rounded-xl bg-title-foreground text-background">
+							<Icon name="ph--lightning" />
+						</span>
+						<span className="grid leading-tight">
+							<span className="font-semibold text-title-foreground">
+								UnoLead
+							</span>
+							<span className="text-xs text-muted-foreground">v2.4</span>
+						</span>
+						<Tooltip delay={0} closeDelay={0}>
+							<Button
+								variant="outline"
+								size="icon-xs"
+								aria-label="New lead"
+								className="ml-auto"
+							>
+								<Icon name="ph--plus" size="xs" />
+							</Button>
+							<TooltipContent placement="bottom" offset={6} inverse>
+								New lead
+							</TooltipContent>
+						</Tooltip>
+					</div>
+
+					{/* Seule la navigation défile : en-tête et pied restent visibles. */}
+					<div className="-mx-3 grid min-h-0 flex-1 content-start overflow-y-auto overscroll-contain px-3 [scrollbar-width:thin]">
+						<nav aria-label="Main menu" className="grid gap-0.5">
+							<p className="px-3 pb-1.5 text-xs text-muted-foreground">
+								Main menu
+							</p>
+							{mainMenu.map((item) => (
+								<Link
+									key={item.label}
+									href="#"
+									aria-current={item.current ? "page" : undefined}
+									className={itemClass}
+								>
+									<Icon
+										name={item.icon}
+										className={cx(
+											"size-4.5",
+											item.current ? "text-primary" : "text-muted-foreground",
+										)}
+									/>
+									{item.label}
+									{item.count ? (
+										<span className="ml-auto text-xs text-muted-foreground tabular-nums">
+											{item.count}
+										</span>
+									) : null}
+								</Link>
+							))}
+						</nav>
+
+						<nav aria-label="Topics" className="grid gap-0.5 pt-4">
+							<p className="flex items-center justify-between px-3 pb-1.5 text-xs text-muted-foreground">
+								Topics
+								<Link
+									href="#"
+									className="text-xs text-muted-foreground no-underline hover:text-title-foreground"
+								>
+									See all
+								</Link>
+							</p>
+							{topics.map((topic) => (
+								<Link key={topic.label} href="#" className={itemClass}>
+									<span
+										aria-hidden="true"
+										className={cx("size-2 shrink-0 rounded-full", topic.tone)}
+									/>
+									<span className="truncate">{topic.label}</span>
+									{topic.unread ? (
+										<span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-[11px] font-medium text-primary-foreground tabular-nums">
+											{topic.unread}
+										</span>
+									) : null}
+								</Link>
+							))}
+						</nav>
+					</div>
+					<div className="grid shrink-0 gap-3 pt-3">
+						<WhatsNew />
+						<ProfileMenu />
+					</div>
+				</SidebarBase>
+
+				<main className="flex min-w-0 flex-1 flex-col">
+					<header className="flex h-16 shrink-0 items-center gap-2 px-3 lg:px-6">
+						<SidebarToggler aria-label="Open sidebar" className="lg:hidden">
+							<Icon name="ph--sidebar-simple" className="size-4.5" />
+						</SidebarToggler>
+						<h1 className="text-base font-medium text-title-foreground">
+							Dashboard
+						</h1>
+					</header>
+					<div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3 lg:px-6 lg:pb-6">
+						<div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+							{["a", "b", "c", "d"].map((key) => (
+								<span
+									key={key}
+									className="h-24 rounded-xl border border-border bg-background dark:bg-card"
+								/>
+							))}
+						</div>
+						<div className="grid min-h-60 flex-1 place-items-center rounded-xl border border-dashed border-border-strong/60 text-sm text-muted-foreground">
+							Page content
+						</div>
+					</div>
+				</main>
+			</div>
 		</SidebarProvider>
 	);
 };
-
-export const Sidebar07 = () => <Sidebar07Layout />;
