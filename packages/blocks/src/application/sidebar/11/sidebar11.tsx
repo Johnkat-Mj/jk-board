@@ -6,7 +6,7 @@ import {
 } from "@/components/jk/sidebar";
 import { Sidebar } from "./sidebar";
 
-export const Sidebar08 = () => {
+export const Sidebar11 = () => {
 	return (
 		<SidebarProvider>
 			<Sidebar />

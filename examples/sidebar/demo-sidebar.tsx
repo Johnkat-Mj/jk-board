@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Sidebar } from "@/blocks/application/sidebar/08/sidebar";
+import { Sidebar } from "@/blocks/application/sidebar/11/sidebar";
 import { SidebarProvider, SidebarToggler } from "@/components/jk/sidebar";
 
 const MainContent = ({ children }: { children: ReactNode }) => {
