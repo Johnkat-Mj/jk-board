@@ -19,6 +19,6 @@
   },
   "iconLibrary": "ph",
   "registries": {
-    "@jk-board": "https://jk-ui.unoforge.com/r/{name}.json"
+    "@jk-board": "https://jk-board.unoforge.com/r/{name}.json"
   }
 }

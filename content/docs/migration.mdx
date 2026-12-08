@@ -32,7 +32,7 @@ You can use jk-board and shadcn/ui **side-by-side**. No need to replace everythi
 
 **Step 1: Register the @jk-board namespace**
 ```bash
-bunx shadcn@latest registry add @jk-board=https://jk-ui.unoforge.com/r/{name}.json
+bunx shadcn@latest registry add @jk-board=https://jk-board.unoforge.com/r/{name}.json
 ```
 
 **Step 2: Install an icon library** (if not already done)
@@ -175,7 +175,7 @@ In `components.json`, make sure both registries coexist:
 {
   "registries": {
     "default": "https://ui.shadcn.com/r",
-    "@jk-board": "https://jk-ui.unoforge.com/r/{name}.json"
+    "@jk-board": "https://jk-board.unoforge.com/r/{name}.json"
   },
   "aliases": {
     "components": "@/components",

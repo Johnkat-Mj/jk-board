@@ -27,7 +27,7 @@ Then open <http://localhost:3510>. No [Bun](https://bun.sh)? Use `npm install` a
 - **Next payout**: the amount on its way and when it lands.
 - **Light and dark**, responsive, keyboard accessible.
 
-Built with React 19, TanStack Start, [jk-board](https://jk-ui.unoforge.com) (React Aria + Tailwind CSS v4), TanStack Charts. Icons: Hugeicons and Phosphor. Student avatars: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
+Built with React 19, TanStack Start, [jk-board](https://jk-board.unoforge.com) (React Aria + Tailwind CSS v4), TanStack Charts. Icons: Hugeicons and Phosphor. Student avatars: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
 
 ## Structure
 
@@ -46,7 +46,7 @@ src/
 
 - **Data**: replace the sample data in `src/data/lms.ts` with your own.
 - **Colors**: edit the tokens in `src/styles/default-colors.css`. `--cover-*` colors the course artwork.
-- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-ui.unoforge.com/components/button).
+- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-board.unoforge.com/components/button).
 
 ## Scripts
 

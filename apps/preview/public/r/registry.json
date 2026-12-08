@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "jk-board",
-  "homepage": "https://jk-ui.unoforge.com",
+  "homepage": "https://jk-board.unoforge.com",
   "author": "Johnkat MJ <johnkatmj@gmail.com>",
   "items": [
     {
