@@ -72,7 +72,7 @@ const server = new McpServer(
 			"jk-board is a library of React components and blocks built on React Aria Components and Tailwind CSS v4, installed with the shadcn CLI.",
 			"Before writing jk-board code: find the component with `search` or `list_components`, then read it with `get_component` (its documentation and real examples).",
 			"Never invent a component, prop, variant or block name: if a tool does not return it, it does not exist.",
-			'Install with `npx shadcn@latest add @jk-board/<name>`. The project\'s components.json needs the registry: "@jk-board": "https://jk-ui.unoforge.com/r/{name}.json" (see `get_docs` with page "installation").',
+			'Install with `npx shadcn@latest add @jk-board/<name>`. The project\'s components.json needs the registry: "@jk-board": "https://jk-board.unoforge.com/r/{name}.json" (see `get_docs` with page "installation").',
 			"Imports use the installed paths: `@/components/jk/<name>`, `@/lib/utils`. Components are React Aria Components: use their props (isDisabled, onPress, selectedKeys...) and render props, not DOM equivalents.",
 		].join("\n"),
 	},

@@ -23,7 +23,7 @@ const FREE = join(here, "../../..");
 const R = join(FREE, "apps/preview/public/r");
 const CONTENT = join(FREE, "content");
 const EXAMPLES = join(FREE, "examples");
-const REGISTRY_URL = "https://jk-ui.unoforge.com/r/{name}.json";
+const REGISTRY_URL = "https://jk-board.unoforge.com/r/{name}.json";
 
 const walk = (dir: string, ext: string): string[] =>
 	readdirSync(dir).flatMap((entry) => {

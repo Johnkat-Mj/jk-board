@@ -1,4 +1,4 @@
-<a href="https://jk-ui.unoforge.com">
+<a href="https://jk-board.unoforge.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/cover-dark.png">
     <img src="./.github/assets/cover-light.png" alt="jk-board: ship dashboards with AI that look handcrafted">
@@ -9,7 +9,7 @@
 
 React components, blocks, themes and dashboard templates, built on [React Aria](https://react-aria.adobe.com/) and [Tailwind CSS v4](https://tailwindcss.com/). You install them with the [shadcn](https://ui.shadcn.com/) CLI: the source is copied into your project, and you own it.
 
-[Documentation](https://jk-ui.unoforge.com/docs/introduction) · [Components](https://jk-ui.unoforge.com/components/button) · [Blocks](https://jk-ui.unoforge.com/blocks) · [Themes](https://jk-ui.unoforge.com/themes) · [Templates](https://jk-ui.unoforge.com/templates) · [Support](#support)
+[Documentation](https://jk-board.unoforge.com/docs/introduction) · [Components](https://jk-board.unoforge.com/components/button) · [Blocks](https://jk-board.unoforge.com/blocks) · [Themes](https://jk-board.unoforge.com/themes) · [Templates](https://jk-board.unoforge.com/templates) · [Support](#support)
 
 ## Quick start
 
@@ -17,11 +17,11 @@ Set up shadcn with the React Aria base, then register jk-board:
 
 ```bash
 bunx shadcn@latest init --base aria
-bunx shadcn@latest registry add @jk-board=https://jk-ui.unoforge.com/r/{name}.json
+bunx shadcn@latest registry add @jk-board=https://jk-board.unoforge.com/r/{name}.json
 bunx shadcn@latest add @jk-board/base
 ```
 
-Add the jk-board styles to your main CSS file, as shown in the [installation guide](https://jk-ui.unoforge.com/docs/installation). Then add what you need:
+Add the jk-board styles to your main CSS file, as shown in the [installation guide](https://jk-board.unoforge.com/docs/installation). Then add what you need:
 
 ```bash
 bunx shadcn@latest add @jk-board/button

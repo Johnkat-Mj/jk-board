@@ -20,6 +20,6 @@ export const registries = freeRegistries;
 
 export const freeMeta = {
 	name: "jk-board",
-	homepage: "https://jk-ui.unoforge.com",
+	homepage: "https://jk-board.unoforge.com",
 	author: "Johnkat MJ <johnkatmj@gmail.com>",
 };

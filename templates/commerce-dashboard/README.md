@@ -27,7 +27,7 @@ Then open <http://localhost:3505>. No [Bun](https://bun.sh)? Use `npm install` a
 - **Top products and recent orders**: best sellers and the latest sales.
 - **Light and dark**, responsive, keyboard accessible.
 
-Built with React 19, TanStack Start, [jk-board](https://jk-ui.unoforge.com) (React Aria + Tailwind CSS v4), TanStack Charts, Motion. Icons: Hugeicons, Phosphor and Solar.
+Built with React 19, TanStack Start, [jk-board](https://jk-board.unoforge.com) (React Aria + Tailwind CSS v4), TanStack Charts, Motion. Icons: Hugeicons, Phosphor and Solar.
 
 ## Structure
 
@@ -46,7 +46,7 @@ src/
 
 - **Data**: replace the sample data in `src/components/data/` with your own.
 - **Colors**: edit the tokens in `src/styles/default-colors.css`.
-- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-ui.unoforge.com/components/button).
+- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-board.unoforge.com/components/button).
 
 ## Scripts
 

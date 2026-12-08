@@ -1,6 +1,6 @@
 # @jk-board/mcp
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI assistants accurate knowledge of [jk-board](https://jk-ui.unoforge.com): every component, block and theme, their documentation with the examples as code, their source, and the exact install command.
+An [MCP](https://modelcontextprotocol.io) server that gives AI assistants accurate knowledge of [jk-board](https://jk-board.unoforge.com): every component, block and theme, their documentation with the examples as code, their source, and the exact install command.
 
 The data is bundled: the server works offline and matches the jk-board version it ships with.
 
@@ -10,7 +10,7 @@ The data is bundled: the server works offline and matches the jk-board version i
 claude mcp add jk-board -- npx -y @jk-board/mcp
 ```
 
-Other clients (Cursor, VS Code, Codex, Gemini CLI): see [Working with AI](https://jk-ui.unoforge.com/docs/ai).
+Other clients (Cursor, VS Code, Codex, Gemini CLI): see [Working with AI](https://jk-board.unoforge.com/docs/ai).
 
 ## Tools
 

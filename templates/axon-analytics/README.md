@@ -27,7 +27,7 @@ Then open <http://localhost:3512>. No [Bun](https://bun.sh)? Use `npm install` a
 - **Top exceptions**: why runs fail, ranked by count.
 - **Light and dark**, responsive, keyboard accessible.
 
-Built with React 19, TanStack Start, [jk-board](https://jk-ui.unoforge.com) (React Aria + Tailwind CSS v4), Recharts. Icons: Phosphor.
+Built with React 19, TanStack Start, [jk-board](https://jk-board.unoforge.com) (React Aria + Tailwind CSS v4), Recharts. Icons: Phosphor.
 
 ## Structure
 
@@ -45,7 +45,7 @@ src/
 
 - **Data**: replace the sample data in `src/data/analytics.ts` with your own.
 - **Colors**: edit the tokens in `src/styles/default-colors.css`.
-- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-ui.unoforge.com/components/button).
+- **Components**: the files in `src/components/jk/` are yours to edit. Their documentation is on [the jk-board site](https://jk-board.unoforge.com/components/button).
 
 ## Scripts
 
